@@ -1,0 +1,2 @@
+En el problema de detecci'on de espacios en blanco cuál es el problema que tendríamos que resolver,
+dado una medición decir si en esa medición hay un espacio en blanco o no?
