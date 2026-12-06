@@ -1,0 +1,962 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\geometry{margin=2.5cm}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=blue,
+  urlcolor=blue
+}
+\setlist{itemsep=0.25em, topsep=0.4em}
+
+\title{Guía temática: de la onda de radio\\
+a la vigilancia del espectro}
+\author{Apuntes para el proyecto de aprendizaje automático}
+\date{Diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Este informe responde, en un solo hilo, las preguntas reunidas en
+\texttt{dudas.md}. Cada sección usa solamente palabras que ya quedaron
+definidas. Los números que vienen de una norma o de un artículo llevan
+la cita al lado. El ejemplo del enlace Wi-Fi es una cuenta con supuestos
+escritos, no la medida de una casa concreta.
+
+El texto explica cómo se reconoce cada fenómeno en una medición.
+Producir a propósito una emisión para estorbar una comunicación ajena
+está prohibido. Aquí no se describe cómo construir ni cómo ajustar un
+equipo para hacerlo.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Frecuencia, potencia y duración}
+\label{sec:medida}
+
+Una onda de radio es un campo que se repite. La \textbf{frecuencia} es
+el número de repeticiones por segundo. Su unidad es el hercio (Hz):
+\(1\,\mathrm{kHz} = 10^{3}\,\mathrm{Hz}\),
+\(1\,\mathrm{MHz} = 10^{6}\,\mathrm{Hz}\) y
+\(1\,\mathrm{GHz} = 10^{9}\,\mathrm{Hz}\).
+
+La \textbf{potencia} es la energía por segundo que transporta la onda.
+Se mide en vatios (W). En radio suele hacer falta el milivatio:
+\(1\,\mathrm{mW} = 10^{-3}\,\mathrm{W}\).
+
+El \textbf{decibelio} (dB) no es una potencia. Es un cociente escrito en
+logaritmo. Para dos potencias,
+\begin{equation}
+\label{eq:db}
+L_{\mathrm{dB}} = 10 \log_{10}\left(\frac{P_2}{P_1}\right).
+\end{equation}
+Diez decibelios significan un factor \(10\) en potencia. Tres decibelios
+significan, aproximadamente, el doble. Un número en dB, solo, no dice
+cuántos vatios hay: dice cuántas veces es una potencia respecto de otra.
+
+El \textbf{dBm} sí es una potencia. Compara con \(1\,\mathrm{mW}\):
+\begin{equation}
+\label{eq:dbm}
+P_{\mathrm{dBm}} = 10 \log_{10}\left(\frac{P}{1\,\mathrm{mW}}\right).
+\end{equation}
+Así, \(0\,\mathrm{dBm} = 1\,\mathrm{mW}\),
+\(10\,\mathrm{dBm} = 10\,\mathrm{mW}\),
+\(20\,\mathrm{dBm} = 100\,\mathrm{mW}\),
+\(30\,\mathrm{dBm} = 1\,\mathrm{W}\) y
+\(-30\,\mathrm{dBm} = 0{,}001\,\mathrm{mW}\).
+Sumar un cociente en dB a una potencia en dBm deja otra potencia en dBm:
+\(20\,\mathrm{dBm} + 3\,\mathrm{dB} = 23\,\mathrm{dBm}\).
+
+El \textbf{ancho de banda} es el trecho de frecuencias que ocupa la
+señal, en Hz. La \textbf{duración} es el tiempo durante el cual esa
+energía está presente, en segundos. El \textbf{ciclo de trabajo} es la
+fracción de ese tiempo en la que el emisor está encendido. Un ciclo de
+trabajo del 10\,\% significa que, de cada segundo, transmite
+\(0{,}1\,\mathrm{s}\).
+
+\subsection{Qué responde la medición, y qué no}
+
+Una medición del espectro responde tres cosas: en qué frecuencia hay
+energía, cuánta potencia llega al aparato que mide, y durante cuánto
+tiempo. La potencia que se lee ahí es la \textbf{potencia recibida}.
+La \textbf{potencia transmitida}, la que sale del emisor, es otro número.
+Para pasar de una a la otra hace falta saber la distancia y las antenas.
+Si esos datos faltan, la medida no los inventa.
+
+El nombre de quién transmite no viene escrito en la onda. Sale de un
+dato añadido:
+
+\begin{itemize}
+  \item el registro de licencias, que dice a quién está asignada esa
+        frecuencia en ese lugar;
+  \item un identificador que viaja dentro del mensaje (el nombre de una
+        red Wi-Fi, el identificador de una celda), y que solo aparece
+        después de decodificar;
+  \item la dirección de llegada, si hay varias antenas y se mide de
+        dónde viene la onda.
+\end{itemize}
+
+\subsection{Un ejemplo con unidades}
+\label{sec:ejemplo}
+
+Un punto de acceso Wi-Fi en el canal~6 tiene la frecuencia central en
+\(2437\,\mathrm{MHz}\) \cite{ieee80211}. El canal mide \(20\,\mathrm{MHz}\),
+así que la señal vive, en redondo, entre \(2427\,\mathrm{MHz}\) y
+\(2447\,\mathrm{MHz}\).
+
+La potencia de transmisión del ejemplo es \(20\,\mathrm{dBm}\), es decir
+\(100\,\mathrm{mW}\). Es un valor habitual en un equipo doméstico y del
+mismo orden que el límite europeo de potencia radiada para datos de
+banda ancha en \(2{,}4\,\mathrm{GHz}\) \cite{etsi328}.
+
+Las balizas, que son los avisos periódicos de ``aquí está la red'',
+salen con un intervalo habitual de \(100\) unidades de tiempo. Cada
+unidad dura \(1024\,\mu\mathrm{s}\), luego el intervalo es
+\(102{,}4\,\mathrm{ms}\) \cite{ieee80211}. Cada baliza dura del orden de
+\(1\,\mathrm{ms}\) o menos, según la velocidad a la que se envíe. Cuando
+alguien transfiere datos aparecen ráfagas de unos pocos milisegundos, y
+entre ráfaga y ráfaga el canal puede quedar en silencio. El ciclo de
+trabajo de las balizas solas es pequeño: cerca de \(1\,\mathrm{ms}\)
+cada \(102\,\mathrm{ms}\), alrededor del 1\,\%.
+
+Quién es el dueño, en este ejemplo, no lo dice el canal~6. Lo dice la
+baliza, cuando se decodifica y aparecen el nombre de la red y la
+dirección del equipo.
+
+La potencia recibida a \(10\,\mathrm{m}\), en espacio libre y con
+antenas que no añaden ganancia, sale de la atenuación de espacio libre
+\cite{itur525}:
+\begin{equation}
+\label{eq:fspl}
+L_{\mathrm{dB}}
+  = 20\log_{10}(d)
+  + 20\log_{10}(f)
+  + 20\log_{10}\!\left(\frac{4\pi}{c}\right),
+\end{equation}
+con \(d\) en metros, \(f\) en hercios y \(c = 3\times 10^{8}\,\mathrm{m/s}\).
+Para \(d = 10\,\mathrm{m}\) y \(f = 2{,}437\times 10^{9}\,\mathrm{Hz}\),
+\(L \approx 60\,\mathrm{dB}\). Entonces
+\[
+P_{\mathrm{recibida}} = 20\,\mathrm{dBm} - 60\,\mathrm{dB} = -40\,\mathrm{dBm}.
+\]
+Eso es \(10^{-4}\,\mathrm{mW}\). El supuesto es un camino sin paredes.
+Una pared baja este número; la fórmula~\eqref{eq:fspl} es el punto de
+partida, no la medida de un pasillo.
+
+\begin{table}[ht]
+\centering
+\caption{Ejemplo del canal Wi-Fi~6. La potencia recibida es la cuenta
+de espacio libre, no una medición.}
+\label{tab:wifi}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Dato & Valor & Unidad \\
+\midrule
+Frecuencia central & 2437 & MHz \\
+Ancho de banda & 20 & MHz \\
+Potencia transmitida & 20 & dBm (\(100\,\mathrm{mW}\)) \\
+Potencia recibida a \(10\,\mathrm{m}\) & \(-40\) & dBm \\
+Intervalo entre balizas & 102,4 & ms \\
+Duración de una baliza & del orden de 1 & ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El contraste con una emisora de FM comercial ayuda a ver que las mismas
+tres preguntas admiten otros números. Un canal de FM ocupa del orden de
+\(200\,\mathrm{kHz}\) y la estación puede radiar kilovatios de forma
+continuada durante horas. El titular sale de la licencia de
+radiodifusión. La onda, otra vez, da la frecuencia, la potencia recibida
+y la duración; el nombre llega por el registro.
+
+\section{Lo que capta la antena}
+\label{sec:antena}
+
+La antena convierte la onda en un voltaje que cambia con el tiempo. A
+esa entrada llegan a la vez muchas ondas: la comunicación que interesa,
+otras emisiones y el ruido del propio ambiente. El voltaje es la suma de
+todas. El receptor trabaja con esa única señal eléctrica.
+
+En un osciloscopio el eje vertical es el voltaje y el eje horizontal es
+el tiempo. La suma de varios tonos puros ya no es un tono puro, así que
+la traza se ve irregular. Ahí se puede ver que ``algo'' está llegando y
+cómo cambia el tamaño total. Las frecuencias por separado, y la
+intensidad de cada una, todavía no se leen en esa traza. Para separarlas
+hace falta el paso de la sección~\ref{sec:fourier}. Antes, la señal se
+escribe como números.
+
+\section{La señal I/Q y su archivo}
+\label{sec:iq}
+
+Un solo voltaje real tiene tamaño y signo. Con eso resulta incómodo
+separar la amplitud de la fase, y resulta imposible distinguir, ya en
+banda base, una frecuencia un poco por encima de la sintonía de otra un
+poco por debajo.
+
+El receptor multiplica la señal por un coseno a la frecuencia sintonizada
+y, en paralelo, por un seno de la misma frecuencia (un cuarto de ciclo
+más tarde). Cada producto pasa por un filtro que se queda con la parte
+lenta. La rama del coseno es la componente \textbf{I} (en fase). La rama
+del seno es la componente \textbf{Q} (en cuadratura). El par
+\((I, Q)\) es un número complejo \(I + jQ\).
+
+Dibujadas contra el tiempo, I y Q son dos ondas lentas de la misma
+frecuencia, desplazadas un cuarto de ciclo. Dibujando \(Q\) en el eje
+vertical e \(I\) en el horizontal, un tono puro recorre un círculo. El
+radio del círculo es la amplitud. El ángulo es la fase. La velocidad a
+la que gira ese ángulo es el desplazamiento de frecuencia respecto de la
+sintonía, con su signo: girar en un sentido es ``por encima''; girar en
+el otro es ``por debajo''.
+
+El conversor mide el par \((I, Q)\) muchas veces por segundo. Esa
+velocidad es la \textbf{frecuencia de muestreo} \(f_s\), en muestras por
+segundo. Con muestras complejas, una frecuencia de muestreo \(f_s\) cubre
+un ancho de unos \(f_s\) hercios alrededor de la frecuencia sintonizada.
+
+\subsection{Cómo se guarda, y en qué datos queda}
+
+Cada instante es un par de números. Se escriben en orden en un archivo
+binario, como enteros de 16 bits o como reales de 32 bits. El convenio
+SigMF usa dos archivos: uno con las muestras y otro, de texto, con la
+frecuencia de muestreo, la frecuencia central en hercios, el tipo de
+dato y el instante de la captura \cite{sigmf}. Sin ese segundo archivo
+los números son voltajes sueltos: no se puede decir qué tramo del
+espectro se grabó.
+
+Esos pares son el primer dato procesable. De ellos se obtienen, con las
+cuentas de las secciones siguientes, la amplitud, la fase, la lista de
+frecuencias y la imagen tiempo--frecuencia. Con la frecuencia central y
+el reloj de la captura, esa imagen dice qué frecuencias estuvieron
+ocupadas, con qué nivel y en qué segundo.
+
+\section{Separar frecuencias con Fourier}
+\label{sec:fourier}
+
+La idea de Fourier, aplicada a un tramo de la señal I/Q, es escribir ese
+tramo como suma de tonos puros, cada uno con un tamaño y una fase. La
+versión rápida sobre un bloque de \(N\) muestras es la FFT.
+
+Cada tono cae en una \textbf{cajita de frecuencia}, o bin. Su ancho es
+\begin{equation}
+\label{eq:bin}
+\Delta f = \frac{f_s}{N}.
+\end{equation}
+Con \(f_s = 1\,024\,000\) muestras por segundo y \(N = 1024\), sale
+\(\Delta f = 1\,\mathrm{kHz}\). El bloque dura \(N/f_s = 1\,\mathrm{ms}\).
+Las cajitas cubren desde \(-512\,\mathrm{kHz}\) hasta
+\(+512\,\mathrm{kHz}\) alrededor de la sintonía. La cajita que está
+\(100\) pasos por encima del centro corresponde a \(+100\,\mathrm{kHz}\).
+
+La intensidad de una cajita es el tamaño de ese tono. Si \(X\) es el
+resultado complejo de la FFT, la potencia de la cajita es proporcional a
+\(|X|^{2}\). Un \(|X|^{2}\) grande significa que esa frecuencia pesa
+mucho en ese milisegundo. Uno pequeño significa que pesa poco o que no
+está.
+
+\subsection{El radar y el vigilante del espectro}
+
+Cualquier receptor parte de la suma de la sección~\ref{sec:antena} y
+puede aplicar este paso. El resultado es una lista: frecuencia de cada
+cajita, e intensidad de cada cajita.
+
+Un \textbf{radar} es un receptor que además ha emitido un pulso conocido.
+El tiempo que tarda el eco en volver se convierte en distancia, porque la
+onda viaja a la velocidad de la luz. Una segunda transformada de Fourier,
+hecha a lo largo de muchos pulsos, mide el corrimiento Doppler, y ese
+corrimiento se convierte en la velocidad radial del blanco. Esas dos
+lecturas (distancia y velocidad) son propias del radar.
+
+Un vigilante del espectro no necesita emitir. Se queda en la primera
+lectura: qué frecuencias están ocupadas y con qué intensidad, en la banda
+que la frecuencia de muestreo alcanza a ver.
+
+\section{Espectrógrafo y espectrograma}
+\label{sec:espectrograma}
+
+El \textbf{espectrógrafo} es el instrumento que fabrica la imagen: la
+antena, el receptor I/Q y la cuenta que sigue. El nombre viene del
+espectrógrafo de sonido, una máquina que dibujaba el espectro en papel
+\cite{koenig1946}.
+
+El \textbf{espectrograma} es la imagen. En esta guía el eje horizontal es
+el tiempo, el eje vertical es la frecuencia y el color es el nivel de
+esa cajita. Una columna es una FFT. La columna siguiente es el bloque
+siguiente de muestras, a menudo solapado con el anterior. Esa FFT que se
+desliza en el tiempo es la transformada de Fourier de tiempo corto
+\cite{oppenheim2009}.
+
+Hay programas que intercambian los dos nombres, o que ponen el tiempo en
+vertical. La diferencia que importa aquí es otra: instrumento por un
+lado, imagen por el otro.
+
+\subsection{Por qué unos ejes dicen dBm y otros dicen dB}
+
+La FFT produce primero un cociente contra una referencia interna, a
+menudo el mayor número que el conversor puede representar. Ese cociente,
+en dB, se llama \textbf{dBFS}: decibelios respecto de la escala plena.
+Sigue sin estar en milivatios. El dB de la ecuación~\eqref{eq:db} ya
+cubría esta idea; el dBFS solo fija cuál es la potencia del denominador
+dentro del aparato.
+
+Si el receptor está calibrado, existe una constante \(C\), en dB, válida
+para esa frecuencia, esa ganancia y esa frecuencia de muestreo
+\cite{keysight150}:
+\begin{equation}
+\label{eq:cal}
+P_{\mathrm{dBm}} = P_{\mathrm{dBFS}} + C.
+\end{equation}
+Ejemplo de calibración. Se inyecta en la entrada una fuente conocida de
+\(-30\,\mathrm{dBm}\) y la pantalla lee \(-40\,\mathrm{dBFS}\). Entonces
+\(C = +10\,\mathrm{dB}\) para ese ajuste. Una lectura posterior de
+\(-40\,\mathrm{dBFS}\) significa \(-30\,\mathrm{dBm}\). Otro receptor, o
+el mismo con otra ganancia, tiene otra \(C\). Se mide; no se adivina.
+
+Un cambio de amplitud y el cambio de potencia correspondiente dan el
+mismo número de decibelios, porque la potencia crece con el cuadrado de
+la amplitud: \(20\log_{10}\) de un cociente de amplitudes coincide con
+\(10\log_{10}\) del cociente de potencias. Lo que convierte la lectura en
+dBm es la referencia de \(1\,\mathrm{mW}\), sumada por medio de \(C\)
+cuando se partió de dBFS.
+
+Por eso una pantalla puede rotular el espectrograma en dBm, después de
+sumar \(C\), y otra puede dejar la escala de color en dB: el color solo
+necesita las diferencias. Las dos palabras, espectrograma y
+espectrógrafo, no obligan a dos unidades distintas. La unidad cambia
+cuando se aplica la calibración. Si el rótulo dice dBm, alguien ató la
+escala a \(1\,\mathrm{mW}\). Si dice dB, la lectura sigue siendo un
+cociente.
+
+\subsection{De los valores del instrumento a la imagen}
+
+Con el ejemplo de \(1024\) muestras y cajitas de \(1\,\mathrm{kHz}\):
+
+\begin{enumerate}
+  \item Se toman \(1024\) pares \((I, Q)\).
+  \item Se multiplican por una ventana suave (Hann) para que un tono
+        fuerte no se derrame en cajitas lejanas \cite{oppenheim2009}.
+  \item Se calcula la FFT.
+  \item El nivel de cada cajita se pasa a dBFS y, si hay calibración, se
+        le suma \(C\) para tener dBm.
+  \item Esa lista se pinta como una columna de la imagen.
+  \item Se avanza en el tiempo y se repite.
+\end{enumerate}
+
+La columna es el espectrograma construido con los valores del
+espectrógrafo. Esta ventana de \(1{,}024\,\mathrm{MHz}\) ve una rebanada
+alrededor de la sintonía. Para ver de un golpe los \(20\,\mathrm{MHz}\)
+del canal Wi-Fi del ejemplo haría falta una frecuencia de muestreo de al
+menos \(20\) millones de muestras por segundo. La aritmética de la
+cajita de \(1\,\mathrm{kHz}\) se mantiene igual: cambia \(f_s\) y, con
+ella, \(\Delta f\).
+
+\subsection{Qué significa ``100~kHz a \texorpdfstring{\(-\)40}{-40}~dB''}
+
+En el ejemplo, la cajita de \(+100\,\mathrm{kHz}\) es una rebanada de
+\(1\,\mathrm{kHz}\) de ancho (de \(99{,}5\,\mathrm{kHz}\) a
+\(100{,}5\,\mathrm{kHz}\) por encima de la sintonía). Un marcador de
+\(-40\,\mathrm{dB}\) dice que esa rebanada, durante ese bloque de
+\(1\,\mathrm{ms}\), está \(40\,\mathrm{dB}\) por debajo de la referencia
+de la pantalla. Todavía no dice milivatios, y no dice nada del resto de
+la banda: solo de esa rebanada.
+
+Con la \(C = +10\,\mathrm{dB}\) del ejemplo, la misma rebanada tiene
+\(-30\,\mathrm{dBm}\), que son \(0{,}001\,\mathrm{mW}\), durante ese
+milisegundo.
+
+Conviene no mezclar esta lectura con los \(-40\,\mathrm{dBm}\) de la
+tabla~\ref{tab:wifi}. Aquellos \(-40\,\mathrm{dBm}\) son la potencia
+total del enlace, repartida en unos \(20\,\mathrm{MHz}\). Si esa potencia
+se repartiera por igual, cada rebanada de \(1\,\mathrm{kHz}\) se llevaría
+una parte \(20\,000\) veces menor. Como
+\(10\log_{10}(20\,000) \approx 43\,\mathrm{dB}\), cada rebanada tendría
+cerca de \(-83\,\mathrm{dBm}\). Potencia total y potencia de una cajita
+son lecturas distintas.
+
+\section{Densidad espectral de potencia}
+\label{sec:psd}
+
+La \textbf{densidad espectral de potencia} dice cómo se reparte la
+potencia por cada hercio. Su unidad es el W/Hz, o el dBm/Hz.
+
+Una primera estimación divide la potencia de la cajita por su ancho. En
+decibelios, dividir por el ancho es restar \(10\log_{10}(\Delta f)\),
+con \(\Delta f\) en hercios. La cajita de \(-30\,\mathrm{dBm}\) y
+\(1\,\mathrm{kHz}\) del ejemplo corresponde a unos
+\(-60\,\mathrm{dBm/Hz}\), porque
+\(10\log_{10}(1000) = 30\).
+
+El método de Welch afina esa cuenta: parte la captura en bloques
+solapados, aplica la ventana, calcula \(|X|^{2}\), promedia los bloques
+y corrige el efecto de la ventana \cite{welch1967}. El resultado es un
+vector, una densidad por frecuencia. El promedio deja el ruido más liso
+y la estimación más estable.
+
+Ese vector enseña lo que la potencia total esconde. El tramo bajo y
+plano es el \textbf{piso de ruido}: el nivel de fondo. Un tono junta su
+potencia en una cajita y se ve alto y estrecho. Una señal ensanchada, de
+la misma potencia total, se ve baja y ancha. Por eso una señal muy
+repartida puede quedar poco visible aunque su potencia total no sea
+diminuta. Esta diferencia se usa otra vez en las
+secciones~\ref{sec:snr} y~\ref{sec:lpi}.
+
+\subsection{Los datos con los que ya se puede trabajar}
+
+Al terminar esta cuenta hay tres objetos, y cada uno sale del anterior:
+
+\begin{itemize}
+  \item el archivo I/Q, con su frecuencia central y su \(f_s\);
+  \item el vector de densidad, una fila de potencias por hercio;
+  \item la matriz del espectrograma, una fila por bloque de tiempo y una
+        columna por frecuencia, en dBm o en dBFS.
+\end{itemize}
+
+Para describir el uso del espectro, la tabla habitual es esa matriz más
+el reloj y la frecuencia central. De ella se lee qué frecuencias
+estuvieron ocupadas, a qué nivel y en qué instantes. El ciclo de trabajo
+de una cajita es la fracción de filas en las que su nivel se mantiene
+por encima del piso.
+
+\section{La radio definida por software}
+\label{sec:sdr}
+
+Una \textbf{radio definida por software} (SDR, por las siglas en inglés)
+deja la sintonía fina y el análisis en programas, y reduce el hardware a
+la parte que tiene que tocar la onda \cite{mitola1995}. Esa parte es
+corta: la antena, el amplificador, el mezclador que baja la banda hasta
+las componentes I y Q de la sección~\ref{sec:iq}, y el conversor que las
+muestrea. Las muestras viajan al computador por USB o por Ethernet.
+
+El programa elige la frecuencia central, la frecuencia de muestreo, la
+ganancia, si se graba el archivo y si se dibuja el espectrograma o se
+decodifica una emisión. El espectrógrafo de esta guía, en la práctica,
+es un SDR más ese programa.
+
+Lo que capta es la banda alrededor de la frecuencia sintonizada, con un
+ancho fijado por \(f_s\). No oye ``todo el espectro'' a la vez. Un
+equipo sencillo puede cubrir del orden de un par de megahercios de una
+vez; uno de laboratorio, unas decenas. Para mirar otro tramo se
+resintoniza, y el archivo nuevo lleva su propia frecuencia central.
+
+Sirve para vigilar una banda, guardar capturas I/Q, recibir emisiones de
+radiodifusión o de radioafición, y probar formas de onda en un
+laboratorio. En los modelos que también transmiten, emitir solo es lícito
+dentro de las frecuencias, las potencias y la licencia que marca la
+norma. En el resto de esta guía el SDR es el instrumento de medida.
+
+\section{La relación señal a ruido}
+\label{sec:snr}
+
+El \textbf{ruido} es un voltaje aleatorio que está siempre: el movimiento
+térmico de los electrones y los circuitos del propio receptor. En un
+ancho de banda \(B\) y a una temperatura \(T\), la potencia térmica
+disponible es \(kTB\), con
+\(k = 1{,}38\times 10^{-23}\,\mathrm{J/K}\) \cite{keysight150}. A
+\(T = 290\,\mathrm{K}\) y \(B = 2\,\mathrm{MHz}\), esa potencia queda
+cerca de \(-111\,\mathrm{dBm}\). En el espectrograma el ruido es el fondo
+moteado. Su nivel típico es el piso de ruido de la
+sección~\ref{sec:psd}.
+
+La \textbf{relación señal a ruido} es el cociente entre la potencia de
+la señal, \(P_{\mathrm{s}}\), y la del ruido, \(P_{\mathrm{n}}\), en el
+mismo ancho de banda:
+\begin{equation}
+\label{eq:snr}
+\mathrm{SNR} = \frac{P_{\mathrm{s}}}{P_{\mathrm{n}}},
+\qquad
+\mathrm{SNR}_{\mathrm{dB}}
+  = 10\log_{10}(\mathrm{SNR})
+  = P_{\mathrm{s,\,dBm}} - P_{\mathrm{n,\,dBm}}.
+\end{equation}
+Un SNR de \(20\,\mathrm{dB}\) significa que la señal tiene \(100\) veces
+más potencia que el ruido. Un SNR de \(0\,\mathrm{dB}\) significa que
+están igualadas. Un SNR de \(-10\,\mathrm{dB}\) significa que la señal
+tiene \(10\) veces menos potencia que el ruido.
+
+\textbf{Bajo SNR} es esta última zona: la señal está cerca del piso o
+por debajo, y en el espectrograma no destaca una línea brillante.
+
+Otras relaciones cambian el denominador, o cambian lo que se pone en el
+numerador:
+
+\begin{itemize}
+  \item La \textbf{SINR} divide la señal entre interferencia más ruido.
+        La interferencia, que la sección~\ref{sec:interferencia} precisa,
+        es energía de radio no deseada. Esta es la relación que decide
+        si el mensaje se puede leer cuando otra emisión ocupa la banda.
+  \item La \textbf{SIR} divide la señal entre la interferencia, cuando el
+        ruido ya es pequeño al lado de esa interferencia.
+  \item La \textbf{CNR} divide la portadora entre el ruido. Es el mismo
+        cociente que el SNR cuando a la parte útil se la llama portadora.
+  \item \(E_b/N_0\) divide la energía de un bit entre la densidad de
+        ruido (potencia de ruido por hercio). Permite comparar
+        modulaciones sin que el ancho de banda quede escondido en el
+        cociente. En una cuenta simple,
+        \(\mathrm{SNR} = (E_b/N_0)\times(\text{tasa de bits}/\text{ancho de banda})\).
+  \item \(C/N_0\) divide la potencia de la portadora entre la densidad de
+        ruido. Se mide en dB·Hz. Los receptores de navegación por
+        satélite suelen citar esta, en lugar del SNR dentro de un ancho
+        fijo.
+\end{itemize}
+
+\subsection{Un detector de anomalías cuando el SNR es bajo}
+
+Es un programa que mira ventanas del espectrograma, aprende el aspecto de
+la banda cuando todo está en orden, y marca una ventana que no encaja,
+también cuando la energía nueva está pegada al piso. Un umbral que solo
+pregunta si la potencia total subió mucho deja pasar ese caso, porque la
+potencia total casi no se mueve. La sección~\ref{sec:marss} describe un
+sistema concreto hecho para esta tarea. Antes hace falta ver qué formas
+puede tener la energía que se sale de lo normal.
+
+\subsection{Dónde aparece un SNR bajo}
+
+En el GPS civil, sobre la portadora L1, el documento de interfaz fija una
+potencia mínima recibida de \(-158{,}5\,\mathrm{dBW}\), que son
+\(-128{,}5\,\mathrm{dBm}\), para la señal de código C/A \cite{gps200}.
+El lóbulo principal de ese código mide unos \(2\,\mathrm{MHz}\). El ruido
+térmico en ese ancho está cerca de \(-111\,\mathrm{dBm}\), así que el SNR
+de la señal, antes de tratarla, queda cerca de \(-18\,\mathrm{dB}\). El
+receptor previsto conoce el código, de \(1023\) chips, y al concentrar la
+energía gana del orden de \(10\log_{10}(1023) \approx 30\,\mathrm{dB}\).
+La señal, que estaba unos \(18\,\mathrm{dB}\) bajo el ruido, pasa a
+quedar por encima y se puede leer. En la práctica hay pérdidas y la
+cuenta fina es más larga; el orden es este. Quien solo busque un pico
+por encima del piso no ve una línea limpia.
+
+Un teléfono en el borde de la cobertura vive el mismo fenómeno por la
+ecuación~\eqref{eq:fspl}: al crecer la distancia, la potencia recibida
+cae, el SNR baja y la llamada se corta cuando el receptor ya no saca el
+mensaje del ruido.
+
+Los enlaces de largo alcance y baja velocidad, como LoRa, están
+especificados para seguir decodificando con SNR negativo: el módem
+SX1276 llega, en su factor de ensanchado más alto, hasta unos
+\(-20\,\mathrm{dB}\) \cite{semtech1276}.
+
+El cuarto caso es el de esta vigilancia: hay que notar una emisión
+aunque no levante una cresta clara sobre el piso.
+
+\section{Interferencias}
+\label{sec:interferencia}
+
+En el Reglamento de Radiocomunicaciones, la interferencia es el efecto de
+una energía no deseada sobre la recepción: la calidad baja, el receptor
+interpreta mal el mensaje, o pierde información que sin esa energía
+habría podido extraer \cite{itur2024}.
+
+El mecanismo, común a todas las formas de abajo, cabe en una frase. La
+energía extra entra por la misma antena, se suma al voltaje útil y baja
+la SINR, o empuja al amplificador a una zona no lineal. En la red eso se
+traduce en reintentos, menos velocidad y enlaces cortados. En una fábrica
+automatizada o en un vehículo, el corte puede parar una máquina o degradar
+una decisión. En el aparato de medida, el espectrograma cambia de la
+manera que se describe en cada caso. Si la señal extra es muy fuerte, el
+propio receptor de medida se satura: el piso sube en muchas cajitas y
+frecuencias que estaban limpias parecen ocupadas. Esa saturación es el
+mismo comportamiento no lineal que fabrica la intermodulación, más abajo.
+
+Hay dos orígenes. En la interferencia \textbf{no intencional} nadie busca
+romper el enlace: un aparato o un error de planificación deposita energía
+en la banda. En la \textbf{maliciosa}, la emisión se hace para bloquear,
+para engañar o para ocupar una banda sin derecho. Un detector que solo
+conoce el aspecto normal marca las dos, porque las dos se apartan de ese
+aspecto. La respuesta práctica es distinta: reparar un equipo, o
+abandonar un canal atacado. La intención no viene escrita en los píxeles.
+En los píxeles sí viene la forma, y la forma es lo que sigue.
+
+\subsection{No intencionales}
+
+\paragraph{Mismo canal.}
+Otro emisor usa el mismo canal al mismo tiempo. Las dos señales caen en
+las mismas cajitas, así que el espectrograma enseña una sola mancha, más
+intensa o más continua. El receptor no puede separarlas por frecuencia y
+la SINR baja. Pasa cuando dos redes Wi-Fi eligen el mismo canal, o cuando
+la red celular privada de la nave de al lado (una red no pública) reutiliza
+la frecuencia propia. El equipo es, simplemente, ese otro transmisor
+lícito o mal planificado, encendido mientras tiene tráfico.
+
+\paragraph{Canal adyacente.}
+El vecino está sintonizado al lado. Los filtros reales no son rectángulos
+perfectos, así que una cola de su energía entra en las cajitas propias.
+El espectrograma muestra una mancha fuerte en el canal vecino y una
+pendiente que se mete en el nuestro. La SINR baja aunque los centros no
+coincidan. Pasa cuando los canales están muy juntos, o cuando el vecino
+está mucho más cerca y llega con más nivel.
+
+\paragraph{Intermodulación.}
+Un elemento no lineal (una unión oxidada, un amplificador saturado) recibe
+dos tonos en \(f_1\) y \(f_2\) y crea tonos nuevos. Entre ellos están
+\(2f_1 - f_2\) y \(2f_2 - f_1\) \cite{pozar2012}. Nadie apuntó un emisor a
+esa frecuencia nueva. El espectrograma enseña rayas en esas frecuencias
+calculadas, y un receptor que esté escuchando ahí oye un embrollo. Aparece
+cuando dos emisiones fuertes iluminan un objeto no lineal, o cuando el
+propio receptor de medida está saturado.
+
+\paragraph{Radiación fuera de la banda permitida.}
+El filtro del emisor es pobre, o el aparato no cumple la máscara de
+emisión, y se sale energía por fuera del canal autorizado. El
+espectrograma muestra potencia fuera del ancho que la licencia permite.
+Los canales vecinos pierden SINR durante todo el tiempo en que ese aparato
+transmite.
+
+\paragraph{Banda compartida de 2,4~GHz.}
+Esa banda la usan a la vez el Wi-Fi, el Bluetooth y los hornos de
+microondas. El magnetrón del horno trabaja cerca de \(2{,}45\,\mathrm{GHz}\)
+y se enciende y se apaga con la red eléctrica, unas \(50\) o \(60\) veces
+por segundo. El espectrograma enseña manchones anchos y sucios, repetidos
+a ese ritmo, encima del Wi-Fi. El Wi-Fi reintenta tramas y la velocidad
+baja. El Bluetooth clásico salta entre \(79\) canales de \(1\,\mathrm{MHz}\)
+\cite{bluetooth}. En la imagen son puntos breves repartidos por la banda.
+Cuando un salto cae dentro del canal Wi-Fi, esa trama se pierde. El
+``equipo'' es el horno o el dispositivo Bluetooth, en el momento en que
+están en uso. Nadie los encendió para tumbar la red; comparten la banda
+por diseño.
+
+\paragraph{Equipo mal configurado.}
+Un punto de acceso en el canal equivocado, con la potencia al máximo o
+con un modo antiguo, produce el mismo efecto que el caso de mismo canal
+o el de canal adyacente. La causa es un ajuste, no una avería distinta.
+Se ve en cuanto ese punto de acceso empieza a anunciar la red.
+
+\paragraph{Aparatos de otro país.}
+Un equipo fabricado para el plan de canales de otro país transmite donde
+el plan local puso otro servicio. En la imagen aparece energía en un
+sitio que debía estar vacío o asignado a otra persona. El receptor local
+ve el mismo problema que en el caso de mismo canal. El aparato lo hace
+durante todo el tiempo que está encendido.
+
+\paragraph{Repetidor móvil no autorizado.}
+Es un aparato que recibe la señal celular y la vuelve a emitir más fuerte,
+para mejorar la cobertura dentro de un edificio. Si no está autorizado, o
+si oscila porque la salida se cuela otra vez en la entrada, también
+reemite ruido. La estación base ve el piso más alto y las llamadas se
+caen. El espectrograma muestra una copia de la señal celular donde la
+planificación no esperaba este emisor de más, y a menudo un piso elevado.
+La gente lo enciende para tener más cobertura. El efecto es un fallo de
+planificación.
+
+\subsection{Maliciosas}
+
+En todas las formas de esta lista el aparato es un transmisor de radio.
+Cambia el momento en que está encendido y el modo en que la energía se
+reparte en frecuencia. Eso es lo que el espectrograma registra. El fin es
+dejar el enlace inservible, hacer que el receptor acepte un mensaje falso,
+u ocupar una banda con licencia ajena. Hacerlo contra un servicio de
+terceros está prohibido \cite{itur2024}. Lo que sigue es la forma de la
+energía, que es lo que un vigilante necesita reconocer. Los nombres
+clásicos de estas formas están desarrollados, como técnicas de guerra
+electrónica, en Poisel \cite{poisel2011}; aquí solo se usa la forma y su
+efecto sobre la SINR y sobre la imagen.
+
+\paragraph{Tono continuo.}
+Un tono permanece encendido en una sola frecuencia. El espectrograma es
+una línea brillante horizontal: una fila, todo el tiempo. El receptor de
+esa frecuencia pierde SINR mientras el tono dura. Si el tono es muy
+fuerte, satura el amplificador de entrada y, por la intermodulación ya
+descrita, estropea también canales cercanos. Se usa cuando se quiere dejar
+un canal inutilizable y no importa que la línea se vea. Varios tonos a la
+vez son la misma idea en varias filas: el espectrograma enseña varias
+líneas brillantes, y cada frecuencia elegida sufre lo mismo que con un
+solo tono.
+
+\paragraph{Barrido, o chirp.}
+La frecuencia del tono se desplaza, en general en línea recta a lo largo
+de la banda, y el recorrido se repite. El espectrograma enseña franjas
+diagonales. Cada canal recibe el golpe durante un instante, una y otra
+vez. La red ve rachas periódicas de errores. Sirve para tocar muchos
+canales con un solo transmisor.
+
+\paragraph{Ruido de banda ancha.}
+Un ruido llena a la vez un trecho ancho de frecuencias, durante todo el
+tiempo que el emisor está activo. En la imagen, un bloque vertical de
+cajitas levanta el piso. Todos los canales de ese trecho pierden SNR en
+una cantidad parecida a la subida del piso. La potencia se reparte, así
+que cada hercio recibe menos que un tono continuo de la misma potencia
+total; el daño, a cambio, es ancho. El ruido de banda parcial es la misma
+idea sobre un recorte de la banda: sube un bloque de cajitas y el resto
+de la imagen sigue como estaba.
+
+\paragraph{Pulsado.}
+El mismo tono, o el mismo ruido, se trocea en el tiempo, con un ciclo de
+trabajo bajo. La línea del espectrograma queda a trazos. La potencia
+promediada en una ventana larga sigue siendo pequeña, así que un detector
+que solo mira ese promedio puede callar, mientras el receptor que
+necesitaba esos instantes los pierde. Sirve para dañar el enlace y
+mantenerse discreto en una medida de potencia media.
+
+\paragraph{Reactivo.}
+Mientras el canal está en silencio, este transmisor permanece apagado.
+Cuando el tráfico legítimo arranca, la energía del canal sube; entonces
+el transmisor reactivo emite sobre ese mismo canal y se apaga al volver
+el silencio. Lo que emite no es una especie nueva de onda: es un ruido
+que cubre el ancho del canal, o un tono dentro de él, encendido solo
+durante la actividad. En el espectrograma, la energía extra coincide en
+el tiempo con las ráfagas legítimas y falta en los huecos. Un promedio
+largo puede parecer normal. Una ventana corta, alineada con el tráfico,
+se ve más brillante o más ancha que el tráfico de siempre. Se usa para
+gastar potencia solo cuando hay algo que estorbar, y para no dibujar la
+línea permanente que delata al tono continuo.
+
+\paragraph{Suplantación y repetición.}
+La suplantación imita una emisión legítima. La repetición graba una
+emisión legítima y la vuelve a radiar más tarde. El espectrograma puede
+verse ordinario, porque la forma y el nivel se copiaron de una señal
+real. El daño está en el contenido. Una señal de navegación por satélite
+falsificada puede llevar al receptor a una posición equivocada: el
+receptor se fía de los tiempos que logró decodificar. Estas formas se
+usan cuando se quiere que el receptor acepte una mentira, no cuando
+basta con dejarlo sordo. Una alarma que solo mira la potencia puede no
+sonar.
+
+\paragraph{Transmisor pirata.}
+Es un emisor sin autorización en una banda que tiene titular, o un
+aparato que permanece encendido más tiempo del ciclo de trabajo que la
+banda permite. En el aire es la misma energía de más que en el caso de
+mismo canal. Lo que cambia es la regla que rompe. El espectrograma
+muestra ocupación donde la licencia pedía silencio, o un ciclo de trabajo
+mayor que el permitido. El titular pierde SINR.
+
+Queda una forma que casi no dibuja una línea, porque se esconde bajo el
+piso. Para describirla hace falta la sección siguiente.
+
+\section{Señales de baja probabilidad de interceptación}
+\label{sec:lpi}
+
+Una señal de \textbf{baja probabilidad de interceptación} está construida
+para que un receptor que no conoce su secreto tenga dificultad en
+notarla y dificultad en leerla. Las propiedades salen de la cuenta que ya
+se hizo con la densidad y con el GPS:
+
+\begin{itemize}
+  \item El mensaje se reparte en mucho más ancho de banda del que su
+        velocidad pediría.
+  \item La potencia por hercio queda baja. En el espectrograma parece un
+        leve cambio del piso, o ruido, y no una línea.
+  \item El receptor previsto conoce el código (ensanchado por secuencia
+        directa) o la lista de saltos (ensanchado por salto de
+        frecuencia) y vuelve a juntar la potencia. Los demás ven ruido.
+  \item Si el código es público, como en el GPS civil, quien conozca ese
+        código público también puede juntarla. La señal es difícil de ver
+        con un detector de energía, y fácil de leer en cuanto el código
+        se conoce. Los enlaces militares guardan el código o la lista de
+        saltos. Entonces verla y leerla son las dos cosas difíciles. A
+        ese caso más estricto se le llama baja probabilidad de
+        interceptación. Al caso más suave, difícil de ver y fácil de leer
+        con un código público, a veces se le llama baja probabilidad de
+        detección.
+\end{itemize}
+
+La usan los satélites de navegación (el ensanchado civil del ejemplo),
+las radios militares y algunos radares que necesitan medir sin anunciar
+su pulso con una cresta evidente. Se usan cuando el enlace tiene que
+funcionar con poca potencia por hercio: porque la señal viene de muy
+lejos, como en el GPS, o porque el emisor no quiere que un vigilante
+simple dibuje una línea brillante.
+
+El ensanchado es una forma, no un motivo. Es interferencia cuando la
+energía es no deseada y degrada la recepción de otro. Un bloqueo que usa
+esta forma ---ensanchado con aspecto de ruido, bajo el piso--- es una
+interferencia maliciosa, y es el caso difícil para un vigilante, porque
+el espectrograma apenas cambia. Una señal GPS autorizada es la señal útil
+del servicio de navegación, aunque viva bajo el piso. Un detector tiene
+que poder notar energía inesperada de esta forma. No tiene que marcar
+como ataque toda señal ensanchada. El GPS del ejemplo sirve de prueba:
+está bajo el ruido y no es un interferente de sí mismo.
+
+\section{Redes tácticas cognitivas}
+\label{sec:cognitiva}
+
+Una \textbf{radio cognitiva} mide la banda y, con lo que encontró, cambia
+la frecuencia, la potencia o la forma de onda \cite{haykin2005}. Una
+\textbf{red inalámbrica táctica cognitiva} es una red de ese tipo usada
+donde un canal fijo es una mala apuesta: unidades militares y enlaces de
+emergencia, en un sitio donde otros emisores y los bloqueos se mueven.
+Los trabajos que presentan MARSS las describen así: necesitan saber si el
+canal está limpio para sostener la calidad de los datos \cite{garlick2024,garlick2025}.
+
+Evitan la interferencia con la medida que esta guía ya construyó, el
+espectrograma del canal actual, y abandonan un canal cuya SINR o cuya
+puntuación de anomalía sale mal. Cambiar de frecuencia en tiempo real
+quiere decir que la próxima emisión usa la ventana de medida más reciente,
+no un plan escrito el día anterior. Algunas de estas redes, además, saltan
+de frecuencia con un patrón, de modo que un bloqueo lento se queda a
+menudo en la frecuencia que la red ya dejó.
+
+\section{Por qué existe MARSS}
+\label{sec:marss}
+
+MARSS (\emph{Machine Learning Aided Resilient Spectrum Surveillance}) se
+diseñó para esa situación. Está en la tesis de Eli Garlick, de 2024, y en
+el artículo de IEEE de 2025 \cite{garlick2024,garlick2025}. La red táctica
+tiene que notar la interferencia para poder irse del canal. Dos obstáculos
+traban las herramientas más directas. El catálogo de formas posibles es
+demasiado grande para grabarlas y etiquetarlas todas de antemano, así que
+un clasificador entrenado con ataques conocidos falla con el ataque
+siguiente, que no estaba en la lista. Y el interferente puede quedar en
+el piso de ruido o por debajo, así que una regla que solo vigila la
+potencia total permanece callada. Es el caso de bajo SNR de la
+sección~\ref{sec:snr}, incluido el bloqueo con aspecto de ruido de la
+sección~\ref{sec:lpi}.
+
+MARSS no usa etiquetas de ataque. Aprende solo espectrogramas limpios.
+Una red convolucional comprime cada espectrograma en un vector corto. El
+entrenamiento empuja a ese vector a quedarse con lo que es estable en un
+canal limpio y a dejar fuera el fondo y el ruido; en la tesis, la
+función de coste de ese entrenamiento es la llamada Soft-HGR
+\cite{garlick2024}. Encima del vector, un bosque de aislamiento dice si
+el caso nuevo se parece a la familia de los canales limpios. Un paso
+posterior puede clasificar el nivel como ruido, bajo, medio o alto. No
+hace falta el nombre del ataque.
+
+La resiliencia está en ese diseño. La alarma puede saltar cuando la
+energía no deseada está escondida cerca del piso y cuando su forma no
+estuvo en ningún catálogo de entrenamiento, que es cuando fallan el
+umbral de energía y el clasificador supervisado. La red puede cambiar de
+canal antes de que el enlace se rompa.
+
+La conciencia del espectro en tiempo real es la otra mitad. Cada ventana
+nueva del espectrograma produce una respuesta reciente de ``limpio o
+no'', y si se usa el segundo paso, un nivel. La respuesta sale mientras
+la radio está trabajando, que es el sentido de ``tiempo real'' en el
+título de la tesis. La tesis y el artículo cuentan que el método se
+probó en simulaciones con GNU Radio y en el aire con radios definidas
+por software. Las tasas de detección están en las tablas de esos
+documentos. No se copian aquí: una tasa, sin el montaje exacto del
+experimento, se lee mal con facilidad.
+
+\begin{thebibliography}{99}
+
+\bibitem{itur2024}
+Unión Internacional de Telecomunicaciones.
+\textit{Reglamento de Radiocomunicaciones}, edición de 2024, artículo~1
+(definiciones, en particular la de interferencia).
+\url{https://www.itu.int/pub/R-REG-RR}
+
+\bibitem{itur525}
+Unión Internacional de Telecomunicaciones.
+Recomendación UIT-R P.525, \textit{Calculation of free-space attenuation}.
+\url{https://www.itu.int/rec/R-REC-P.525}
+
+\bibitem{ieee80211}
+IEEE.
+\textit{IEEE Std 802.11-2020}, Wireless LAN Medium Access Control and
+Physical Layer Specifications.
+La frecuencia central del canal~6 en \(2{,}4\,\mathrm{GHz}\) y la unidad
+de tiempo de \(1024\,\mu\mathrm{s}\) se mantienen en ediciones posteriores.
+\url{https://standards.ieee.org/standard/802_11-2020.html}
+
+\bibitem{etsi328}
+ETSI.
+EN 300 328, \textit{Wideband transmission systems; Data transmission
+equipment operating in the 2,4 GHz band}.
+Límite de potencia radiada del orden de \(20\,\mathrm{dBm}\) para estos
+equipos.
+
+\bibitem{keysight150}
+Keysight Technologies.
+Application Note 150, \textit{Spectrum Analysis Basics}.
+Definiciones de dBm, ancho de resolución, calibración y piso de ruido
+térmico \(kTB\).
+\url{https://www.keysight.com/us/en/assets/7018-06714/application-notes/5952-0292.pdf}
+
+\bibitem{oppenheim2009}
+A.~V. Oppenheim and R.~W. Schafer.
+\textit{Discrete-Time Signal Processing}, 3.ª~ed. Pearson, 2009.
+Transformada rápida de Fourier, ventana y transformada de tiempo corto.
+
+\bibitem{koenig1946}
+W.~Koenig, H.~K. Dunn, and L.~Y. Lacy.
+``The Sound Spectrograph.''
+\textit{Journal of the Acoustical Society of America}, 18(1), 1946.
+El espectrógrafo como instrumento que produce el espectrograma.
+
+\bibitem{welch1967}
+P.~Welch.
+``The use of fast Fourier transform for the estimation of power spectra:
+A method based on time averaging over short, modified periodograms.''
+\textit{IEEE Transactions on Audio and Electroacoustics}, 15(2), 1967.
+\url{https://doi.org/10.1109/TAU.1967.1161901}
+
+\bibitem{sigmf}
+B.~Hilburn et~al.
+SigMF: the Signal Metadata Format specification.
+Archivo de muestras más metadatos de frecuencia central, frecuencia de
+muestreo e instante.
+\url{https://github.com/gnuradio/SigMF}
+
+\bibitem{mitola1995}
+J.~Mitola.
+``The software radio architecture.''
+\textit{IEEE Communications Magazine}, 33(5), 1995.
+\url{https://doi.org/10.1109/35.393001}
+
+\bibitem{gps200}
+Global Positioning Systems Directorate.
+IS-GPS-200, \textit{Navstar GPS Space Segment/Navigation User Interfaces}.
+Potencia mínima recibida de la señal civil L1 C/A y longitud del código.
+
+\bibitem{semtech1276}
+Semtech.
+Datasheet SX1276/77/78/79, módem LoRa.
+Límites de SNR de demodulación según el factor de ensanchado, hasta unos
+\(-20\,\mathrm{dB}\) en el factor más alto.
+\url{https://www.semtech.com/products/wireless-rf/lora-connect/sx1276}
+
+\bibitem{pozar2012}
+D.~M. Pozar.
+\textit{Microwave Engineering}, 4.ª~ed. Wiley, 2012.
+Productos de intermodulación en un dispositivo no lineal, entre ellos
+\(2f_1-f_2\).
+
+\bibitem{bluetooth}
+Bluetooth Special Interest Group.
+\textit{Bluetooth Core Specification}.
+El Bluetooth clásico salta en \(79\) canales de \(1\,\mathrm{MHz}\) en la
+banda de \(2{,}4\,\mathrm{GHz}\).
+\url{https://www.bluetooth.com/specifications/specs/}
+
+\bibitem{poisel2011}
+R.~A. Poisel.
+\textit{Modern Communications Jamming Principles and Techniques},
+2.ª~ed. Artech House, 2011.
+Catálogo de las formas de bloqueo (tono, barrido, banda ancha, pulsado,
+reactivo). Se cita como referencia de los nombres, no como procedimiento.
+
+\bibitem{haykin2005}
+S.~Haykin.
+``Cognitive radio: brain-empowered wireless communications.''
+\textit{IEEE Journal on Selected Areas in Communications}, 23(2), 2005.
+\url{https://doi.org/10.1109/JSAC.2004.839380}
+
+\bibitem{garlick2024}
+E.~Garlick.
+\textit{An Unsupervised Machine Learning Approach to Real-Time Spectrum
+Sensing in Dynamic Communication Channels}.
+Tesis de M.A.Sc., University of British Columbia, diciembre de 2024.
+Define MARSS, la pérdida Soft-HGR y el contexto de las redes tácticas
+cognitivas.
+\url{https://doi.org/10.14288/1.0447994}
+
+\bibitem{garlick2025}
+E.~Garlick, N.~Hesham, Md.~Z. Hassan, I.~Ahmed, A.~Chaaban, and
+Md.~J. Hossain.
+``Machine Learning Aided Resilient Spectrum Surveillance for Cognitive
+Tactical Wireless Networks: Design and Proof-of-Concept.''
+\textit{IEEE Transactions on Machine Learning in Communications and
+Networking}, vol.~3, pp.~814--834, 2025.
+\url{https://doi.org/10.1109/TMLCN.2025.3585849}
+
+\end{thebibliography}
+
+\end{document}
