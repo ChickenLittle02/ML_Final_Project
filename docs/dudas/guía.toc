@@ -1,0 +1,63 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{Cómo usar esta guía}{3}{section*.2}%
+\contentsline {section}{\numberline {1}Frecuencia, potencia y duración}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}La onda y la potencia}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}El decibelio y el dBm}{4}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Qué responde la medición, y qué pide otro dato}{6}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Un ejemplo con unidades}{6}{subsection.1.4}%
+\contentsline {subsection}{\numberline {1.5}Cuatro lecturas que conviene tener separadas}{7}{subsection.1.5}%
+\contentsline {section}{\numberline {2}Lo que capta la antena}{7}{section.2}%
+\contentsline {section}{\numberline {3}La señal I/Q y su archivo}{8}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Cómo se guarda, y en qué datos queda}{8}{subsection.3.1}%
+\contentsline {section}{\numberline {4}Separar frecuencias con Fourier}{8}{section.4}%
+\contentsline {subsection}{\numberline {4.1}El radar y el vigilante del espectro}{9}{subsection.4.1}%
+\contentsline {section}{\numberline {5}Espectrógrafo y espectrograma}{9}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Por qué unos ejes dicen dBm y otros dicen dB}{9}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}De los valores del instrumento a la imagen}{10}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Qué significa ``100~kHz a \(-\)40~dB''}{10}{subsection.5.3}%
+\contentsline {section}{\numberline {6}Densidad espectral de potencia}{10}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Qué es, y en qué se diferencia de la potencia total}{10}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}De qué datos sale, cómo se calcula y qué valores toma}{11}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Pasos desde la captura de un SDR hasta la gráfica}{12}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Dos muestras de cómo se ve}{12}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}En qué datos queda, listos para trabajar}{14}{subsection.6.5}%
+\contentsline {section}{\numberline {7}La radio definida por software}{15}{section.7}%
+\contentsline {section}{\numberline {8}La relación señal a ruido}{15}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Qué mide}{15}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Tres maneras de calcularlo}{16}{subsection.8.2}%
+\contentsline {paragraph}{Si las potencias están en vatios o en milivatios.}{16}{section*.3}%
+\contentsline {paragraph}{Si las potencias ya están en dBm.}{16}{section*.4}%
+\contentsline {paragraph}{Si se mide voltaje en lugar de potencia.}{16}{section*.5}%
+\contentsline {subsection}{\numberline {8.3}Qué número es alto}{16}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}De dónde sale la potencia del ruido}{17}{subsection.8.4}%
+\contentsline {paragraph}{Medirlo.}{17}{section*.6}%
+\contentsline {paragraph}{Calcular el mínimo térmico.}{17}{section*.7}%
+\contentsline {subsection}{\numberline {8.5}Un piso de \(-\)101~dBm en un canal de 20~MHz}{17}{subsection.8.5}%
+\contentsline {subsection}{\numberline {8.6}Qué significa bajo SNR}{18}{subsection.8.6}%
+\contentsline {subsection}{\numberline {8.7}Otras relaciones parecidas}{18}{subsection.8.7}%
+\contentsline {subsection}{\numberline {8.8}Un detector de anomalías cuando el SNR es bajo}{18}{subsection.8.8}%
+\contentsline {subsection}{\numberline {8.9}Dónde aparece un SNR bajo}{18}{subsection.8.9}%
+\contentsline {section}{\numberline {9}Interferencias}{19}{section.9}%
+\contentsline {subsection}{\numberline {9.1}No intencionales y maliciosas}{20}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}No intencionales}{20}{subsection.9.2}%
+\contentsline {paragraph}{Mismo canal.}{20}{section*.8}%
+\contentsline {paragraph}{Canal adyacente.}{20}{section*.9}%
+\contentsline {paragraph}{Intermodulación.}{20}{section*.10}%
+\contentsline {paragraph}{Radiación fuera de la banda permitida.}{21}{section*.11}%
+\contentsline {paragraph}{Redes privadas vecinas.}{21}{section*.12}%
+\contentsline {paragraph}{Banda compartida de 2,4~GHz.}{21}{section*.13}%
+\contentsline {paragraph}{Equipo mal configurado.}{21}{section*.14}%
+\contentsline {paragraph}{Aparatos de otro país.}{21}{section*.15}%
+\contentsline {paragraph}{Repetidor móvil no autorizado.}{21}{section*.16}%
+\contentsline {subsection}{\numberline {9.3}Maliciosas}{21}{subsection.9.3}%
+\contentsline {paragraph}{Tono continuo.}{22}{section*.17}%
+\contentsline {paragraph}{Barrido, o chirp.}{22}{section*.18}%
+\contentsline {paragraph}{Ruido de banda ancha y de banda parcial.}{22}{section*.19}%
+\contentsline {paragraph}{Pulsado.}{22}{section*.20}%
+\contentsline {paragraph}{Suplantación.}{22}{section*.21}%
+\contentsline {paragraph}{Repetición.}{22}{section*.22}%
+\contentsline {paragraph}{Transmisor pirata.}{22}{section*.23}%
+\contentsline {subsection}{\numberline {9.4}El caso reactivo}{22}{subsection.9.4}%
+\contentsline {section}{\numberline {10}Señales de baja probabilidad de interceptación}{23}{section.10}%
+\contentsline {section}{\numberline {11}Redes tácticas cognitivas}{23}{section.11}%
+\contentsline {section}{\numberline {12}Por qué existe MARSS}{24}{section.12}%

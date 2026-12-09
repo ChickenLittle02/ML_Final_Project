@@ -270,6 +270,36 @@ Es un repositorio gigante mantenido por el gobierno de Estados Unidos con medici
 **RadioML 2016.10A:**
 Es el dataset más famoso en internet para aprender a clasificar modulaciones de radio con muestras sintéticas [16], [45]. Sin embargo, se aclara fuertemente que **no debe ser el dataset principal de este proyecto** porque sus etiquetas indican únicamente qué tipo de modulación digital tiene la señal (como BPSK o QAM) y no si el canal está desocupado o si existe una interferencia en el aire [45].
 
+## 4.3. Revisión de 2026 para detección no supervisada de anomalías
+
+La sección 4.2 alcanza para espacios en blanco y para clasificar interferencias ya etiquetadas. El problema de detectar un ataque desconocido, entrenando solo con lo normal y midiendo el resultado desde −10 dB hasta +20 dB, pide otra cosa: una clase normal aislable, ataques que se puedan dejar fuera del entrenamiento y muestras crudas de las que salgan tanto un vector de estadísticas como un espectrograma. En diciembre de 2026 se revisaron Zenodo, Mendeley Data, IEEE DataPort, Kaggle, GitHub, Hugging Face y arXiv. El detalle y la decisión de datos están en la sección 5 de `Detección_de_anomalías_y_ataques_en_el_espectro_con_aprendizaje.md`. Aquí queda el resultado.
+
+Ningún conjunto abierto cumple esas condiciones y, al mismo tiempo, cae en una banda del cuadro cubano. La combinación que sí cierra el experimento es esta:
+
+1. Lo normal se toma de WIRID-LAB, una captura real de Wi-Fi en 2,4 GHz hecha en Bogotá, con carpetas separadas de tráfico limpio y de un jammer, a 15 millones de muestras por segundo, en formato SigMF y con licencia CC BY 4.0 [46].
+2. El barrido de potencia y los ataques que esa captura no trae (tono, barrido, banda ancha, banda parcial y pulso) se generan encima de ese IQ con TorchSig o con un script equivalente [47]. Un tipo de ataque se reserva para la prueba.
+3. WASD sirve de segundo banco: trae espectro celular medido y, encima, tono, chirp y pulso con la interferencia entre −10 dB y +10 dB respecto de la señal legítima [48]. La banda es LTE y 5G de una ciudad de Corea, no Wi-Fi ni televisión cubana.
+
+El resto de lo revisado entra como respaldo o se deja fuera:
+
+**Jammer sets de CIPSEC.** Cuatro grabaciones reales en 2,4 GHz a 5 Msps: pulsado, banda ancha, tono continuo y barrido. Cada archivo empieza sin jammer [49]. Pesan 496 MB. Zenodo no declara licencia y hay una sola toma por tipo, así que no alcanzan para repetir el experimento varias veces con capturas independientes.
+
+**FedJam.** Espectrogramas reales de Wi-Fi y 5G, con tráfico benigno y tres jammers (tono, pulsado y ruido ancho), publicados con licencia MIT [50]. Las imágenes son PNG a color de 224×224 y no hay IQ, así que la energía y la curtosis calculadas sobre el color de la imagen no son la potencia de la señal.
+
+**Espectrogramas de dron en 2,4 GHz (Mendeley `y3nv3ycdcv`).** Wi-Fi, Bluetooth y un dron DJI, con el IQ reconstruido a partir de las imágenes [51]. En la misma imagen conviven varias clases, así que cuesta aislar un tramo que sea solo normal.
+
+**PSD de ElectroSense.** 47 sensores en Europa, seis horas cada uno, barriendo de 24 MHz a 1,7 GHz en saltos de 2 MHz, 1,7 GB en NumPy [52]. Sirve para ver un piso de ruido real, incluida la FM. No trae ataques, el plan de bandas es europeo y la licencia es un copyright con atribución, no una Creative Commons.
+
+**IQ de Gante.** Wi-Fi de 5 GHz, LTE en 806 MHz y DVB-T en 482 MHz, 666 MB, CC BY [53]. No hay ataques. El canal de televisión es DVB-T de 8 MHz y muchas tomas están muestreadas a 1 Msps, por debajo del ancho del canal.
+
+**CRAWDAD OWL-InIT.** La grilla de SNR más completa de las revisadas: de −20 dB a +20 dB, de dos en dos, con Wi-Fi, Bluetooth y 802.15.4 en 2,4 GHz [54]. Cada ventana tiene 128 muestras, y con eso no se arma un espectrograma de 64×64. Las tecnologías se grabaron por separado, no una encima de la otra.
+
+**WiFiSpectralJam y el barrido de Ali et al.** Los dos miden 2,4 y 5 GHz con una tarjeta Wi-Fi comercial y un jammer controlado [55], [56]. Guardan resúmenes del barrido (ruido, RSSI, magnitud máxima), no el vector de la FFT ni el IQ. Sirven para una tabla de atributos y no para el autoencoder sobre el espectrograma.
+
+**Sensing de DVB-T en CSV.** Seis archivos pequeños, CC0, con potencia y autovalores de un OFDM de 8 MHz a 2 GHz [57]. La etiqueta dice si el generador estaba encendido. Es ocupación de canal, no un ataque.
+
+**DTMB y América Latina.** No apareció un conjunto abierto de muestras DTMB de 6 u 8 MHz. El catálogo de OnAir tiene dos filas de Camagüey, a 593 y 605 MHz, ambas de 6 MHz, con SNR reportado de −3,7 dB y 12,6 dB, y no incluye la señal [58]. Una captura cubana de IQ circuló en 2026 por un enlace que caduca [59]. El trabajo de Quito en 470–698 MHz es ISDB-Tb y los datos quedan a solicitud [60]. LACETEL describe un monitor de televisión digital y no publica las series [61]. La única captura latinoamericana abierta que separa lo normal de un ataque es WIRID-LAB [46].
+
 ---
 
 # Sección 5: Algoritmos de aprendizaje automático y procesamiento de datos
@@ -398,13 +428,15 @@ Tomando en cuenta todo lo aprendido en la literatura y considerando que **no con
 
 # Conclusión General del Estado del Arte
 
-Esta revisión bibliográfica del estado del arte nos permite sacar tres conclusiones fundamentales para nuestro trabajo:
+Esta revisión bibliográfica del estado del arte nos permite sacar cuatro conclusiones fundamentales para nuestro trabajo:
 
 En primer lugar, hemos verificado que el monitoreo del espectro mediante aprendizaje automático ha dejado atrás las reglas estáticas rígidas para adoptar modelos adaptativos. Los modelos clásicos tabulares como el Bosque Aleatorio son imbatibles en rapidez y bajo consumo de cómputo sobre tablas de atributos, mientras que las redes convolucionales sobre espectrogramas son la herramienta más potente para detectar firmas de interferencias complejas dentro del ruido.
 
 En segundo lugar, aprendimos que el procesamiento adecuado de los datos (transformar señales crudas a imágenes de tiempo-frecuencia con la Transformada de Fourier de Tiempo Corto, normalizar potencias y respetar una división temporal estricta sin mezclar el pasado con el futuro) es más importante para el éxito final que el solo hecho de usar una red neuronal gigante.
 
 En tercer lugar, demostramos que no necesitamos comprar antenas ni receptores costosos para realizar un proyecto científico de excelente calidad. La ruta trazada con la **Línea A** (usando datos reales de `LOG-a-TEC` para predecir espacios en blanco con Bosque Aleatorio y redes LSTM) y la **Línea B** (usando datos reales de `Fraunhofer` para clasificar interferencias con Bosque Aleatorio y redes convolucionales) nos permite construir un experimento completo, con métricas estrictas y totalmente realizable dentro del alcance universitario [36], [41].
+
+En cuarto lugar, la revisión de 2026 para detectar un ataque desconocido no encontró un solo conjunto que cubra banda cubana, clase normal aislable y barrido de SNR. La ruta de esa línea es el Wi-Fi real de WIRID-LAB, los jammers sintéticos de TorchSig y, como segundo banco, WASD [46], [47], [48]. No hay muestras abiertas de DTMB.
 
 ---
 
@@ -433,6 +465,7 @@ Las citas entre corchetes del texto apuntan a esta lista. La columna «Parte» i
 | 3.3 Errores de clasificación | Parte 3; el umbral 90 % / 10 % es [19] | [13], [19], [31] |
 | 4.1 Tipos de archivo y SigMF | Parte 4 (Kendry) | [35] |
 | 4.2 Catálogo de conjuntos | Parte 4 | [16], [36], [37], [38], [39], [40], [41], [42], [43], [44], [45] |
+| 4.3 Revisión de 2026 para anomalías no supervisadas | Revisión posterior a las partes | [46], [47], [48], [49], [50], [51], [52], [53], [54], [55], [56], [57], [58], [59], [60], [61] |
 | 5.1 Preprocesamiento | Parte 5 (Diego), sin bibliografía propia; se apoya en Partes 1 y 2 | [16], [17], [24] |
 | 5.2 Tablas frente a espectrogramas | Parte 5, apoyada en Partes 1 y 2 | [16], [17], [24] |
 | 5.3 Elección de algoritmos | Parte 5; el 99 % de Bosque Aleatorio es [23], de la Parte 2. LSTM y autoencoders vienen de [31], [32], [18] y [28] | [18], [20], [23], [24], [28], [31], [32] |
@@ -497,6 +530,25 @@ Las citas entre corchetes del texto apuntan a esta lista. La columna «Parte» i
 43. **Gowri, A. B., Wicht, J. y Salehi, H.** (2026). *Extended Spectrogram Dataset for Deep Learning-Based RF-Frame Detection: Wi-Fi, Bluetooth, and 5G Packets*. Fraunhofer Fordatis. https://doi.org/10.24406/fordatis/478
 44. **NIST / NASCTN.** *CBRS Sharing Ecosystem Assessment (SEA): Data Access*. Mediciones 2024–2026. https://pages.nist.gov/SEA-DATA/
 45. **DeepSig.** *Datasets: colecciones históricas RadioML y advertencias de uso*. https://www.deepsig.ai/datasets/
+
+## Referencias de la revisión de conjuntos para detección de anomalías (2026)
+
+46. **Rugeles, J., Guillen, E. y Sampaio Cardoso, L.** (2024). *WiFi 2.4 GHz Jamming attack scenario P2 measurements using ADALM Pluto and Maia SDR* (versión 1.0) [conjunto de datos]. Zenodo. https://doi.org/10.5281/zenodo.10456777
+47. **TorchDSP.** *TorchSig* [software]. Licencia MIT. https://github.com/TorchDSP/torchsig
+48. **Kim, B., Kim, J. y Kim, H.** (2024). Wireless Anomaly Signal Dataset (WASD): An open dataset for wireless cellular spectrum monitoring and anomaly detection. *IEEE Access*. https://doi.org/10.1109/ACCESS.2024.3521946. Datos: https://github.com/bk-squared/WASD
+49. **Lampropulos, A.** (2019). *Jammer data sets* [conjunto de datos]. Zenodo. https://doi.org/10.5281/zenodo.3461578
+50. **Panitsas, I., Ofeidis, I. y Tassiulas, L.** *FedJam: A multi-modal federated learning framework for jamming detection*. arXiv:2508.09369. https://arxiv.org/abs/2508.09369. Datos: https://huggingface.co/datasets/panitsasi/FedJam
+51. **Aloui, R., Ghouil, C. y colaboradores.** (2026). *Synthetic RF Spectrograms and IQ Signals for UAV Detection (2.4 GHz band)* [conjunto de datos]. Mendeley Data, V1. https://doi.org/10.17632/y3nv3ycdcv.1
+52. **Scalingi, A.** (2023). *ElectroSense PSD Spectrum Dataset* [conjunto de datos]. Zenodo. https://doi.org/10.5281/zenodo.7521246
+53. **Fontaine, J. y Shahid, A.** (2023). *IQ signals captured from LTE, WiFi, and DVB-T* [conjunto de datos]. IEEE DataPort. https://doi.org/10.21227/5g7m-gf53
+54. **Schmidt, M., Block, D. y Meier, U.** *CRAWDAD dataset owl/init* [conjunto de datos]. IEEE DataPort. https://doi.org/10.15783/c7-zn22-9y94
+55. *WiFiSpectralJam: A large-scale open Wi-Fi spectral scan dataset with controlled RF jamming*. arXiv:2608.15728. https://arxiv.org/html/2608.15728. Datos: https://www.kaggle.com/datasets/daniaherzalla/radio-frequency-jamming
+56. **Ali, A. S.** *RF Jamming Dataset Using CM4 and JamRF enabled HackRF* [conjunto de datos]. IEEE DataPort. https://doi.org/10.21227/mekj-vw56
+57. **Kułacz, Ł.** (2024). *DVB-T Spectrum Sensing for Federated Learning* [conjunto de datos]. Zenodo. https://doi.org/10.5281/zenodo.13771228
+58. **OnAir channels.** *dtmb/CU.csv* (Camagüey, DTMB de 6 MHz). CC0. https://github.com/adswill/OnAir-channels/blob/main/dtmb/CU.csv
+59. **OnAir, issue 719.** (2026). Captura temporal de IQ DTMB de 6 MHz, compartida por un enlace que caduca. https://github.com/adswill/OnAir/issues/719
+60. **Andrade, K., Patiño, F. y Sánchez-Almeida, T.** (2023). A spectrum analyzer in the 470 to 698 MHz band using software defined radio for the analysis of digital terrestrial television signals. *Engineering Proceedings*, 47, 22. https://doi.org/10.3390/engproc2023047022
+61. **Mena Valdés, A. I., Morejón Betancourt, D., Cabrera Alvarez, R. R. y Hernández Sánchez, Y.** (2020). Monitorización de la señal de televisión digital mediante el escaneo de canales utilizando la caja decodificadora SDP160. *Ingeniería Electrónica, Automática y Comunicaciones*, 41(2). http://scielo.sld.cu/pdf/eac/v41n2/1815-5928-eac-41-02-30.pdf
 
 ## Referencia de la Parte 2 que no quedó citada en el cuerpo
 
