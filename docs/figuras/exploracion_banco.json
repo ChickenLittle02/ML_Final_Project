@@ -1,0 +1,2332 @@
+{
+  "occupancy_threshold_db": 6.0,
+  "sample_seed_figures": 0,
+  "seeds": {
+    "0": {
+      "floor": {
+        "floor_mid_median": 366.98063127109936,
+        "floor_mid_db": 25.64643143396343,
+        "floor_edge_median": 283.7235107373896,
+        "floor_min": 192.54871279779513,
+        "floor_max": 367.5997638362823,
+        "capture_noise_offset_db": 0.2739233746429086,
+        "generator_version": "1.1",
+        "counts": {
+          "train": 6000,
+          "val": 2000,
+          "test_normal": 3060,
+          "test_attack": 2940,
+          "dev": 300,
+          "per_combo_test": 70,
+          "per_combo_dev": 50
+        }
+      },
+      "partitions": {
+        "train": {
+          "n": 6000,
+          "n_attack": 0,
+          "n_normal": 6000,
+          "normal_type": {
+            "wifi": 4187,
+            "silence": 1199,
+            "wifi_short": 614
+          },
+          "attack_type": {
+            "none": 6000
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            0
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "val": {
+          "n": 2000,
+          "n_attack": 0,
+          "n_normal": 2000,
+          "normal_type": {
+            "wifi": 1416,
+            "silence": 385,
+            "wifi_short": 199
+          },
+          "attack_type": {
+            "none": 2000
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            0
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "test_normal": {
+          "n": 3060,
+          "n_attack": 0,
+          "n_normal": 3060,
+          "normal_type": {
+            "wifi": 2165,
+            "wifi_short": 297,
+            "silence": 598
+          },
+          "attack_type": {
+            "none": 3060
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            0
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "dev_ataques": {
+          "n": 300,
+          "n_attack": 300,
+          "n_normal": 0,
+          "normal_type": {
+            "wifi": 219,
+            "silence": 57,
+            "wifi_short": 24
+          },
+          "attack_type": {
+            "tone": 150,
+            "broadband": 150
+          },
+          "inr_values": [
+            -10.0,
+            -5.0,
+            0.0
+          ],
+          "inr_est_mean": -48.4169921875,
+          "inr_est_mae": 43.4169921875,
+          "seed_unique": [
+            0
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "test_attack": {
+          "n": 2940,
+          "n_attack": 2940,
+          "n_normal": 0,
+          "normal_type": {
+            "wifi": 2023,
+            "wifi_short": 293,
+            "silence": 624
+          },
+          "attack_type": {
+            "tone": 490,
+            "broadband": 490,
+            "sweep": 490,
+            "partial": 490,
+            "pulse": 490,
+            "weak": 490
+          },
+          "inr_values": [
+            -10.0,
+            -5.0,
+            0.0,
+            5.0,
+            10.0,
+            15.0,
+            20.0
+          ],
+          "inr_est_mean": -38.43666458129883,
+          "inr_est_mae": 43.43666076660156,
+          "seed_unique": [
+            0
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        }
+      }
+    },
+    "1": {
+      "floor": {
+        "floor_mid_median": 346.78495431400086,
+        "floor_mid_db": 25.400602468198812,
+        "floor_edge_median": 268.1510435920557,
+        "floor_min": 181.93567408978646,
+        "floor_max": 347.2484955004201,
+        "capture_noise_offset_db": 0.023643249400513433,
+        "generator_version": "1.1",
+        "counts": {
+          "train": 6000,
+          "val": 2000,
+          "test_normal": 3060,
+          "test_attack": 2940,
+          "dev": 300,
+          "per_combo_test": 70,
+          "per_combo_dev": 50
+        }
+      },
+      "partitions": {
+        "train": {
+          "n": 6000,
+          "n_attack": 0,
+          "n_normal": 6000,
+          "normal_type": {
+            "wifi_short": 611,
+            "wifi": 4223,
+            "silence": 1166
+          },
+          "attack_type": {
+            "none": 6000
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            1
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "val": {
+          "n": 2000,
+          "n_attack": 0,
+          "n_normal": 2000,
+          "normal_type": {
+            "wifi": 1380,
+            "wifi_short": 228,
+            "silence": 392
+          },
+          "attack_type": {
+            "none": 2000
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            1
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "test_normal": {
+          "n": 3060,
+          "n_attack": 0,
+          "n_normal": 3060,
+          "normal_type": {
+            "silence": 615,
+            "wifi": 2137,
+            "wifi_short": 308
+          },
+          "attack_type": {
+            "none": 3060
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            1
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "dev_ataques": {
+          "n": 300,
+          "n_attack": 300,
+          "n_normal": 0,
+          "normal_type": {
+            "wifi": 207,
+            "wifi_short": 36,
+            "silence": 57
+          },
+          "attack_type": {
+            "tone": 150,
+            "broadband": 150
+          },
+          "inr_values": [
+            -10.0,
+            -5.0,
+            0.0
+          ],
+          "inr_est_mean": -48.464141845703125,
+          "inr_est_mae": 43.464141845703125,
+          "seed_unique": [
+            1
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "test_attack": {
+          "n": 2940,
+          "n_attack": 2940,
+          "n_normal": 0,
+          "normal_type": {
+            "silence": 612,
+            "wifi": 2045,
+            "wifi_short": 283
+          },
+          "attack_type": {
+            "tone": 490,
+            "broadband": 490,
+            "sweep": 490,
+            "partial": 490,
+            "pulse": 490,
+            "weak": 490
+          },
+          "inr_values": [
+            -10.0,
+            -5.0,
+            0.0,
+            5.0,
+            10.0,
+            15.0,
+            20.0
+          ],
+          "inr_est_mean": -38.43901443481445,
+          "inr_est_mae": 43.43901443481445,
+          "seed_unique": [
+            1
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        }
+      }
+    },
+    "2": {
+      "floor": {
+        "floor_mid_median": 309.16397870794776,
+        "floor_mid_db": 24.901888877052734,
+        "floor_edge_median": 238.87677615110061,
+        "floor_min": 161.97401295812398,
+        "floor_max": 309.7740246512345,
+        "capture_noise_offset_db": -0.4767757315013672,
+        "generator_version": "1.1",
+        "counts": {
+          "train": 6000,
+          "val": 2000,
+          "test_normal": 3060,
+          "test_attack": 2940,
+          "dev": 300,
+          "per_combo_test": 70,
+          "per_combo_dev": 50
+        }
+      },
+      "partitions": {
+        "train": {
+          "n": 6000,
+          "n_attack": 0,
+          "n_normal": 6000,
+          "normal_type": {
+            "wifi": 4194,
+            "wifi_short": 613,
+            "silence": 1193
+          },
+          "attack_type": {
+            "none": 6000
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            2
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "val": {
+          "n": 2000,
+          "n_attack": 0,
+          "n_normal": 2000,
+          "normal_type": {
+            "wifi": 1410,
+            "silence": 409,
+            "wifi_short": 181
+          },
+          "attack_type": {
+            "none": 2000
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            2
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "test_normal": {
+          "n": 3060,
+          "n_attack": 0,
+          "n_normal": 3060,
+          "normal_type": {
+            "wifi": 2191,
+            "silence": 578,
+            "wifi_short": 291
+          },
+          "attack_type": {
+            "none": 3060
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            2
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "dev_ataques": {
+          "n": 300,
+          "n_attack": 300,
+          "n_normal": 0,
+          "normal_type": {
+            "wifi": 215,
+            "wifi_short": 35,
+            "silence": 50
+          },
+          "attack_type": {
+            "tone": 150,
+            "broadband": 150
+          },
+          "inr_values": [
+            -10.0,
+            -5.0,
+            0.0
+          ],
+          "inr_est_mean": -48.43686294555664,
+          "inr_est_mae": 43.43686294555664,
+          "seed_unique": [
+            2
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "test_attack": {
+          "n": 2940,
+          "n_attack": 2940,
+          "n_normal": 0,
+          "normal_type": {
+            "wifi": 2068,
+            "silence": 548,
+            "wifi_short": 324
+          },
+          "attack_type": {
+            "tone": 490,
+            "broadband": 490,
+            "sweep": 490,
+            "partial": 490,
+            "pulse": 490,
+            "weak": 490
+          },
+          "inr_values": [
+            -10.0,
+            -5.0,
+            0.0,
+            5.0,
+            10.0,
+            15.0,
+            20.0
+          ],
+          "inr_est_mean": -38.44481658935547,
+          "inr_est_mae": 43.44481658935547,
+          "seed_unique": [
+            2
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        }
+      }
+    },
+    "3": {
+      "floor": {
+        "floor_mid_median": 285.2600336766619,
+        "floor_mid_db": 24.55240929142033,
+        "floor_edge_median": 220.41514084017138,
+        "floor_min": 149.45228547469796,
+        "floor_max": 285.7454578487177,
+        "capture_noise_offset_db": -0.8287016657127513,
+        "generator_version": "1.1",
+        "counts": {
+          "train": 6000,
+          "val": 2000,
+          "test_normal": 3060,
+          "test_attack": 2940,
+          "dev": 300,
+          "per_combo_test": 70,
+          "per_combo_dev": 50
+        }
+      },
+      "partitions": {
+        "train": {
+          "n": 6000,
+          "n_attack": 0,
+          "n_normal": 6000,
+          "normal_type": {
+            "wifi": 4239,
+            "silence": 1182,
+            "wifi_short": 579
+          },
+          "attack_type": {
+            "none": 6000
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            3
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "val": {
+          "n": 2000,
+          "n_attack": 0,
+          "n_normal": 2000,
+          "normal_type": {
+            "silence": 386,
+            "wifi": 1390,
+            "wifi_short": 224
+          },
+          "attack_type": {
+            "none": 2000
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            3
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "test_normal": {
+          "n": 3060,
+          "n_attack": 0,
+          "n_normal": 3060,
+          "normal_type": {
+            "silence": 641,
+            "wifi": 2113,
+            "wifi_short": 306
+          },
+          "attack_type": {
+            "none": 3060
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            3
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "dev_ataques": {
+          "n": 300,
+          "n_attack": 300,
+          "n_normal": 0,
+          "normal_type": {
+            "wifi": 206,
+            "silence": 64,
+            "wifi_short": 30
+          },
+          "attack_type": {
+            "tone": 150,
+            "broadband": 150
+          },
+          "inr_values": [
+            -10.0,
+            -5.0,
+            0.0
+          ],
+          "inr_est_mean": -48.42741394042969,
+          "inr_est_mae": 43.42741394042969,
+          "seed_unique": [
+            3
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "test_attack": {
+          "n": 2940,
+          "n_attack": 2940,
+          "n_normal": 0,
+          "normal_type": {
+            "wifi": 2098,
+            "silence": 564,
+            "wifi_short": 278
+          },
+          "attack_type": {
+            "tone": 490,
+            "broadband": 490,
+            "sweep": 490,
+            "partial": 490,
+            "pulse": 490,
+            "weak": 490
+          },
+          "inr_values": [
+            -10.0,
+            -5.0,
+            0.0,
+            5.0,
+            10.0,
+            15.0,
+            20.0
+          ],
+          "inr_est_mean": -38.437435150146484,
+          "inr_est_mae": 43.437435150146484,
+          "seed_unique": [
+            3
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        }
+      }
+    },
+    "4": {
+      "floor": {
+        "floor_mid_median": 422.8594660516843,
+        "floor_mid_db": 26.2619605706988,
+        "floor_edge_median": 327.1165679830517,
+        "floor_min": 221.546448646506,
+        "floor_max": 423.45649285320246,
+        "capture_noise_offset_db": 0.8861122111447353,
+        "generator_version": "1.1",
+        "counts": {
+          "train": 6000,
+          "val": 2000,
+          "test_normal": 3060,
+          "test_attack": 2940,
+          "dev": 300,
+          "per_combo_test": 70,
+          "per_combo_dev": 50
+        }
+      },
+      "partitions": {
+        "train": {
+          "n": 6000,
+          "n_attack": 0,
+          "n_normal": 6000,
+          "normal_type": {
+            "wifi": 4196,
+            "silence": 1209,
+            "wifi_short": 595
+          },
+          "attack_type": {
+            "none": 6000
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            4
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "val": {
+          "n": 2000,
+          "n_attack": 0,
+          "n_normal": 2000,
+          "normal_type": {
+            "wifi_short": 179,
+            "wifi": 1413,
+            "silence": 408
+          },
+          "attack_type": {
+            "none": 2000
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            4
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "test_normal": {
+          "n": 3060,
+          "n_attack": 0,
+          "n_normal": 3060,
+          "normal_type": {
+            "silence": 613,
+            "wifi": 2151,
+            "wifi_short": 296
+          },
+          "attack_type": {
+            "none": 3060
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            4
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "dev_ataques": {
+          "n": 300,
+          "n_attack": 300,
+          "n_normal": 0,
+          "normal_type": {
+            "wifi": 210,
+            "silence": 61,
+            "wifi_short": 29
+          },
+          "attack_type": {
+            "tone": 150,
+            "broadband": 150
+          },
+          "inr_values": [
+            -10.0,
+            -5.0,
+            0.0
+          ],
+          "inr_est_mean": -48.46194839477539,
+          "inr_est_mae": 43.46194839477539,
+          "seed_unique": [
+            4
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "test_attack": {
+          "n": 2940,
+          "n_attack": 2940,
+          "n_normal": 0,
+          "normal_type": {
+            "wifi": 2079,
+            "silence": 583,
+            "wifi_short": 278
+          },
+          "attack_type": {
+            "tone": 490,
+            "broadband": 490,
+            "sweep": 490,
+            "partial": 490,
+            "pulse": 490,
+            "weak": 490
+          },
+          "inr_values": [
+            -10.0,
+            -5.0,
+            0.0,
+            5.0,
+            10.0,
+            15.0,
+            20.0
+          ],
+          "inr_est_mean": -38.43307113647461,
+          "inr_est_mae": 43.43307113647461,
+          "seed_unique": [
+            4
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        }
+      }
+    },
+    "5": {
+      "floor": {
+        "floor_mid_median": 396.9546632391322,
+        "floor_mid_db": 25.987409082003623,
+        "floor_edge_median": 307.0606248762236,
+        "floor_min": 207.86631030981013,
+        "floor_max": 397.51538350587384,
+        "capture_noise_offset_db": 0.6100058474907604,
+        "generator_version": "1.1",
+        "counts": {
+          "train": 6000,
+          "val": 2000,
+          "test_normal": 3060,
+          "test_attack": 2940,
+          "dev": 300,
+          "per_combo_test": 70,
+          "per_combo_dev": 50
+        }
+      },
+      "partitions": {
+        "train": {
+          "n": 6000,
+          "n_attack": 0,
+          "n_normal": 6000,
+          "normal_type": {
+            "wifi": 4277,
+            "silence": 1161,
+            "wifi_short": 562
+          },
+          "attack_type": {
+            "none": 6000
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            5
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "val": {
+          "n": 2000,
+          "n_attack": 0,
+          "n_normal": 2000,
+          "normal_type": {
+            "wifi": 1382,
+            "wifi_short": 215,
+            "silence": 403
+          },
+          "attack_type": {
+            "none": 2000
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            5
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "test_normal": {
+          "n": 3060,
+          "n_attack": 0,
+          "n_normal": 3060,
+          "normal_type": {
+            "wifi": 2144,
+            "silence": 618,
+            "wifi_short": 298
+          },
+          "attack_type": {
+            "none": 3060
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            5
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "dev_ataques": {
+          "n": 300,
+          "n_attack": 300,
+          "n_normal": 0,
+          "normal_type": {
+            "wifi_short": 27,
+            "silence": 51,
+            "wifi": 222
+          },
+          "attack_type": {
+            "tone": 150,
+            "broadband": 150
+          },
+          "inr_values": [
+            -10.0,
+            -5.0,
+            0.0
+          ],
+          "inr_est_mean": -48.42110061645508,
+          "inr_est_mae": 43.42110061645508,
+          "seed_unique": [
+            5
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "test_attack": {
+          "n": 2940,
+          "n_attack": 2940,
+          "n_normal": 0,
+          "normal_type": {
+            "wifi_short": 275,
+            "wifi": 2070,
+            "silence": 595
+          },
+          "attack_type": {
+            "tone": 490,
+            "broadband": 490,
+            "sweep": 490,
+            "partial": 490,
+            "pulse": 490,
+            "weak": 490
+          },
+          "inr_values": [
+            -10.0,
+            -5.0,
+            0.0,
+            5.0,
+            10.0,
+            15.0,
+            20.0
+          ],
+          "inr_est_mean": -38.43461990356445,
+          "inr_est_mae": 43.43461990356445,
+          "seed_unique": [
+            5
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        }
+      }
+    },
+    "6": {
+      "floor": {
+        "floor_mid_median": 351.3109300153433,
+        "floor_mid_db": 25.456916618088425,
+        "floor_edge_median": 271.37410127294896,
+        "floor_min": 183.9570312194542,
+        "floor_max": 352.04473330516726,
+        "capture_noise_offset_db": 0.07632870294388638,
+        "generator_version": "1.1",
+        "counts": {
+          "train": 6000,
+          "val": 2000,
+          "test_normal": 3060,
+          "test_attack": 2940,
+          "dev": 300,
+          "per_combo_test": 70,
+          "per_combo_dev": 50
+        }
+      },
+      "partitions": {
+        "train": {
+          "n": 6000,
+          "n_attack": 0,
+          "n_normal": 6000,
+          "normal_type": {
+            "wifi": 4232,
+            "silence": 1190,
+            "wifi_short": 578
+          },
+          "attack_type": {
+            "none": 6000
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            6
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "val": {
+          "n": 2000,
+          "n_attack": 0,
+          "n_normal": 2000,
+          "normal_type": {
+            "wifi": 1409,
+            "silence": 394,
+            "wifi_short": 197
+          },
+          "attack_type": {
+            "none": 2000
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            6
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "test_normal": {
+          "n": 3060,
+          "n_attack": 0,
+          "n_normal": 3060,
+          "normal_type": {
+            "silence": 639,
+            "wifi": 2121,
+            "wifi_short": 300
+          },
+          "attack_type": {
+            "none": 3060
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            6
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "dev_ataques": {
+          "n": 300,
+          "n_attack": 300,
+          "n_normal": 0,
+          "normal_type": {
+            "wifi": 218,
+            "wifi_short": 31,
+            "silence": 51
+          },
+          "attack_type": {
+            "tone": 150,
+            "broadband": 150
+          },
+          "inr_values": [
+            -10.0,
+            -5.0,
+            0.0
+          ],
+          "inr_est_mean": -48.45026779174805,
+          "inr_est_mae": 43.45026779174805,
+          "seed_unique": [
+            6
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "test_attack": {
+          "n": 2940,
+          "n_attack": 2940,
+          "n_normal": 0,
+          "normal_type": {
+            "wifi": 2066,
+            "silence": 568,
+            "wifi_short": 306
+          },
+          "attack_type": {
+            "tone": 490,
+            "broadband": 490,
+            "sweep": 490,
+            "partial": 490,
+            "pulse": 490,
+            "weak": 490
+          },
+          "inr_values": [
+            -10.0,
+            -5.0,
+            0.0,
+            5.0,
+            10.0,
+            15.0,
+            20.0
+          ],
+          "inr_est_mean": -38.437564849853516,
+          "inr_est_mae": 43.437564849853516,
+          "seed_unique": [
+            6
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        }
+      }
+    },
+    "7": {
+      "floor": {
+        "floor_mid_median": 365.05943147259177,
+        "floor_mid_db": 25.623635731126264,
+        "floor_edge_median": 282.45967985211604,
+        "floor_min": 191.23878385718197,
+        "floor_max": 365.637503048867,
+        "capture_noise_offset_db": 0.25019093320933394,
+        "generator_version": "1.1",
+        "counts": {
+          "train": 6000,
+          "val": 2000,
+          "test_normal": 3060,
+          "test_attack": 2940,
+          "dev": 300,
+          "per_combo_test": 70,
+          "per_combo_dev": 50
+        }
+      },
+      "partitions": {
+        "train": {
+          "n": 6000,
+          "n_attack": 0,
+          "n_normal": 6000,
+          "normal_type": {
+            "wifi": 4267,
+            "silence": 1159,
+            "wifi_short": 574
+          },
+          "attack_type": {
+            "none": 6000
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            7
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "val": {
+          "n": 2000,
+          "n_attack": 0,
+          "n_normal": 2000,
+          "normal_type": {
+            "silence": 423,
+            "wifi_short": 186,
+            "wifi": 1391
+          },
+          "attack_type": {
+            "none": 2000
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            7
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "test_normal": {
+          "n": 3060,
+          "n_attack": 0,
+          "n_normal": 3060,
+          "normal_type": {
+            "wifi": 2162,
+            "silence": 573,
+            "wifi_short": 325
+          },
+          "attack_type": {
+            "none": 3060
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            7
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "dev_ataques": {
+          "n": 300,
+          "n_attack": 300,
+          "n_normal": 0,
+          "normal_type": {
+            "wifi": 212,
+            "silence": 56,
+            "wifi_short": 32
+          },
+          "attack_type": {
+            "tone": 150,
+            "broadband": 150
+          },
+          "inr_values": [
+            -10.0,
+            -5.0,
+            0.0
+          ],
+          "inr_est_mean": -48.47022247314453,
+          "inr_est_mae": 43.47022247314453,
+          "seed_unique": [
+            7
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "test_attack": {
+          "n": 2940,
+          "n_attack": 2940,
+          "n_normal": 0,
+          "normal_type": {
+            "silence": 581,
+            "wifi": 2089,
+            "wifi_short": 270
+          },
+          "attack_type": {
+            "tone": 490,
+            "broadband": 490,
+            "sweep": 490,
+            "partial": 490,
+            "pulse": 490,
+            "weak": 490
+          },
+          "inr_values": [
+            -10.0,
+            -5.0,
+            0.0,
+            5.0,
+            10.0,
+            15.0,
+            20.0
+          ],
+          "inr_est_mean": -38.437767028808594,
+          "inr_est_mae": 43.437767028808594,
+          "seed_unique": [
+            7
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        }
+      }
+    },
+    "8": {
+      "floor": {
+        "floor_mid_median": 318.4967762390315,
+        "floor_mid_db": 25.031050408513217,
+        "floor_edge_median": 246.02931435776048,
+        "floor_min": 166.87730882677818,
+        "floor_max": 318.912602126324,
+        "capture_noise_offset_db": -0.34605544678887856,
+        "generator_version": "1.1",
+        "counts": {
+          "train": 6000,
+          "val": 2000,
+          "test_normal": 3060,
+          "test_attack": 2940,
+          "dev": 300,
+          "per_combo_test": 70,
+          "per_combo_dev": 50
+        }
+      },
+      "partitions": {
+        "train": {
+          "n": 6000,
+          "n_attack": 0,
+          "n_normal": 6000,
+          "normal_type": {
+            "wifi_short": 599,
+            "wifi": 4224,
+            "silence": 1177
+          },
+          "attack_type": {
+            "none": 6000
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            8
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "val": {
+          "n": 2000,
+          "n_attack": 0,
+          "n_normal": 2000,
+          "normal_type": {
+            "wifi": 1376,
+            "silence": 403,
+            "wifi_short": 221
+          },
+          "attack_type": {
+            "none": 2000
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            8
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "test_normal": {
+          "n": 3060,
+          "n_attack": 0,
+          "n_normal": 3060,
+          "normal_type": {
+            "wifi": 2137,
+            "silence": 583,
+            "wifi_short": 340
+          },
+          "attack_type": {
+            "none": 3060
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            8
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "dev_ataques": {
+          "n": 300,
+          "n_attack": 300,
+          "n_normal": 0,
+          "normal_type": {
+            "silence": 66,
+            "wifi": 212,
+            "wifi_short": 22
+          },
+          "attack_type": {
+            "tone": 150,
+            "broadband": 150
+          },
+          "inr_values": [
+            -10.0,
+            -5.0,
+            0.0
+          ],
+          "inr_est_mean": -48.42900085449219,
+          "inr_est_mae": 43.42900085449219,
+          "seed_unique": [
+            8
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "test_attack": {
+          "n": 2940,
+          "n_attack": 2940,
+          "n_normal": 0,
+          "normal_type": {
+            "wifi": 2071,
+            "silence": 587,
+            "wifi_short": 282
+          },
+          "attack_type": {
+            "tone": 490,
+            "broadband": 490,
+            "sweep": 490,
+            "partial": 490,
+            "pulse": 490,
+            "weak": 490
+          },
+          "inr_values": [
+            -10.0,
+            -5.0,
+            0.0,
+            5.0,
+            10.0,
+            15.0,
+            20.0
+          ],
+          "inr_est_mean": -38.431190490722656,
+          "inr_est_mae": 43.431190490722656,
+          "seed_unique": [
+            8
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        }
+      }
+    },
+    "9": {
+      "floor": {
+        "floor_mid_median": 408.6182768793466,
+        "floor_mid_db": 26.113177880681533,
+        "floor_edge_median": 315.65597306194354,
+        "floor_min": 214.19961777309263,
+        "floor_max": 409.3858468715023,
+        "capture_noise_offset_db": 0.7404984079401693,
+        "generator_version": "1.1",
+        "counts": {
+          "train": 6000,
+          "val": 2000,
+          "test_normal": 3060,
+          "test_attack": 2940,
+          "dev": 300,
+          "per_combo_test": 70,
+          "per_combo_dev": 50
+        }
+      },
+      "partitions": {
+        "train": {
+          "n": 6000,
+          "n_attack": 0,
+          "n_normal": 6000,
+          "normal_type": {
+            "wifi": 4230,
+            "silence": 1185,
+            "wifi_short": 585
+          },
+          "attack_type": {
+            "none": 6000
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            9
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "val": {
+          "n": 2000,
+          "n_attack": 0,
+          "n_normal": 2000,
+          "normal_type": {
+            "wifi": 1423,
+            "silence": 396,
+            "wifi_short": 181
+          },
+          "attack_type": {
+            "none": 2000
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            9
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "test_normal": {
+          "n": 3060,
+          "n_attack": 0,
+          "n_normal": 3060,
+          "normal_type": {
+            "silence": 572,
+            "wifi": 2176,
+            "wifi_short": 312
+          },
+          "attack_type": {
+            "none": 3060
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            9
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "dev_ataques": {
+          "n": 300,
+          "n_attack": 300,
+          "n_normal": 0,
+          "normal_type": {
+            "wifi": 209,
+            "silence": 63,
+            "wifi_short": 28
+          },
+          "attack_type": {
+            "tone": 150,
+            "broadband": 150
+          },
+          "inr_values": [
+            -10.0,
+            -5.0,
+            0.0
+          ],
+          "inr_est_mean": -48.44059753417969,
+          "inr_est_mae": 43.44059753417969,
+          "seed_unique": [
+            9
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "test_attack": {
+          "n": 2940,
+          "n_attack": 2940,
+          "n_normal": 0,
+          "normal_type": {
+            "wifi": 2063,
+            "silence": 561,
+            "wifi_short": 316
+          },
+          "attack_type": {
+            "tone": 490,
+            "broadband": 490,
+            "sweep": 490,
+            "partial": 490,
+            "pulse": 490,
+            "weak": 490
+          },
+          "inr_values": [
+            -10.0,
+            -5.0,
+            0.0,
+            5.0,
+            10.0,
+            15.0,
+            20.0
+          ],
+          "inr_est_mean": -38.43778610229492,
+          "inr_est_mae": 43.43778610229492,
+          "seed_unique": [
+            9
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        }
+      }
+    },
+    "10": {
+      "floor": {
+        "floor_mid_median": 425.73598063593454,
+        "floor_mid_db": 26.291403556770362,
+        "floor_edge_median": 328.71085048436606,
+        "floor_min": 222.83288874780305,
+        "floor_max": 426.49993170491234,
+        "capture_noise_offset_db": 0.9120034192579507,
+        "generator_version": "1.1",
+        "counts": {
+          "train": 6000,
+          "val": 2000,
+          "test_normal": 3060,
+          "test_attack": 2940,
+          "dev": 300,
+          "per_combo_test": 70,
+          "per_combo_dev": 50
+        }
+      },
+      "partitions": {
+        "train": {
+          "n": 6000,
+          "n_attack": 0,
+          "n_normal": 6000,
+          "normal_type": {
+            "wifi": 4153,
+            "silence": 1254,
+            "wifi_short": 593
+          },
+          "attack_type": {
+            "none": 6000
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            10
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "val": {
+          "n": 2000,
+          "n_attack": 0,
+          "n_normal": 2000,
+          "normal_type": {
+            "wifi": 1414,
+            "wifi_short": 192,
+            "silence": 394
+          },
+          "attack_type": {
+            "none": 2000
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            10
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "test_normal": {
+          "n": 3060,
+          "n_attack": 0,
+          "n_normal": 3060,
+          "normal_type": {
+            "wifi": 2140,
+            "wifi_short": 297,
+            "silence": 623
+          },
+          "attack_type": {
+            "none": 3060
+          },
+          "inr_values": [],
+          "inr_est_mean": null,
+          "inr_est_mae": null,
+          "seed_unique": [
+            10
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "dev_ataques": {
+          "n": 300,
+          "n_attack": 300,
+          "n_normal": 0,
+          "normal_type": {
+            "wifi": 208,
+            "wifi_short": 22,
+            "silence": 70
+          },
+          "attack_type": {
+            "tone": 150,
+            "broadband": 150
+          },
+          "inr_values": [
+            -10.0,
+            -5.0,
+            0.0
+          ],
+          "inr_est_mean": -48.42743682861328,
+          "inr_est_mae": 43.42743682861328,
+          "seed_unique": [
+            10
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        },
+        "test_attack": {
+          "n": 2940,
+          "n_attack": 2940,
+          "n_normal": 0,
+          "normal_type": {
+            "wifi": 2018,
+            "silence": 612,
+            "wifi_short": 310
+          },
+          "attack_type": {
+            "tone": 490,
+            "broadband": 490,
+            "sweep": 490,
+            "partial": 490,
+            "pulse": 490,
+            "weak": 490
+          },
+          "inr_values": [
+            -10.0,
+            -5.0,
+            0.0,
+            5.0,
+            10.0,
+            15.0,
+            20.0
+          ],
+          "inr_est_mean": -38.434085845947266,
+          "inr_est_mae": 43.434085845947266,
+          "seed_unique": [
+            10
+          ],
+          "version_unique": [
+            "1.1"
+          ]
+        }
+      }
+    }
+  },
+  "seed0_spec": {
+    "train": {
+      "n": 6000,
+      "n_nan": 0,
+      "n_inf": 0,
+      "min_db": -7.334804058074951,
+      "max_db": 33.81138229370117,
+      "mean_db": 10.235819379488627,
+      "occ_cell_mean": 0.4355379638671875,
+      "occ_cell_p10": 0.027099609375,
+      "occ_cell_p50": 0.4840087890625,
+      "occ_cell_p90": 0.7004638671875001,
+      "occ_time_mean": 0.43235677083333335,
+      "n_almost_empty": 0,
+      "by_type": {
+        "silence": {
+          "n": 1199,
+          "occ_cell_mean": 0.02880655754795663,
+          "occ_time_mean": 0.0,
+          "occ_time_p10": 0.0,
+          "occ_time_p50": 0.0,
+          "occ_time_p90": 0.0,
+          "mean_db": 2.694852828979492
+        },
+        "wifi": {
+          "n": 4187,
+          "occ_cell_mean": 0.5353940349220803,
+          "occ_time_mean": 0.539695038213518,
+          "occ_time_p10": 0.34375,
+          "occ_time_p50": 0.53125,
+          "occ_time_p90": 0.734375,
+          "mean_db": 12.054515838623047
+        },
+        "wifi_short": {
+          "n": 614,
+          "occ_cell_mean": 0.5488499942742264,
+          "occ_time_mean": 0.5446864820846905,
+          "occ_time_p10": 0.359375,
+          "occ_time_p50": 0.546875,
+          "occ_time_p90": 0.734375,
+          "mean_db": 12.415575981140137
+        }
+      }
+    },
+    "val": {
+      "n": 2000,
+      "n_nan": 0,
+      "n_inf": 0,
+      "min_db": -6.608321666717529,
+      "max_db": 32.89749526977539,
+      "mean_db": 10.253966331481934,
+      "occ_cell_mean": 0.436056884765625,
+      "occ_cell_p10": 0.0290283203125,
+      "occ_cell_p50": 0.481689453125,
+      "occ_cell_p90": 0.69921875,
+      "occ_time_mean": 0.43259375,
+      "n_almost_empty": 0,
+      "by_type": {
+        "silence": {
+          "n": 385,
+          "occ_cell_mean": 0.029275948660714285,
+          "occ_time_mean": 0.0,
+          "occ_time_p10": 0.0,
+          "occ_time_p50": 0.0,
+          "occ_time_p90": 0.0,
+          "mean_db": 2.6987993717193604
+        },
+        "wifi": {
+          "n": 1416,
+          "occ_cell_mean": 0.5323127703478108,
+          "occ_time_mean": 0.5359948799435028,
+          "occ_time_p10": 0.34375,
+          "occ_time_p50": 0.53125,
+          "occ_time_p90": 0.734375,
+          "mean_db": 12.04083251953125
+        },
+        "wifi_short": {
+          "n": 199,
+          "occ_cell_mean": 0.5381288768059045,
+          "occ_time_mean": 0.5337625628140703,
+          "occ_time_p10": 0.328125,
+          "occ_time_p50": 0.53125,
+          "occ_time_p90": 0.734375,
+          "mean_db": 12.185401916503906
+        }
+      }
+    },
+    "test_normal": {
+      "n": 3060,
+      "n_nan": 0,
+      "n_inf": 0,
+      "min_db": -7.419101715087891,
+      "max_db": 33.47616958618164,
+      "mean_db": 10.272584988520695,
+      "occ_cell_mean": 0.4359885620915033,
+      "occ_cell_p10": 0.028564453125,
+      "occ_cell_p50": 0.4796142578125,
+      "occ_cell_p90": 0.694580078125,
+      "occ_time_mean": 0.43258272058823527,
+      "n_almost_empty": 0,
+      "by_type": {
+        "silence": {
+          "n": 598,
+          "occ_cell_mean": 0.0291825616638796,
+          "occ_time_mean": 0.0,
+          "occ_time_p10": 0.0,
+          "occ_time_p50": 0.0,
+          "occ_time_p90": 0.0,
+          "mean_db": 2.696476697921753
+        },
+        "wifi": {
+          "n": 2165,
+          "occ_cell_mean": 0.534621508732679,
+          "occ_time_mean": 0.5385897806004619,
+          "occ_time_p10": 0.34375,
+          "occ_time_p50": 0.53125,
+          "occ_time_p90": 0.71875,
+          "mean_db": 12.171112060546875
+        },
+        "wifi_short": {
+          "n": 297,
+          "occ_cell_mean": 0.5360884232954546,
+          "occ_time_mean": 0.5308291245791246,
+          "occ_time_p10": 0.34375,
+          "occ_time_p50": 0.53125,
+          "occ_time_p90": 0.71875,
+          "mean_db": 12.155771255493164
+        }
+      }
+    },
+    "dev_ataques": {
+      "n": 300,
+      "n_nan": 0,
+      "n_inf": 0,
+      "min_db": -6.274511337280273,
+      "max_db": 32.73350524902344,
+      "mean_db": 11.141855716705322,
+      "occ_cell_mean": 0.47063802083333334,
+      "occ_cell_p10": 0.051074218750000004,
+      "occ_cell_p50": 0.5355224609375,
+      "occ_cell_p90": 0.713623046875,
+      "occ_time_mean": 0.45135416666666667,
+      "n_almost_empty": 0,
+      "by_type": {}
+    },
+    "test_attack": {
+      "n": 2940,
+      "n_nan": 0,
+      "n_inf": 0,
+      "min_db": -6.870135307312012,
+      "max_db": 35.81209182739258,
+      "mean_db": 11.102931578954061,
+      "occ_cell_mean": 0.5004433560533589,
+      "occ_cell_p10": 0.053955078125,
+      "occ_cell_p50": 0.5386962890625,
+      "occ_cell_p90": 0.8149658203125,
+      "occ_time_mean": 0.4831260629251701,
+      "n_almost_empty": 0,
+      "by_type": {}
+    }
+  },
+  "seed0_silence": {
+    "train": {
+      "n_silence": 1199,
+      "n_sampled": 200,
+      "mean_db": 2.6726725101470947,
+      "median_db": 2.6863608360290527,
+      "p10_db": 0.4149382203817368,
+      "p90_db": 4.922412586212158,
+      "indices_sample": [
+        7,
+        5997
+      ]
+    },
+    "val": {
+      "n_silence": 385,
+      "n_sampled": 200,
+      "mean_db": 2.685368537902832,
+      "median_db": 2.70015287399292,
+      "p10_db": 0.4205310672521593,
+      "p90_db": 4.93650689125061,
+      "indices_sample": [
+        8,
+        1999
+      ]
+    },
+    "test_normal": {
+      "n_silence": 598,
+      "n_sampled": 200,
+      "mean_db": 2.6795058250427246,
+      "median_db": 2.691462755203247,
+      "p10_db": 0.41201494932174687,
+      "p90_db": 4.934184789657593,
+      "indices_sample": [
+        8,
+        3057
+      ]
+    }
+  },
+  "seed0_iq_sample": {
+    "train": {
+      "n_windows": 15,
+      "indices": [
+        0,
+        99,
+        245,
+        451,
+        1051,
+        1616,
+        1844,
+        3000,
+        3062,
+        3815,
+        3895,
+        4877,
+        5094,
+        5476,
+        5999
+      ],
+      "abs_max_max": 35.603797912597656,
+      "abs_max_median": 33.01821517944336,
+      "power_median": 58.35953903198242,
+      "n_nonfinite": 0,
+      "n_all_zero": 0
+    },
+    "val": {
+      "n_windows": 15,
+      "indices": [
+        0,
+        5,
+        44,
+        66,
+        178,
+        350,
+        784,
+        1000,
+        1104,
+        1455,
+        1525,
+        1689,
+        1707,
+        1725,
+        1999
+      ],
+      "abs_max_max": 40.2312126159668,
+      "abs_max_median": 33.133460998535156,
+      "power_median": 42.70335006713867,
+      "n_nonfinite": 0,
+      "n_all_zero": 0
+    },
+    "test_normal": {
+      "n_windows": 15,
+      "indices": [
+        0,
+        785,
+        1160,
+        1171,
+        1408,
+        1530,
+        1602,
+        1878,
+        1973,
+        2097,
+        2332,
+        2460,
+        2999,
+        3047,
+        3059
+      ],
+      "abs_max_max": 36.215553283691406,
+      "abs_max_median": 32.149810791015625,
+      "power_median": 48.80708312988281,
+      "n_nonfinite": 0,
+      "n_all_zero": 0
+    },
+    "dev_ataques": {
+      "n_windows": 15,
+      "indices": [
+        0,
+        21,
+        90,
+        106,
+        108,
+        123,
+        142,
+        150,
+        151,
+        158,
+        201,
+        211,
+        262,
+        277,
+        299
+      ],
+      "abs_max_max": 37.95722579956055,
+      "abs_max_median": 32.83852767944336,
+      "power_median": 47.606143951416016,
+      "n_nonfinite": 0,
+      "n_all_zero": 0
+    },
+    "test_attack": {
+      "n_windows": 15,
+      "indices": [
+        0,
+        142,
+        246,
+        665,
+        703,
+        773,
+        930,
+        1106,
+        1177,
+        1470,
+        1827,
+        2093,
+        2312,
+        2444,
+        2939
+      ],
+      "abs_max_max": 45.59043502807617,
+      "abs_max_median": 33.437095642089844,
+      "power_median": 40.240333557128906,
+      "n_nonfinite": 0,
+      "n_all_zero": 0
+    }
+  },
+  "cross_seed_train": {
+    "0": {
+      "train_mean_db": 10.235819379488627,
+      "train_occ_cell_mean": 0.4355379638671875,
+      "wifi_occ_cell_mean": 0.5353940349220803,
+      "silence": {
+        "n_silence": 1199,
+        "n_sampled": 200,
+        "mean_db": 2.6726725101470947,
+        "median_db": 2.6863608360290527,
+        "p10_db": 0.4149382203817368,
+        "p90_db": 4.922412586212158,
+        "indices_sample": [
+          7,
+          5997
+        ]
+      },
+      "first_200_mean_db": 10.829689979553223,
+      "last_200_mean_db": 10.305171966552734,
+      "n_almost_empty": 0,
+      "max_db": 33.81138229370117,
+      "min_db": -7.334804058074951
+    },
+    "1": {
+      "train_mean_db": 10.255595445632935,
+      "train_occ_cell_mean": 0.4368302001953125,
+      "wifi_occ_cell_mean": 0.534936217033211,
+      "silence": {
+        "n_silence": 1166,
+        "n_sampled": 200,
+        "mean_db": 2.6714980602264404,
+        "median_db": 2.6846959590911865,
+        "p10_db": 0.40913131833076505,
+        "p90_db": 4.92281494140625,
+        "indices_sample": [
+          2,
+          5996
+        ]
+      },
+      "first_200_mean_db": 9.714550018310547,
+      "last_200_mean_db": 10.06945514678955,
+      "n_almost_empty": 0,
+      "max_db": 33.722042083740234,
+      "min_db": -7.851249694824219
+    },
+    "2": {
+      "train_mean_db": 10.163933674494425,
+      "train_occ_cell_mean": 0.43181396484375,
+      "wifi_occ_cell_mean": 0.5304794493435563,
+      "silence": {
+        "n_silence": 1193,
+        "n_sampled": 200,
+        "mean_db": 2.684873580932617,
+        "median_db": 2.6950387954711914,
+        "p10_db": 0.4223059475421907,
+        "p90_db": 4.939607954025267,
+        "indices_sample": [
+          12,
+          5990
+        ]
+      },
+      "first_200_mean_db": 10.309131622314453,
+      "last_200_mean_db": 10.078768730163574,
+      "n_almost_empty": 0,
+      "max_db": 33.33340072631836,
+      "min_db": -8.971674919128418
+    },
+    "3": {
+      "train_mean_db": 10.210855722427368,
+      "train_occ_cell_mean": 0.43430965169270835,
+      "wifi_occ_cell_mean": 0.5330416892434832,
+      "silence": {
+        "n_silence": 1182,
+        "n_sampled": 200,
+        "mean_db": 2.7020998001098633,
+        "median_db": 2.715426206588745,
+        "p10_db": 0.43702414631843567,
+        "p90_db": 4.948369932174682,
+        "indices_sample": [
+          2,
+          5999
+        ]
+      },
+      "first_200_mean_db": 10.110020637512207,
+      "last_200_mean_db": 10.411206245422363,
+      "n_almost_empty": 0,
+      "max_db": 33.489845275878906,
+      "min_db": -7.2387495040893555
+    },
+    "4": {
+      "train_mean_db": 10.206608613332113,
+      "train_occ_cell_mean": 0.43398347981770835,
+      "wifi_occ_cell_mean": 0.5352754111058151,
+      "silence": {
+        "n_silence": 1209,
+        "n_sampled": 200,
+        "mean_db": 2.6992263793945312,
+        "median_db": 2.710470199584961,
+        "p10_db": 0.434006726741791,
+        "p90_db": 4.9553483486175525,
+        "indices_sample": [
+          1,
+          5998
+        ]
+      },
+      "first_200_mean_db": 10.309162139892578,
+      "last_200_mean_db": 10.186371803283691,
+      "n_almost_empty": 0,
+      "max_db": 33.58206558227539,
+      "min_db": -7.259103775024414
+    },
+    "5": {
+      "train_mean_db": 10.274784008661905,
+      "train_occ_cell_mean": 0.43790364583333335,
+      "wifi_occ_cell_mean": 0.5350424851494915,
+      "silence": {
+        "n_silence": 1161,
+        "n_sampled": 200,
+        "mean_db": 2.686617136001587,
+        "median_db": 2.698892593383789,
+        "p10_db": 0.4218117743730549,
+        "p90_db": 4.938267755508423,
+        "indices_sample": [
+          3,
+          5997
+        ]
+      },
+      "first_200_mean_db": 10.813794136047363,
+      "last_200_mean_db": 9.948227882385254,
+      "n_almost_empty": 0,
+      "max_db": 33.90415573120117,
+      "min_db": -6.908145904541016
+    },
+    "6": {
+      "train_mean_db": 10.190728227297464,
+      "train_occ_cell_mean": 0.4331700846354167,
+      "wifi_occ_cell_mean": 0.5320139778584299,
+      "silence": {
+        "n_silence": 1190,
+        "n_sampled": 200,
+        "mean_db": 2.6921942234039307,
+        "median_db": 2.7065796852111816,
+        "p10_db": 0.4308147042989732,
+        "p90_db": 4.939482545852661,
+        "indices_sample": [
+          5,
+          5999
+        ]
+      },
+      "first_200_mean_db": 10.26374626159668,
+      "last_200_mean_db": 10.296843528747559,
+      "n_almost_empty": 0,
+      "max_db": 33.445491790771484,
+      "min_db": -7.967040538787842
+    },
+    "7": {
+      "train_mean_db": 10.239299337069193,
+      "train_occ_cell_mean": 0.4359754231770833,
+      "wifi_occ_cell_mean": 0.5324026733140965,
+      "silence": {
+        "n_silence": 1159,
+        "n_sampled": 200,
+        "mean_db": 2.681502103805542,
+        "median_db": 2.695399522781372,
+        "p10_db": 0.4179066658020022,
+        "p90_db": 4.928340578079224,
+        "indices_sample": [
+          1,
+          5996
+        ]
+      },
+      "first_200_mean_db": 10.489997863769531,
+      "last_200_mean_db": 10.566247940063477,
+      "n_almost_empty": 0,
+      "max_db": 33.48192596435547,
+      "min_db": -7.018632411956787
+    },
+    "8": {
+      "train_mean_db": 10.155004858970642,
+      "train_occ_cell_mean": 0.43108235677083334,
+      "wifi_occ_cell_mean": 0.5292774547230114,
+      "silence": {
+        "n_silence": 1177,
+        "n_sampled": 200,
+        "mean_db": 2.7161471843719482,
+        "median_db": 2.7257184982299805,
+        "p10_db": 0.45880733430385595,
+        "p90_db": 4.9693252563476555,
+        "indices_sample": [
+          5,
+          5998
+        ]
+      },
+      "first_200_mean_db": 9.99690055847168,
+      "last_200_mean_db": 10.183433532714844,
+      "n_almost_empty": 0,
+      "max_db": 34.03014373779297,
+      "min_db": -7.095078468322754
+    },
+    "9": {
+      "train_mean_db": 10.268278042475382,
+      "train_occ_cell_mean": 0.43715641276041667,
+      "wifi_occ_cell_mean": 0.5370936184064716,
+      "silence": {
+        "n_silence": 1185,
+        "n_sampled": 200,
+        "mean_db": 2.6543099880218506,
+        "median_db": 2.6671152114868164,
+        "p10_db": 0.3890231251716614,
+        "p90_db": 4.904918146133422,
+        "indices_sample": [
+          5,
+          5998
+        ]
+      },
+      "first_200_mean_db": 10.384517669677734,
+      "last_200_mean_db": 9.738602638244629,
+      "n_almost_empty": 0,
+      "max_db": 34.53895950317383,
+      "min_db": -8.015250205993652
+    },
+    "10": {
+      "train_mean_db": 10.147733330726624,
+      "train_occ_cell_mean": 0.4308281656901042,
+      "wifi_occ_cell_mean": 0.5360550378679569,
+      "silence": {
+        "n_silence": 1254,
+        "n_sampled": 200,
+        "mean_db": 2.667067527770996,
+        "median_db": 2.6818666458129883,
+        "p10_db": 0.4021003901958466,
+        "p90_db": 4.917377376556396,
+        "indices_sample": [
+          3,
+          5997
+        ]
+      },
+      "first_200_mean_db": 10.263128280639648,
+      "last_200_mean_db": 10.577914237976074,
+      "n_almost_empty": 0,
+      "max_db": 33.64700698852539,
+      "min_db": -7.00150203704834
+    }
+  },
+  "seed0_attack_table": {
+    "tone": {
+      "-10": 70,
+      "-5": 70,
+      "0": 70,
+      "5": 70,
+      "10": 70,
+      "15": 70,
+      "20": 70
+    },
+    "broadband": {
+      "-10": 70,
+      "-5": 70,
+      "0": 70,
+      "5": 70,
+      "10": 70,
+      "15": 70,
+      "20": 70
+    },
+    "sweep": {
+      "-10": 70,
+      "-5": 70,
+      "0": 70,
+      "5": 70,
+      "10": 70,
+      "15": 70,
+      "20": 70
+    },
+    "partial": {
+      "-10": 70,
+      "-5": 70,
+      "0": 70,
+      "5": 70,
+      "10": 70,
+      "15": 70,
+      "20": 70
+    },
+    "pulse": {
+      "-10": 70,
+      "-5": 70,
+      "0": 70,
+      "5": 70,
+      "10": 70,
+      "15": 70,
+      "20": 70
+    },
+    "weak": {
+      "-10": 70,
+      "-5": 70,
+      "0": 70,
+      "5": 70,
+      "10": 70,
+      "15": 70,
+      "20": 70
+    }
+  },
+  "figures": {
+    "psd": "docs/figuras/psd_normal_seed00.png",
+    "spec_normal": "docs/figuras/espectrograma_normal_seed00.png",
+    "spec_weak": "docs/figuras/espectrograma_ataque_debil_seed00.png",
+    "normal_window": {
+      "index": 0,
+      "type": "wifi",
+      "spec_min": -3.4534151554107666,
+      "spec_max": 26.54975128173828,
+      "spec_mean": 14.066385269165039,
+      "temp_occ": 0.671875,
+      "iq_abs_max": 31.25641632080078,
+      "psd_peak_db": 40.368403032119474,
+      "psd_median_db": 38.38118997570672
+    },
+    "silence_window": {
+      "index": 7,
+      "psd_median_db": 20.379137442672494,
+      "psd_mid_median_db": 20.428865590802943
+    },
+    "weak_window": {
+      "index": 2591,
+      "normal_type": "silence",
+      "inr_db": 0.0,
+      "inr_db_estimado": -43.28298568725586,
+      "spec_min": -2.8927133083343506,
+      "spec_max": 10.372076034545898,
+      "spec_mean": 3.186332941055298,
+      "iq_abs_max": 3.6985442638397217
+    }
+  },
+  "picks": {
+    "normal_wifi": 0,
+    "normal_wifi_type": "wifi",
+    "normal_silence": 7,
+    "weak_0_silence": 2591,
+    "weak_m10_silence": 2461,
+    "weak_normal_type": "silence",
+    "weak_inr": 0.0,
+    "weak_inr_est": -43.28298568725586,
+    "weak_m10_inr_est": -53.88565444946289
+  },
+  "totals_11_seeds": {
+    "train": 66000,
+    "val": 22000,
+    "test_normal": 33660,
+    "test_attack": 32340,
+    "dev": 3300
+  },
+  "windows_per_seed": 14300
+}

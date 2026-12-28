@@ -1,0 +1,11 @@
+# Banco generado: se replica con los scripts, no se sube al repositorio.
+data/banks/
+data/smoke/
+
+# Caché de Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Figuras temporales de exploración
+data/probe/*.png
