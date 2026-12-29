@@ -84,6 +84,7 @@ Los números de línea son los del commit `d3cdf11`.
 **Cambia en su ficha:**
 
 - Sección 10.8: añadir las decisiones nuevas del generador `1.2` (cláusula 1).
+- **WIRID sale de la propuesta** (cláusula 3.7): se quitan las secciones 9.1 a 9.5 y 10.4 y las menciones sueltas que lista esa cláusula, y la sección 12 declara que no hay prueba con captura real.
 - `:183`: «el corte es temporal» pasa a citar la cláusula 2. Vale para `train`, `val` y `test_normal`.
 - `:656`: la mezcla suma 110 %. El canal vecino es condicional, no un cuarto tipo (cláusula 3).
 - `:560`: no es un `.npz` único; el I/Q va en `*_iq.npy` (cláusula 3).
@@ -149,6 +150,7 @@ Los números de línea son los del commit `d3cdf11`.
 - `:184`, `:193` y `:195`: el espacio de búsqueda. `n_estimators` deja de buscarse y se fija donde la puntuación se estabiliza; `max_samples` se busca en escala logarítmica, en un rango más ancho que 128 a 512 (cláusula 9).
 - `:252`: versiones. Va un solo `requirements.txt` (cláusula 14).
 - `:64-69`: la tabla de los seis modelos se revisa cuando cada dueño cierre su fila.
+- `:15`, `:73` y `:159`: quitar WIRID (cláusula 3.7).
 
 **Constantes sin criterio:** ninguna grave. Es la ficha mejor sustentada.
 
@@ -177,6 +179,7 @@ Los números de línea son los del commit `d3cdf11`.
 - `:165`: lo que entra a Friedman son 18 bloques, no una media por modelo (cláusula 11). `:148`: las semillas no son bloques.
 - `:167`: se quita la regla del 50 % (cláusula 1).
 - `:227`: `max_features = 1.0`.
+- `:39`: quitar WIRID (cláusula 3.7).
 - `:299`: la latencia según la cláusula 12.
 - PCA (`:282`): con 12 características solo hay 11 valores de \(k\). Buscar \(k\) de 1 a 11 en vez de seis niveles de varianza.
 
@@ -236,6 +239,7 @@ Los números de línea son los del commit `d3cdf11`.
 - `:296`: «bloques temporales» cita la cláusula 2.
 - `:295`: falta decir qué pasa en el ranking con un modelo que no cumple su tasa de falsas alarmas.
 - `:209-211`: filas copiadas de la tabla de Kendry. Se citan.
+- `:7` y `:293`: quitar WIRID (cláusula 3.7). El riesgo de `:293`, que con todo simulado los modelos parezcan mejores, se queda sin su prueba: pasa a límite declarado.
 
 **Constantes sin criterio:** pesos 50 / 20 / 20 / 10 (`:255`, `:312`: «tomados del documento de apoyo»; ese documento se borra en el punto 4, así que el criterio se escribe aquí); \(\alpha = 0{,}05\) (`:309`, «valor convencional»); \(\beta = 4\) (`:141`, de Higgins et al., con otro tamaño de latente); paciencia 5.
 

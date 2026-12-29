@@ -16,7 +16,7 @@ Hecho de fondo: en el repo todavía no hay código de ningún modelo ni ninguna 
 | ---: | :--- | :--- | :--- |
 | 1 | Versión del banco y cambios del generador `1.2` | Propuesta | Rubén |
 | 2 | Estructura temporal del banco | Decidida el 28 dic (Rubén): se añade memoria | Rubén la escribe en `ruben.md` §10.8 |
-| 3 | Particiones y archivos | Cerrada | — |
+| 3 | Qué genera el banco (y WIRID fuera) | Cerrada | — |
 | 4 | De dónde salen las ventanas de `dev_ataques` | Propuesta | Rubén |
 | 5 | Forma, ejes y unidades de la entrada | Cerrada | — |
 | 6 | Normalización | Propuesta | Daniela y Fabián |
@@ -86,23 +86,121 @@ Hecho de fondo: en el repo todavía no hay código de ningún modelo ni ninguna 
 
 **Qué cambia en las fichas.** Nada de diseño. Cada frase sobre vecinas, tramos o corte temporal cita esta cláusula. `fabian.md` define «tramo» como una racha de ventanas del mismo tipo. `ruben.md` sección 15 dice que, al puntuar `test_attack`, el piso del detector queda congelado en su valor al final de `test_normal`.
 
-## 3. Particiones y archivos
+## 3. Qué genera el banco
 
-**Regla.** Por semilla hay cinco particiones, cada una en sus propios archivos (`manifests/seed_00.json`):
+Esta cláusula es la definición completa de lo que se genera. Lo que no está aquí no existe en el banco. Cada dato dice si ya está en el generador `1.1` o si es de la receta `1.2`.
+
+### 3.1 Lo que no cambia de una semilla a otra
+
+| Qué | Valor | Dónde está |
+| :--- | :--- | :--- |
+| Canal | Canal 6 de Wi-Fi, centro en 2 437 MHz, 20 MHz de ancho | `config/generator_v1.1.json` |
+| Muestreo | 20 millones de muestras I/Q por segundo | config |
+| Ventana | 65 536 muestras, 3,2768 ms, sin solape | config |
+| Espectrograma | \(64 \times 64\): STFT de 256 con Hann y sin solape, suma de 4 franjas, máximo de 4 tiempos, en dB sobre el piso | cláusula 5 |
+| Piso de partida | \(-98\) dBm, plano hasta \(\pm 8\) MHz del centro y 3 dB más bajo en los bordes | config |
+| Semillas | 11: de la 0 a la 10 | config |
+| Ventanas por semilla | 14 300 | suma de las particiones |
+
+### 3.2 Tres tipos de ventana normal
+
+| Tipo | Fracción | Qué lleva |
+| :--- | ---: | :--- |
+| Silencio | 20 % | Solo ruido |
+| Wi-Fi | 70 % | Ráfagas 802.11g (QPSK 1/2, PSDU de 117 a 1 167 bytes), separadas entre 20 y 180 µs, hasta ocupar entre el 20 % y el 60 % de la ventana |
+| Wi-Fi con corto alcance | 10 % | Lo anterior, más un emisor de 1 MHz que salta cada 625 µs por la banda de 2 402 a 2 480 MHz, a 10 dB sobre el ruido |
+
+En el 10 % de las ventanas que llevan Wi-Fi hay además un **canal vecino**: otra señal Wi-Fi corrida 5 MHz hacia arriba o hacia abajo y 10 dB más débil. Es una condición dentro de los dos tipos con Wi-Fi, no un cuarto tipo. `ruben.md:656` suma 110 % por contarlo aparte.
+
+El Wi-Fi del canal 6 queda a 20 dB sobre el ruido en el `1.1`. La receta `1.2` propone sortearlo por racha entre 15 y 25 dB (cláusula 1).
+
+El tipo, la ocupación y el piso de una ventana dependen de la anterior, como fija la cláusula 2 (receta `1.2`).
+
+### 3.3 Seis familias de ataque
+
+El ataque se suma sobre una ventana normal. Dura toda la ventana, menos el pulso.
+
+| Familia | Qué es | Ancho \(B_a\) | Dónde cae | Papel |
+| :--- | :--- | ---: | :--- | :--- |
+| `tone` | Tono fijo | 312,5 kHz | Entre \(-8\) y \(+8\) MHz | Desarrollo |
+| `broadband` | Ruido de banda ancha | 16 MHz | Centrado | Desarrollo |
+| `sweep` | Barrido lineal de 5 MHz a lo largo de la ventana | 5 MHz en el `1.1`; 312,5 kHz en la propuesta de la cláusula 1 | Empieza entre \(-8\) y \(+3\) MHz | No visto |
+| `partial` | Ruido de banda parcial | 4 MHz | Centro entre \(-6\) y \(+6\) MHz | No visto |
+| `pulse` | Tono encendido entre 51,2 y 204,8 µs cada 409,6 µs | 312,5 kHz | Entre \(-8\) y \(+8\) MHz | No visto |
+| `weak` | Ruido estrecho con aspecto de fondo | 2 MHz | Centro entre \(-8\) y \(+8\) MHz | No visto |
+
+**Nivel.** La etiqueta es el INR: potencia del ataque dividida entre la del ruido **en la banda que el ataque ocupa**, \(\text{INR} = P_a / (N_0 B_a)\). En el pulso, \(P_a\) es la potencia mientras está encendido (receta `1.2`). Los niveles de la prueba son siete: \(-10, -5, 0, +5, +10, +15, +20\) dB. Los de desarrollo son tres: \(-10, -5, 0\) dB.
+
+### 3.4 Cinco particiones por semilla
 
 | Partición | Ventanas | Contenido | Uso permitido |
 | :--- | ---: | :--- | :--- |
 | `train` | 6 000 | Solo normal | Ajustar modelo y normalización. Búsqueda en la semilla 0 |
 | `val` | 2 000 | Solo normal | Solo fijar el umbral (cláusula 8) |
-| `dev_ataques` | 300 | Tono y banda ancha, 3 INR × 50 | Elegir hiperparámetros en la semilla 0 |
 | `test_normal` | 3 060 | Solo normal | Una evaluación final por semilla |
-| `test_attack` | 2 940 | 6 familias × 7 INR × 70 | Una evaluación final por semilla |
+| `dev_ataques` | 300 | 2 familias × 3 niveles × 50 | Elegir hiperparámetros en la semilla 0 |
+| `test_attack` | 2 940 | 6 familias × 7 niveles × 70 | Una evaluación final por semilla |
 
-Cada partición trae `<nombre>_spec.npy`, `<nombre>_meta.npz` e `<nombre>_iq.npy`. La prueba son **dos** archivos, y `test_attack` va ordenado por familia y por INR (`scripts/generate_dataset.py:750-756`), no en el tiempo.
+- **Orden.** `train`, `val` y `test_normal` son ventanas consecutivas del mismo tramo de canal: 11 060 ventanas, unos 36 s (receta `1.2`). `dev_ataques` y `test_attack` van ordenadas por familia y por nivel, no en el tiempo (`scripts/generate_dataset.py:750-756`).
+- **La prueba son dos archivos.** `fabian.md:36` habla de un «Test 6 000» único. `ruben.md:1005` supone un «orden temporal de prueba» que `test_attack` no tiene.
+- **Ningún ataque** entra a `train`, `val` ni `test_normal`.
+- **La semilla 0** se usa solo para buscar. Las semillas 1 a 10 evalúan.
+- En todo el banco: \(11 \times 14\,300 = 157\,300\) ventanas. De ellas, \(10 \times 6\,000 = 60\,000\) son de prueba en las semillas de evaluación, con 700 ventanas por cada familia y nivel.
 
-**Qué cierra.** `fabian.md:36` habla de un «Test 6 000» único. `ruben.md:560` dice que todo va en un `.npz`. `ruben.md:1005` supone un «orden temporal de prueba» que `test_attack` no tiene; un modelo con estado (el detector de energía) tiene que decir cómo recorre los dos archivos.
+### 3.5 Archivos que quedan en disco, por semilla
 
-**Mezcla de lo normal.** 20 % silencio, 70 % Wi-Fi, 10 % Wi-Fi con corto alcance. El canal vecino aparece en el 10 % de las ventanas con Wi-Fi: es condicional, no un cuarto tipo. `ruben.md:656` suma 110 % por contarlo aparte.
+En `data/banks/seed_XX/`, que no se sube al repositorio:
+
+| Archivo | Forma y tipo | Qué es |
+| :--- | :--- | :--- |
+| `<partición>_iq.npy` | \((N, 65\,536)\), `complex64` | Las muestras I/Q |
+| `<partición>_spec.npy` | \((N, 64, 64)\), `float32` | El espectrograma de la cláusula 5 |
+| `<partición>_meta.npz` | Un arreglo por campo, de largo \(N\) | Los metadatos de la tabla de abajo |
+| `<partición>_spec.npz` | — | Espectrograma y metadatos en un solo archivo |
+| `floor.npy` | \((64,)\), `float64` | El piso por franja, estimado con `train` |
+| `manifest.json` | — | Semilla, versión, cuentas, piso y el hash SHA-256 de cada archivo |
+
+`<partición>` es `train`, `val`, `test_normal`, `dev_ataques` o `test_attack`. Una copia del manifiesto va al repositorio, en `manifests/seed_XX.json`. `ruben.md:560` dice que todo va en un `.npz`; el I/Q va aparte.
+
+Cada semilla ocupa unos 7,5 GB y tarda entre 19 y 25 minutos en generarse (`building_dataset.md`, secciones 11 a 22). Las 11 semillas son unos 82 GB. Los modelos leen `*_spec.npy`; el I/Q solo hace falta para rehacer el espectrograma.
+
+**Lo que el banco no guarda:** el vector de 12 características (cláusula 7), ninguna normalización (cláusula 6) y, desde la receta `1.2`, `train_noise.npy` (cláusula 4).
+
+### 3.6 Metadatos de cada ventana
+
+| Campo | Qué dice | Desde |
+| :--- | :--- | :--- |
+| `is_attack` | 0 normal, 1 ataque | `1.1` |
+| `normal_type` | `silence`, `wifi` o `wifi_short`: el fondo de la ventana | `1.1` |
+| `attack_type` | Una de las seis familias, o `none` | `1.1` |
+| `inr_db` | El INR con el que se inyectó el ataque. Es la etiqueta de nivel | `1.1` |
+| `inr_db_estimado` | El INR rehecho con el ruido estimado. Solo para auditar | `1.1`, corregido en `1.2` |
+| `isr_db` | Ataque frente al Wi-Fi, cuando hay Wi-Fi. Dato secundario | `1.1`, corregido en `1.2` |
+| `seed`, `generator_version` | De qué corrida salió | `1.1` |
+| `adjacent`, `occupancy`, `n0`, `pa`, `ba_hz`, `center_hz`, `short_visible`, `pulse_duty` | Para rehacer ocupación, INR e ISR sin regenerar | `1.2` (`ruben.md` §5.1) |
+| Índice temporal, ocupación de la racha, desplazamiento del piso | Para comprobar la memoria | `1.2`, propuesta de la cláusula 1 |
+
+### 3.7 Lo que queda fuera: WIRID
+
+**Decidido el 28 de diciembre de 2026 (Rubén): WIRID sale de la propuesta.** No da tiempo a hacer las dos cosas. El único banco es el generado.
+
+Esto tiene una consecuencia que la propuesta tiene que decir: **ya no hay una prueba con señal real**. `diego.md:293` daba WIRID como respuesta al riesgo de que, con todo simulado, los modelos parezcan mejores de lo que son. Ese riesgo pasa a ser un límite declarado, en `ruben.md` sección 12, y WIRID queda como trabajo futuro en una frase.
+
+Dónde hay que quitarlo:
+
+| Archivo | Líneas | Qué hacer |
+| :--- | :--- | :--- |
+| `ruben.md` | Secciones 9.1 a 9.5 (`:452-530`) y 10.4 (`:625-636`) | Se quitan. La 9.6, «otros conjuntos», se queda como descarte por escrito |
+| `ruben.md` | `:7`, `:9`, `:19`, `:75`, `:79`, `:101`, `:325`, `:367`, `:382`, `:546`, `:586-599`, `:641-650`, `:666`, `:717`, `:769`, `:915`, `:929` | Menciones sueltas. El título de la sección 10 habla de «los dos bancos» |
+| `ruben.md` | `:28`, `:536` | Son filas de las tablas de conjuntos revisados. Se quedan, con WIRID como descartado por tiempo |
+| `ruben.md` | Sección 12 | Añadir el límite: no hay prueba con captura real |
+| `kendry.md` | `:15`, `:73`, `:159` | Quitar la «prueba de realismo» |
+| `fabian.md` | `:39` | Quitar la frase |
+| `diego.md` | `:7`, `:293` | Quitar la mención; el riesgo de `:293` pasa a límite declarado |
+| `plan.md` | `:71` | Quitar la mención |
+| `building_dataset.md` | `:13`, `:335`, `:647`, `:670` | Quitar las cuatro |
+
+`state_of_art.md` sí conserva WIRID: allí es una revisión de lo que existe, no una promesa de usarlo.
 
 ## 4. De dónde salen las ventanas de `dev_ataques`
 
@@ -312,7 +410,7 @@ Cada dueño pone su nombre y la fecha cuando aprueba la cláusula. Si no está d
 | ---: | :--- | :--- | :--- |
 | 1 | Versión del banco y cambios del `1.2` | Rubén | |
 | 2 | Estructura temporal | Rubén, Samy, Fabián | Rubén (28 dic, por chat) |
-| 3 | Particiones y archivos | Rubén, Fabián | |
+| 3 | Qué genera el banco (y WIRID fuera) | Rubén, Fabián | |
 | 4 | Origen de `dev_ataques` | Rubén | |
 | 5 | Forma, ejes y unidades | Daniela, Rubén | |
 | 6 | Normalización | Daniela, Fabián | |
