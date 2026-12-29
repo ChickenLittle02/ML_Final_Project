@@ -359,8 +359,8 @@ Se mide en CPU, en la misma máquina, con lote de 1: 100 ventanas de calentamien
 | \(\alpha = 0{,}05\) de Friedman | `diego.md:309` | «Valor convencional» | Diego |
 | Pesos 50 / 20 / 20 / 10 | `diego.md:255` | «Vienen del documento de apoyo» | Diego |
 | Paciencia 5; lote y tope de épocas de CAE y VAE | `daniela.md:301`, `diego.md:138` | Sin criterio; lote y tope no aparecen | Daniela y Diego |
-| Filtros 53-21-40-21, kernel, padding, lote 32, 50 épocas | `samy.md:136`, `:145`, `:155` | Heredados de una imagen RGB de \(400 \times 400\) | Samy |
-| Aumentación \(\pm 1\) dB | `samy.md:93`, `ruben.md:384` | Cada ficha cita a la otra | Samy y Rubén |
+| Filtros 53-21-40-21, kernel, padding, lote 32, 50 épocas | `samy.md` §6 | **Cerrado el 29 dic:** filtros, padding y lote se buscan; kernel y épocas quedan con argumento | Samy |
+| Aumentación \(\pm 1\) dB | `samy.md` §4; `ruben.md`, sección 7.2 | **Cerrado el 29 dic en `samy.md`:** se busca entre sin aumentación y \(\pm 0{,}5\) dB. Falta que `ruben.md`, sección 7.2, deje de citar el \(\pm 1\) dB de MARSS | Rubén |
 | Arquitectura 16-32-\(C\) | `daniela.md:228` | Sin fuente ni criterio; con \(C = 64\) el latente mide 4 096, igual que la entrada | Daniela |
 | \(\beta = 4\) | `diego.md:141` | De Higgins et al., con otro tamaño de latente | Diego |
 | \(T_{max}\) | `fabian.md:155` | Sin número y sin decir qué acota | Fabián |
@@ -412,19 +412,19 @@ Cada dueño pone su nombre y la fecha cuando aprueba la cláusula. Si no está d
 | # | Cláusula | Firma quien | Firmado |
 | ---: | :--- | :--- | :--- |
 | 1 | Versión del banco y cambios del `1.2` | Rubén | Rubén (29 dic) |
-| 2 | Estructura temporal | Rubén, Samy, Fabián | Rubén (28 dic, por chat) |
+| 2 | Estructura temporal | Rubén, Samy, Fabián | Rubén (28 dic, por chat); Samy (29 dic) |
 | 3 | Qué genera el banco (y WIRID fuera) | Rubén, Fabián | Rubén (29 dic) |
 | 4 | Origen de `dev_ataques` | Rubén | Rubén (29 dic) |
 | 5 | Forma, ejes y unidades | Daniela, Rubén | |
 | 6 | Normalización | Daniela, Fabián | |
 | 7 | Vector de 12 características | Daniela, Kendry | |
-| 8 | Para qué sirve la validación | Fabián, Daniela, Diego, Samy | |
-| 9 | Presupuesto y método de búsqueda | Todos | |
+| 8 | Para qué sirve la validación | Fabián, Daniela, Diego, Samy | Samy (29 dic) |
+| 9 | Presupuesto y método de búsqueda | Todos | Samy (29 dic) |
 | 10 | Criterio de selección | Fabián | |
 | 11 | Métrica principal y Friedman | Diego, Fabián, Rubén | |
 | 12 | Qué mide la latencia | Diego, Kendry | |
 | 13 | Semillas | Fabián | |
-| 14 | Convenciones menores | Todos | |
+| 14 | Convenciones menores | Todos | Samy (29 dic) |
 | 15 | Constantes sin criterio | Cada dueño cierra las suyas en su ficha | |
-| 16 | Dónde vive cada tema | Todos | |
-| 17 | Origen de cada valor y «Desarrollo del modelo» | Todos | |
+| 16 | Dónde vive cada tema | Todos | Samy (29 dic) |
+| 17 | Origen de cada valor y «Desarrollo del modelo» | Todos | Samy (29 dic) |
