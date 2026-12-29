@@ -1,0 +1,329 @@
+# Contrato común de los seis modelos
+
+**Versión del 28 de diciembre de 2026.** Lo propone Samy. Cada cláusula vale cuando su dueño la firma en la tabla del final. Cómo se trabaja con este archivo está en `docs/plan_trabajo.md`.
+
+Este archivo fija una sola vez lo que los seis modelos comparten. Hoy cada ficha lo describe por su cuenta y las descripciones no coinciden. La regla es: **una ficha no vuelve a explicar nada de lo que está aquí; lo cita** (`docs/contrato.md`, cláusula N). Si una ficha necesita algo distinto, se cambia este archivo primero, no la ficha.
+
+Cada cláusula dice la regla, qué contradicción cierra (con archivo y línea, sobre el commit `d3cdf11`) y quién tiene que cambiar su texto. El estado es uno de tres:
+
+- **Cerrada**: ya se deduce del banco o del código que existe. Solo falta alinear el texto.
+- **Propuesta**: hay una opción recomendada y falta el sí del equipo.
+- **Abierta**: hay dos caminos con consecuencias distintas y hay que elegir. Hoy no queda ninguna.
+
+Hecho de fondo: en el repo todavía no hay código de ningún modelo ni ninguna corrida. Todo valor de hiperparámetro es, hoy, una rejilla declarada.
+
+| # | Tema | Estado | Decide |
+| ---: | :--- | :--- | :--- |
+| 1 | Versión del banco y cambios del generador `1.2` | Propuesta | Rubén |
+| 2 | Estructura temporal del banco | Decidida el 28 dic (Rubén): se añade memoria | Rubén la escribe en `ruben.md` §10.8 |
+| 3 | Particiones y archivos | Cerrada | — |
+| 4 | De dónde salen las ventanas de `dev_ataques` | Propuesta | Rubén |
+| 5 | Forma, ejes y unidades de la entrada | Cerrada | — |
+| 6 | Normalización | Propuesta | Daniela y Fabián |
+| 7 | Vector de 12 características | Propuesta | Daniela |
+| 8 | Para qué sirve la validación | Propuesta | Fabián |
+| 9 | Presupuesto y método de búsqueda | Propuesta, con el criterio de Rubén del 28 dic | Todos |
+| 10 | Criterio de selección | Cerrada | — |
+| 11 | Métrica principal y bloques de Friedman | Cerrada | — |
+| 12 | Qué mide la latencia | Propuesta | Diego |
+| 13 | Semillas | Cerrada | — |
+| 14 | Convenciones menores | Cerrada | — |
+| 15 | Constantes que todavía no tienen criterio | Pendiente | Cada dueño |
+| 16 | Dónde vive cada tema | Propuesta | Todos |
+| 17 | Origen de cada valor y «Desarrollo del modelo» | Propuesta | Todos |
+
+---
+
+## 1. Versión del banco
+
+**Regla.** La receta de referencia es el generador `1.2` (`docs/ruben.md`, sección 10.8). En esta etapa, que es la propuesta, el `1.2` es texto: no se implementa ni se regenera ahora. Cuando llegue la experimentación, el banco se regenera **antes de la primera corrida de cualquier modelo**. Hasta entonces, una cifra medida sobre el banco `1.1` se escribe con esa etiqueta y no se usa para fijar un umbral.
+
+**Qué cierra.** `plan.md:71` dice que la receta es la `1.2`, pero `config/generator_v1.1.json` y `scripts/generate_dataset.py:414` siguen en `1.1` y no existe código `1.2`. Las fichas describen una entrada que nadie ha generado: en el `1.1` el silencio queda a 2,69 dB (`ruben.md:825`) y `daniela.md:70` escribe «0 dB es el piso». El umbral de 6 dB de F10 (`daniela.md:175`) y el del detector de energía (`ruben.md:1012`) salen de la exploración del `1.1`.
+
+**Por qué antes de la primera corrida.** `plan.md:71` dice que el banco se regenera «al final, cuando el resto de la propuesta ya esté unificado». Eso se mantiene. Lo que se añade es el límite por el otro lado: la búsqueda de la semilla 0 elige hiperparámetros sobre el banco, y si el banco cambia después, esa búsqueda ya no vale.
+
+**Cambios que se proponen para la receta `1.2`**, además de los ocho que ya están en `docs/ruben.md`, sección 10.8:
+
+1. **Memoria** entre ventanas (cláusula 2).
+2. **`dev_ataques` sobre ventanas nuevas** (cláusula 4).
+3. **INR del barrido con el ancho de una franja.** Hoy se escala con \(B_a = 5\) MHz (`ruben.md:319`), pero en cada instante el barrido es un tono que cabe en una franja de 312,5 kHz. Queda \(10\log_{10}(5\,\text{MHz} / 312{,}5\,\text{kHz}) \approx 12\) dB más fuerte por celda que un tono con la misma etiqueta, y `ruben.md:333` afirma que el nivel «significa lo mismo». Es el mismo defecto que `ruben.md:317` ya corrige para el pulso. La cifra sale de la fórmula, no de una medición.
+4. **Potencia del Wi-Fi sorteada por racha, entre 15 y 25 dB sobre el ruido.** Hoy todas las ráfagas de todas las ventanas están a 20 dB exactos (`config/generator_v1.1.json`, `wifi_snr_db`). Lo normal casi no varía en potencia, y cualquier cambio de potencia delata al ataque. 15 dB es el mínimo útil del informe UIT-R SM.2256 que ya cita `ruben.md:157`; 25 dB deja el rango centrado en el valor actual. Cambia la dificultad del problema: la decide Rubén.
+5. **Se quita la regla del 50 %** para llamar ataque a una ventana (`ruben.md:213`, `fabian.md:167`). El generador no la aplica: todos los ataques cubren la ventana entera, menos el pulso. Cada ficha se la atribuye a la otra.
+6. **Metadatos nuevos por ventana:** índice temporal, tipo y ocupación de la racha, y desplazamiento del piso. Con eso se puede comprobar la memoria sin regenerar.
+
+**Quién cambia.** Rubén añade estas seis decisiones a `docs/ruben.md`, sección 10.8, escritas como las ocho que ya tiene.
+
+## 2. Estructura temporal del banco
+
+**Decidido el 28 de diciembre de 2026 (Rubén): el generador `1.2` añade memoria.** En esta etapa queda como definición; se implementa cuando se regenere el banco.
+
+**Hecho que lo motivó.** En el generador `1.1` cada ventana se sortea por separado: el tipo de tráfico (`scripts/generate_dataset.py:347-353`) y el desplazamiento del piso (`:365`) no dependen de la ventana anterior. Lo único común a una semilla es `capture_db` (`:604`). `ruben.md:839` confirma que no hay deriva. Cuatro fichas suponen lo contrario: los pares (\(t\), \(t+1\)) de MARSS (`samy.md:43`), los «tramos contiguos» de `fabian.md:57` y `fabian.md:146`, el «corte temporal» de `ruben.md:183`, `fabian.md:30` y `diego.md:296`, y el piso adaptativo del detector de energía (`ruben.md:960-961`).
+
+**Regla.** Las ventanas siguen sin compartir muestras: ninguna ráfaga cruza de una ventana a la siguiente. Lo que pasa de una ventana a la otra son tres variables de estado.
+
+1. **Tipo de tráfico.** Con probabilidad \(\rho\) la ventana repite el tipo de la anterior. Con probabilidad \(1-\rho\) se vuelve a sortear con la mezcla 20 / 70 / 10 (puede salir el mismo). La matriz de transición es \(P = \rho I + (1-\rho)\,\mathbf{1}\pi^{\top}\), y su distribución estacionaria es exactamente \(\pi = (0{,}20;\ 0{,}70;\ 0{,}10)\) para cualquier \(\rho\). La mezcla de `ruben.md` sección 4.1 no cambia.
+2. **Ocupación del Wi-Fi.** Mientras el tipo se repite, se repite también la ocupación objetivo. Se vuelve a sortear entre 20 % y 60 % cuando se vuelve a sortear el tipo.
+3. **Piso.** El desplazamiento dentro de la captura es un paseo aleatorio con paso gaussiano de desviación \(\sigma_p\), reflejado en \(\pm 0{,}5\) dB. Un paseo reflejado tiene distribución estacionaria uniforme, así que el piso sigue repartido igual que en el `1.1`.
+
+**Los dos números, y de dónde salen.** Son decisión de este informe. Se eligieron con una simulación de 200 semillas de la cadena y 300 000 pasos del paseo:
+
+| \(\rho\) | Vecina del mismo tipo | Racha media de Wi-Fi | Desviación de la fracción de Wi-Fi en un bloque de 1 200 | En `val` (2 000) |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 (banco `1.1`) | 54,0 % | 3,3 ventanas | 1,3 puntos | 1,0 |
+| 0,8 | 90,8 % | 16,7 | 4,0 | 3,1 |
+| **0,9** | **95,4 %** | **33,3 (109 ms)** | **5,8** | **4,5** |
+| 0,95 | 97,7 % | 66,7 | 8,2 | 6,2 |
+| 0,99 | 99,5 % | 333 | 17,4 | 13,6 |
+
+- **\(\rho = 0{,}9\).** Se quería que la ventana vecina se pareciera de verdad, y que cada partición siguiera teniendo la mezcla de la receta. Con 0,9 la vecina repite tipo el 95 % de las veces, y un bloque de validación cruzada queda en \(70 \pm 6\) % de Wi-Fi. Con 0,99 `val` quedaría en \(70 \pm 14\) %: el umbral al 1 % dependería de cuánto Wi-Fi le tocó a esa semilla. Con 0,8 las rachas de silencio duran 6 ventanas, poco para llamarlas tramo.
+- **\(\sigma_p = 0{,}02\) dB por ventana.** Se quería que el piso se moviera una cantidad medible dentro de la memoria del detector de energía, que es de 200 o 400 ventanas (`ruben.md` sección 15.6). Con 0,02 el piso cambia en media 0,19 dB en 200 ventanas y 0,24 dB en 400. Con 0,01 cambia 0,10 dB y el piso adaptativo casi no tendría qué seguir. Con 0,05 recorre todo el rango en 200 ventanas y deja de ser una deriva lenta.
+
+**Qué particiones llevan la cadena.** `train`, `val` y `test_normal` se generan seguidas, con el estado corriendo de una a otra: son 11 060 ventanas consecutivas, unos 36 s de canal. Ahí «corte temporal» es literal. `dev_ataques` y `test_attack` van ordenadas por familia e INR, no en el tiempo: cada ventana base sortea su estado de la distribución estacionaria, sin memoria.
+
+**Por qué no entra un ataque al entrenamiento.** La cadena solo tiene los tres estados normales. No existe un estado «ataque». El ataque se suma después, ventana por ventana, y solo en las dos particiones de ataque. `train`, `val` y `test_normal` salen de `build_normal_window`, que no llama a `apply_attack`.
+
+**Costo.** El estado son un entero y dos números. No cambia la memoria ni el tiempo de generación.
+
+**Qué cambia en las fichas.** Nada de diseño. Cada frase sobre vecinas, tramos o corte temporal cita esta cláusula. `fabian.md` define «tramo» como una racha de ventanas del mismo tipo. `ruben.md` sección 15 dice que, al puntuar `test_attack`, el piso del detector queda congelado en su valor al final de `test_normal`.
+
+## 3. Particiones y archivos
+
+**Regla.** Por semilla hay cinco particiones, cada una en sus propios archivos (`manifests/seed_00.json`):
+
+| Partición | Ventanas | Contenido | Uso permitido |
+| :--- | ---: | :--- | :--- |
+| `train` | 6 000 | Solo normal | Ajustar modelo y normalización. Búsqueda en la semilla 0 |
+| `val` | 2 000 | Solo normal | Solo fijar el umbral (cláusula 8) |
+| `dev_ataques` | 300 | Tono y banda ancha, 3 INR × 50 | Elegir hiperparámetros en la semilla 0 |
+| `test_normal` | 3 060 | Solo normal | Una evaluación final por semilla |
+| `test_attack` | 2 940 | 6 familias × 7 INR × 70 | Una evaluación final por semilla |
+
+Cada partición trae `<nombre>_spec.npy`, `<nombre>_meta.npz` e `<nombre>_iq.npy`. La prueba son **dos** archivos, y `test_attack` va ordenado por familia y por INR (`scripts/generate_dataset.py:750-756`), no en el tiempo.
+
+**Qué cierra.** `fabian.md:36` habla de un «Test 6 000» único. `ruben.md:560` dice que todo va en un `.npz`. `ruben.md:1005` supone un «orden temporal de prueba» que `test_attack` no tiene; un modelo con estado (el detector de energía) tiene que decir cómo recorre los dos archivos.
+
+**Mezcla de lo normal.** 20 % silencio, 70 % Wi-Fi, 10 % Wi-Fi con corto alcance. El canal vecino aparece en el 10 % de las ventanas con Wi-Fi: es condicional, no un cuarto tipo. `ruben.md:656` suma 110 % por contarlo aparte.
+
+## 4. De dónde salen las ventanas de `dev_ataques`
+
+**Regla (propuesta).** En el `1.2`, `dev_ataques` se arma sobre 300 ventanas normales **nuevas**, que no están en `train`.
+
+**Qué cierra.** Hoy cada ventana de desarrollo es una copia de una ventana de entrenamiento elegida al azar, con el ataque sumado (`scripts/generate_dataset.py:709-718`). En la validación cruzada de `fabian.md:65-70` el modelo se ajusta con 4 de los 5 bloques, así que cerca del 80 % de los fondos de desarrollo ya los vio en el ajuste. Un autoencoder reconstruye bien un fondo que memorizó, y entonces el ataque resalta más de lo que resaltaría sobre un fondo nuevo. La detección de desarrollo sale inflada, y más en los modelos con más capacidad. Los metadatos no guardan el índice de la ventana base (`:405-415`), así que tampoco se puede filtrar por pliegue.
+
+**Efecto en la memoria.** `train_noise.npy` (unos 3 GB) solo se conserva para armar `dev_ataques` (`scripts/generate_dataset.py:640`). Con ventanas nuevas ese archivo deja de hacer falta: la generación mantiene abierto un mapa de 3 GB en vez de dos, que es justo lo que cortó la corrida del 24 de diciembre (`building_dataset.md`, sección 10).
+
+**Alternativa descartada.** Guardar `base_idx` y, en cada pliegue, puntuar solo las ventanas cuya base cayó en el bloque de evaluación. Deja unas 60 ventanas por pliegue repartidas en 6 celdas: 10 por celda es poco para una \(P_d\).
+
+## 5. Forma, ejes y unidades de la entrada
+
+**Regla.** `<nombre>_spec.npy` tiene forma \((N, 64, 64)\), tipo `float32`, en **dB sobre el piso de cada franja**.
+
+- **Eje 1 = tiempo**: 64 columnas de 51,2 µs.
+- **Eje 2 = frecuencia**: 64 franjas de 312,5 kHz, de menor a mayor (índice 0 = \(-10\) MHz respecto del centro, por el `fftshift`).
+
+Sale así del código: `scripts/generate_dataset.py:118-136`. Los modelos de imagen leen el tensor \((1, 64, 64)\) con ese mismo orden. Las cuatro subbandas del detector de energía son las franjas 0–15, 16–31, 32–47 y 48–63 **del eje 2**.
+
+El piso lo calcula el generador con todo `train` y viene ya restado. Es parte del dato, como la calibración de un receptor: no se recalcula por pliegue ni con el submuestreo.
+
+**Qué cierra.** Ninguna ficha fija el orden de los ejes (`daniela.md:144`, `daniela.md:188`, `samy.md:80`). Una característica como F11, «movimiento del pico en el tiempo», da otro número si los ejes se leen al revés. `ruben.md:1051` dice que el detector recalcula el piso con el submuestreo; no puede, porque ya viene restado.
+
+## 6. Normalización
+
+**Regla (propuesta).** La media y la desviación del z-score **son parte del modelo**: se ajustan con exactamente las mismas ventanas con las que se ajusta el modelo, y se guardan con él.
+
+- En la validación cruzada: con los 4 bloques de ajuste de ese pliegue.
+- En las semillas 1 a 10: con el subconjunto de `train` de esa corrida.
+- Nunca con `val`, `dev_ataques` ni la prueba. Nunca por ventana.
+
+Imagen: una sola \(\mu_0\) y una sola \(\sigma_0\) para las 4 096 celdas. Vector: una media y una desviación por característica. El detector de energía no lleva z-score.
+
+**Qué cierra.** `daniela.md:93` congela \(\mu_0\) y \(\sigma_0\) con todo `train` y los guarda en disco (`daniela.md:118-122`). `fabian.md:59` los recalcula en cada pliegue. `kendry.md:241` dice que no se reajustan. Gana la regla de Fabián: si la media se calcula con todo `train`, el bloque de evaluación del pliegue ya influyó en el ajuste.
+
+**Consecuencia.** No se guardan `*_feat_z.npy`, `norm_imagen.json` ni `norm_vector.json` como parte del banco. El banco guarda el dato sin estandarizar.
+
+**Submuestreo del 90 %** (`fabian.md:144`). Un solo sorteo por semilla, hecho una vez y guardado en `subset_seed_XX.npy`. Los seis modelos leen ese archivo. Se sortea por tramos, que son las rachas de ventanas del mismo tipo de la cláusula 2. Hoy `ruben.md:274` lo da como opcional y `daniela.md` y `diego.md` no lo mencionan.
+
+## 7. Vector de 12 características
+
+**Regla (propuesta).** Un solo script, `scripts/build_features.py`, lee `<nombre>_spec.npy` y escribe `<nombre>_feat.npy`, de forma \((N, 12)\), en el orden F1 a F12 de `daniela.md` sección 3.2, **sin** z-score. Isolation Forest, PCA y la forma de entrada del detector de energía leen ese archivo. Nadie recalcula una característica dentro de su modelo.
+
+**Qué cierra.** `fabian.md:92` dice que el vector «ya está guardado». Ningún manifiesto lo lista y ningún script lo produce (`daniela.md:124`). La tabla de las 12 características está copiada en `kendry.md:133-146`.
+
+**Falta definir** (Daniela): qué valen F4 y F5 cuando la desviación es 0, y si el script entra al `1.2` o se corre aparte.
+
+## 8. Para qué sirve la validación
+
+**Regla (propuesta).** `val` sirve para **una sola cosa**: fijar el umbral \(\tau_\alpha\) (`docs/fabian.md`, paso 4). La parada temprana de las redes usa un **10 % apartado del conjunto de ajuste**, que no entra al descenso por gradiente.
+
+**Qué cierra.** `fabian.md:35` y `fabian.md:72` dicen que `val` solo calibra el umbral. `fabian.md:103`, `daniela.md:301`, `diego.md:138` y `samy.md:155` paran el entrenamiento mirando `val`.
+
+**Por qué importa.** Si la red se para en el punto donde mejor le va a `val`, las puntuaciones de `val` quedan más bajas que las de un dato nuevo. El umbral sale más bajo y la falsa alarma en la prueba sube por encima del 1 %. Eso solo les pasa a los tres modelos con épocas, así que la comparación a igual falsa alarma deja de ser igual.
+
+**El umbral.** \(\tau_\alpha = s_{(\lceil (1-\alpha) N \rceil)}\) sobre las \(N = 2\,000\) puntuaciones de `val`. Alarma si \(s > \tau_\alpha\). \(\alpha = 1\,\%\) decide; \(5\,\%\) es contraste. Toda puntuación va orientada como «mayor = más anómalo».
+
+## 9. Presupuesto y método de búsqueda
+
+**Hecho.** Las rejillas declaradas son: MARSS 20, energía 12, Isolation Forest 9, PCA 6, CAE 6, VAE 6 (`fabian.md:154`). `plan.md:207` pide que ninguna pase del CAE ni del VAE. `fabian.md:152` lo llama «el mismo presupuesto» y es solo un tope común. Además el tope de 20 se fijó **después** de ver las rejillas («las rejillas ya cerradas caben en 20», `fabian.md:154`), y cada rejilla se recortó para caber. El espacio de búsqueda quedó definido por el presupuesto, y no por lo que cada modelo necesita.
+
+**Criterio de Rubén (28 de diciembre de 2026).** La búsqueda no se queda con las opciones que se pensaron para caber en 20. El espacio se amplía donde haga falta, y los modelos 1, 2 y 3 usan otro método de búsqueda si desarrolla mejor el modelo.
+
+**Regla (propuesta).** Se separan dos cosas que hoy están mezcladas.
+
+**a) El espacio lo fija el modelo.** Cada ficha escribe el espacio completo de sus hiperparámetros, sin mirar el presupuesto: rangos continuos o en escala logarítmica donde corresponda, justificados con nuestra entrada (\(64 \times 64 \times 1\) en dB, 6 000 ventanas). Un rango no puede ser «el valor del paper por 0,5, 1 y 2». El valor del paper entra como punto de partida.
+
+**b) El presupuesto lo fija la comparación.** Todos los modelos tienen el mismo número de intentos \(N\). Un modelo usa menos solo si agota su espacio antes.
+
+- **\(N = 50\)**, que es lo que usó el artículo de MARSS con Optuna (Garlick et al., 2025; `samy.md:125`). Así la réplica no busca menos que el trabajo que replica, y los otros cinco reciben lo mismo.
+- **Tope de tiempo.** Después de la corrida de humo se mide cuánto tarda una época de cada red. Si 50 intentos de los tres modelos profundos no caben en la cuota de GPU, \(N\) baja **para los seis** hasta que quepan. Ese número se escribe cuando exista la medición.
+
+**c) El método depende de cuánto cuesta un intento.**
+
+| Modelos | Costo de un intento | Método |
+| :--- | :--- | :--- |
+| 1 Detector de energía, 4 PCA | Milisegundos, sin azar | **Rejilla completa** del espacio, con los 5 pliegues desde el principio. No hace falta cribado: se prueba todo |
+| 3 Isolation Forest, 2.ª etapa de MARSS | Segundos, con azar | **Optuna (TPE)**, \(N\) intentos, 5 pliegues desde el principio. `max_samples` en escala logarítmica. `n_estimators` no se busca: se fija en el valor donde la puntuación deja de cambiar entre repeticiones, y esa curva se enseña |
+| 5 CAE, 6 VAE, CNN de MARSS | Minutos, en GPU | **Optuna (TPE) con poda**: un pliegue, y los intentos que van peor que la mediana se cortan antes. Las 4 mejores van a los 5 pliegues |
+
+En todos los casos la **receta de partida se encola como intento 0** (`study.enqueue_trial`), con semilla fija del muestreador, y se guarda el estudio completo.
+
+**Lo que no cambia.** El cribado y la confirmación de `docs/fabian.md`, paso 3, son esta misma idea hecha a mano: muchos intentos baratos, y solo los mejores pagan el entrenamiento completo. La poda de Optuna es la versión automática del «tope de 10 épocas». La confirmación con 5 pliegues y el criterio de la cláusula 10 quedan igual.
+
+**MARSS.** Es un solo modelo con \(N\) intentos en total. Las dos etapas se buscan juntas, como en el artículo: un intento propone la CNN, la PCA y el bosque a la vez. Lo que cambia frente al artículo es el objetivo: allí se maximizó la exactitud sobre normales de entrenamiento; aquí, la \(P_d\) en `dev_ataques` con la falsa alarma controlada.
+
+**VAE.** Busca su propio ancho y su propia tasa dentro de sus \(N\) intentos. Hoy hereda los que ganó el CAE (`diego.md:132-135`), que se eligieron para otra pérdida.
+
+**PCA.** Con 12 características solo hay 11 valores posibles de \(k\). Busca \(k\) de 1 a 11 y agota su espacio con 11 intentos. Seis niveles de varianza pueden dar el mismo \(k\) dos veces.
+
+**Frases que hay que cambiar.** `fabian.md:154` (el tope de 20 y su justificación), `fabian.md:157` («nadie sortea 20 combinaciones»; su motivo era perder la receta de partida, y encolarla lo resuelve), `plan.md:207` y `samy.md:119-125`. `plan.md:311` no se toca: prohíbe «Optuna con más intentos solo para un modelo», y aquí los seis tienen los mismos.
+
+**Para la defensa.** A «¿en qué se basaron para esos hiperparámetros si la imagen del paper era de \(400 \times 400\)?» se responde: el paper dio el método y el punto de partida; el espacio sale de nuestra entrada; el valor sale de una búsqueda con el mismo presupuesto para los seis, con nuestros datos, y el registro de los intentos está guardado.
+
+## 10. Criterio de selección
+
+**Regla.** El de `docs/fabian.md`, paso 2, en este orden:
+
+1. Se descartan las configuraciones con falsa alarma media mayor que \(2\alpha\).
+2. Gana la de mayor \(P_d\) media en `dev_ataques` a \(-10\), \(-5\) y 0 dB.
+3. Si varias quedan a menos de **un error estándar** de la mejor, se elige la más simple.
+
+**Qué cierra.** `plan.md:304` y `ruben.md:1029` dicen «si empatan», que es otra regla. Vale la de un error estándar, que es la que tiene cita (Hastie, Tibshirani y Friedman, 2009, sección 7.10).
+
+**Falta.** Cada ficha tiene que escribir qué significa «más simple» en su modelo (menos parámetros, menos árboles, menor \(k\)). Hoy solo lo hace `ruben.md:1029`.
+
+## 11. Métrica principal y bloques de Friedman
+
+**Regla.**
+
+- **Métrica principal:** \(P_d\) media sobre INR \(\in \{-10, -5, 0\}\) dB y las **seis** familias, con el umbral al 1 % (`diego.md:245`).
+- **Generalización**, aparte: \(P_d\) en las cuatro familias no vistas dividida entre la de las dos de desarrollo.
+- **Friedman y Nemenyi:** \(N = 18\) bloques (3 INR × 6 familias), cada uno con la \(P_d\) promediada sobre las semillas 1 a 10 (`diego.md:237-238`).
+- **Las semillas** dan la media, la desviación y el intervalo bootstrap. No son bloques de Friedman.
+
+**Qué cierra.** `ruben.md:299` define la principal solo con los ataques no vistos. `fabian.md:165` dice que «esa media entra a Friedman», un solo número por modelo, con el que no hay prueba posible. `ruben.md:256` y `fabian.md:148` describen una comparación pareada por semilla, que `diego.md:237` descarta.
+
+## 12. Qué mide la latencia
+
+**Regla (propuesta).** La latencia de una ventana es el tiempo desde que su espectrograma \(64 \times 64\) está en memoria hasta la decisión. **Incluye** el cálculo de las características que use el modelo, la normalización, la puntuación y la comparación con el umbral. **Excluye** la STFT y la lectura de disco, que son iguales para los seis.
+
+Se mide en CPU, en la misma máquina, con lote de 1: 100 ventanas de calentamiento y después 1 000 medidas. Se informa la mediana y el percentil 95.
+
+**Qué cierra.** `kendry.md:22` incluye la extracción de características y `kendry.md:218` y `fabian.md:299` parten del vector ya calculado. `daniela.md:309` cuenta lectura y z-score. `diego.md:177` cuenta solo «una pasada por la red».
+
+**Por qué incluir las características.** La latencia pesa 20 % en la decisión (`diego.md:261`). Una red convolucional paga dentro de su pasada por extraer su representación. Si a Isolation Forest y a PCA se les regala el vector, se compara medio modelo contra uno entero.
+
+**Por qué en CPU.** El caso de uso es un monitor de espectro. Medir unos modelos en GPU y otros en CPU compara máquinas.
+
+## 13. Semillas
+
+**Regla.** La semilla 0 busca y no evalúa. Las semillas 1 a 10 evalúan con la configuración congelada. Si la GPU no alcanza, se usan las semillas **1 a 5** para los seis modelos, y se decide antes de correr ninguna prueba.
+
+**Qué cierra.** `fabian.md:140` dice «un mínimo de 5» sin decir cuáles.
+
+## 14. Convenciones menores
+
+- **`max_features = 1.0`**, con punto decimal. En scikit-learn el entero `1` significa una sola característica por árbol. Hoy está de las dos formas: `samy.md:138` y `kendry.md:187` frente a `samy.md:153`, `kendry.md:199` y `fabian.md:227`.
+- **Número de parámetros de una red:** se escribe el que da el código (`sum(p.numel() for p in model.parameters())`), no una cuenta a mano. `daniela.md:309` dice 58 000 y `diego.md:176` dice 66 000; el conteo de la arquitectura escrita da unos 34 000 y 42 000. Hay que recontar con el código cuando exista.
+- **Referencias a pasos del protocolo:** el umbral es el paso 4 y el barrido de INR el paso 7. `diego.md:217`, `diego.md:245` y `ruben.md:1089` apuntan al paso equivocado. Mejor citar por nombre de la cláusula de este archivo.
+- **Tres frases del plan que ya no valen:** `plan.md:207` (la limpieza como hiperparámetro; `samy.md:87` la deja encendida), `plan.md:301` (100 o 200 árboles; `kendry.md:184` busca también 300) y `plan.md:356` (fija total y cuatro subbandas; `ruben.md:969` lo busca).
+- **Versiones.** Un solo `requirements.txt` en la raíz. Hoy `ruben.md:683` y `kendry.md:252` dan versiones distintas de Python.
+
+## 15. Constantes que todavía no tienen criterio
+
+`plan.md:65` dice que «porque es habitual» no alcanza. Estas siguen sin criterio escrito, o se citan en círculo:
+
+| Constante | Dónde | Qué pasa | Dueño |
+| :--- | :--- | :--- | :--- |
+| 4 configuraciones a confirmación | `fabian.md:96` | Remite al paso 3, que no explica el 4 | Fabián |
+| 10 semillas | `ruben.md:194`, `fabian.md:140` | Cada uno dice que lo fijó el otro | Rubén y Fabián |
+| \(\alpha = 0{,}05\) de Friedman | `diego.md:309` | «Valor convencional» | Diego |
+| Pesos 50 / 20 / 20 / 10 | `diego.md:255` | «Vienen del documento de apoyo» | Diego |
+| Paciencia 5; lote y tope de épocas de CAE y VAE | `daniela.md:301`, `diego.md:138` | Sin criterio; lote y tope no aparecen | Daniela y Diego |
+| Filtros 53-21-40-21, kernel, padding, lote 32, 50 épocas | `samy.md:136`, `:145`, `:155` | Heredados de una imagen RGB de \(400 \times 400\) | Samy |
+| Aumentación \(\pm 1\) dB | `samy.md:93`, `ruben.md:384` | Cada ficha cita a la otra | Samy y Rubén |
+| Arquitectura 16-32-\(C\) | `daniela.md:228` | Sin fuente ni criterio; con \(C = 64\) el latente mide 4 096, igual que la entrada | Daniela |
+| \(\beta = 4\) | `diego.md:141` | De Higgins et al., con otro tamaño de latente | Diego |
+| \(T_{max}\) | `fabian.md:155` | Sin número y sin decir qué acota | Fabián |
+
+Los rangos de hiperparámetros de esta tabla se resuelven con la cláusula 9.
+
+## 16. Dónde vive cada tema
+
+Cada tema se explica en un solo archivo. Los demás lo citan en una frase.
+
+| Tema | Vive en | Hoy también está en |
+| :--- | :--- | :--- |
+| Canal, ventana, mezcla, particiones, semillas | `ruben.md` | `plan.md:71`, `fabian.md`, `kendry.md`, `daniela.md`, `diego.md`, `samy.md` |
+| Receta del espectrograma | `ruben.md` §8 | `daniela.md:64-69`, `plan.md:350` |
+| 12 características | `daniela.md` §3 | `kendry.md:133-146` |
+| Cribado, confirmación, umbral | `fabian.md` | `plan.md:290-315`, y resumido en las otras cinco fichas |
+| Por qué varias semillas; estadística | `diego.md` | `ruben.md:230-262`, `fabian.md:136-148` |
+| Por qué no supervisado; catálogo de ataques | `kendry.md` | `plan.md:228-237` |
+| Qué se toma de la tesis de MARSS | `samy.md` | `ruben.md:873-917` |
+| Arquitectura del codificador | `daniela.md` §4.4 | `diego.md:104-111` |
+| Lo común a los seis | este archivo | — |
+
+## 17. Origen de cada valor y «Desarrollo del modelo»
+
+**Columna de origen.** En la tabla de hiperparámetros de cada ficha, cada valor lleva una de cuatro etiquetas:
+
+- **Buscado**: sale de la búsqueda de la semilla 0. Se escribe el rango y por qué ese rango.
+- **Heredado con argumento**: viene de un trabajo citado, y la ficha dice por qué vale con nuestra entrada.
+- **Fijado por criterio**: lo decide el equipo, con las opciones que había y por qué esa.
+- **Sin sustento**: todavía no tiene ninguna de las tres. No puede quedar ninguno al entregar.
+
+**«Desarrollo del modelo».** Hoy esa sección es, en las seis fichas, una lista de referencias sin texto (`samy.md:157`, `diego.md:149`, `kendry.md:266`, `daniela.md:330`, `ruben.md:1096`, `fabian.md:320`), y varias de esas referencias no se usan en ninguna frase. La sección tiene que responder, en este orden:
+
+1. **Cómo desarrollaron este modelo los trabajos citados**: qué buscaron, con cuántos intentos, sobre qué dato.
+2. **Qué cambia en nuestro caso**: tamaño y canales de la entrada, cantidad de ventanas, qué es \(H_0\).
+3. **Receta de partida**, y de dónde sale cada número.
+4. **Qué se busca y en qué rango**, con el argumento del rango.
+5. **Cómo se sabe que el modelo está roto** antes de buscar: qué mira la corrida de humo en este modelo.
+6. **Qué se espera ver** si el modelo sirve, escrito como hipótesis.
+
+Una referencia entra a esa sección solo si alguna de esas seis respuestas la usa.
+
+---
+
+## Firmas
+
+Cada dueño pone su nombre y la fecha cuando aprueba la cláusula. Si no está de acuerdo, lo dice en el grupo y se cambia la cláusula antes de firmar. Una cláusula «de todos» necesita las seis firmas.
+
+| # | Cláusula | Firma quien | Firmado |
+| ---: | :--- | :--- | :--- |
+| 1 | Versión del banco y cambios del `1.2` | Rubén | |
+| 2 | Estructura temporal | Rubén, Samy, Fabián | Rubén (28 dic, por chat) |
+| 3 | Particiones y archivos | Rubén, Fabián | |
+| 4 | Origen de `dev_ataques` | Rubén | |
+| 5 | Forma, ejes y unidades | Daniela, Rubén | |
+| 6 | Normalización | Daniela, Fabián | |
+| 7 | Vector de 12 características | Daniela, Kendry | |
+| 8 | Para qué sirve la validación | Fabián, Daniela, Diego, Samy | |
+| 9 | Presupuesto y método de búsqueda | Todos | |
+| 10 | Criterio de selección | Fabián | |
+| 11 | Métrica principal y Friedman | Diego, Fabián, Rubén | |
+| 12 | Qué mide la latencia | Diego, Kendry | |
+| 13 | Semillas | Fabián | |
+| 14 | Convenciones menores | Todos | |
+| 15 | Constantes sin criterio | Cada dueño cierra las suyas en su ficha | |
+| 16 | Dónde vive cada tema | Todos | |
+| 17 | Origen de cada valor y «Desarrollo del modelo» | Todos | |
