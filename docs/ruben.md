@@ -154,7 +154,9 @@ N_{\text{SYM}} = \left\lceil \frac{16 + 8L + 6}{48} \right\rceil
 
 \(L\) es la longitud de la PSDU en bytes, es decir la trama que entra a la capa física, con la cabecera MAC. El preámbulo dura 16 µs y el campo SIGNAL dura 4 µs. Cada símbolo dura 4 µs. Por eso una PSDU de 117 bytes dura 100 µs, y una de 1 167 bytes dura 800 µs. El generador sortea la duración y elige la \(L\) que deja la trama dentro de 100–800 µs. Si el bloque MAC añade cabecera, esa cabecera se descuenta al elegir la carga de aplicación. El ejemplo `wifi_tx` de `gr-ieee802-11` admite una carga de hasta 1 500 bytes, así que ese rango cabe.
 
-Cuando el Wi-Fi transmite, su potencia queda 20 dB por encima del ruido. El informe UIT-R SM.2256 toma 15 dB como relación mínima útil para sistemas digitales. 20 dB deja el Wi-Fi por encima de ese mínimo, sin convertirlo en el eje del experimento. El eje sigue siendo el INR del ataque.
+En el banco `1.1`, cuando el Wi-Fi transmite, su potencia queda 20 dB por encima del ruido. Todas las ráfagas de todas las ventanas usan ese mismo valor (`config/generator_v1.1.json`, `wifi_snr_db`). El informe UIT-R SM.2256, sección 3.2, toma 15 dB como \(S/N\) mínimo para medir ocupación de sistemas digitales. 20 dB deja el Wi-Fi por encima de ese mínimo, sin convertirlo en el eje del experimento. El eje sigue siendo el INR del ataque.
+
+Esa potencia fija tiene un costo: lo normal casi no varía, y cualquier cambio de potencia delata al ataque. En la receta `1.2` la potencia del Wi-Fi del canal 6 se sortea por racha, entre 15 y 25 dB sobre el ruido (sección 10.8, decisión 10; `docs/contrato.md`, cláusula 1). 15 dB es el mínimo de la UIT. 25 dB deja el rango centrado en 20 dB. El ancho de 10 dB cubre la variación de un enlace en un punto fijo; no cubre la diferencia de decenas de dB entre un punto de acceso cercano y un cliente lejano. No hay medición cubana que fije este rango. El canal vecino sigue 10 dB más débil que el Wi-Fi del canal 6 de esa racha.
 
 En el 10 % de las ventanas con Wi-Fi aparece también un Wi-Fi de canal vecino, centrado 5 MHz a un lado, 10 dB más débil que el Wi-Fi del canal 6. La canalización cubana separa los canales 5 MHz y cada uno mide 20 MHz, así que el canal 5 y el canal 7 se solapan con el canal 6. El 10 % y los 10 dB son decisión de este informe.
 
@@ -186,7 +188,7 @@ El corte es temporal:
 | :--- | :--- | :--- | :--- |
 | Entrenamiento | Solo normal | 6 000 | Ajustar los modelos, el piso y la normalización |
 | Validación | Solo normal, tramo posterior | 2 000 | Fijar el umbral |
-| Desarrollo | Tono y banda ancha sobre copias de entrenamiento | 300 | Elegir hiperparámetros. No entra al umbral ni a la prueba |
+| Desarrollo | Tono y banda ancha. En el `1.1`, sobre copias de entrenamiento. En la receta `1.2`, sobre 300 ventanas normales nuevas, fuera de `train` | 300 | Elegir hiperparámetros. No entra al umbral ni a la prueba |
 | Prueba | Normal y ataques | 6 000 | Una evaluación final por semilla |
 
 El umbral se fija con la validación normal, a una tasa de falsa alarma del 1 %. El 5 % queda como contraste. Los escaladores se calculan solo con el entrenamiento y se aplican igual a validación y prueba.
@@ -197,6 +199,8 @@ Dentro de las 6 000 ventanas de prueba, 3 060 son normales y 2 940 llevan ataque
 
 `dev_ataques` tiene 50 ventanas por familia y por nivel, solo con tono y banda ancha, a −10, −5 y 0 dB: \(2 \times 3 \times 50 = 300\). Fabián pide medir la detección de desarrollo justo en esos tres niveles. El 50 es una decisión de este informe.
 
+En el banco `1.1`, cada una de esas 300 ventanas es una copia de una ventana de `train` elegida al azar, con el ataque sumado. En la validación cruzada el modelo se ajusta con 4 de los 5 bloques, así que cerca del 80 % de esos fondos ya los vio. Un autoencoder reconstruye bien un fondo memorizado, y la \(P_d\) de desarrollo sale inflada. En la receta `1.2`, `dev_ataques` se arma sobre 300 ventanas normales nuevas, que no están en `train` (sección 10.8, decisión 12; `docs/contrato.md`, cláusula 4). Así la búsqueda mide detección sobre fondos que el modelo no vio al ajustarse, igual que `test_attack`. Guardar el índice de la copia y filtrar por pliegue dejaría unas 10 ventanas por celda: poco para una \(P_d\). Con fondos nuevos deja de hacer falta `train_noise.npy`.
+
 ### 5.1 Parámetros de los seis ataques
 
 Todos se suman con la ganancia del INR. El ancho \(B_a\) es el ancho real del ataque, y como mínimo una franja de 312,5 kHz. Los anchos y las duraciones son decisión de este informe.
@@ -205,12 +209,12 @@ Todos se suman con la ganancia del INR. El ancho \(B_a\) es el ancho real del at
 | :--- | :--- | :--- |
 | Tono | Frecuencia fija, sorteada entre −8 y +8 MHz. Dura toda la ventana. | Traza estrecha y persistente. Cabe en el centro útil del canal. |
 | Banda ancha | Ruido que cubre 16 MHz, centrado en el canal. | Se parece al ancho ocupado del Wi-Fi, y se distingue del tono. |
-| Barrido | Barrido lineal de 5 MHz, de un extremo a otro de la ventana. Inicio sorteado entre −8 y +3 MHz. | Xu et al. (2021) usaron un barrido como anomalía en 2,4 GHz. |
+| Barrido | Barrido lineal de 5 MHz, de un extremo a otro de la ventana. Inicio sorteado entre −8 y +3 MHz. En cada instante es un tono. En la receta `1.2` el INR se etiqueta con \(B_a = 312{,}5\) kHz, el ancho de una franja, como cierra la sección 6.1. | Xu et al. (2021) usaron un barrido como anomalía en 2,4 GHz. El ancho de 5 MHz describe el recorrido; no es el \(B_a\) de la etiqueta. |
 | Banda parcial | Ruido de 4 MHz, centro sorteado entre −6 y +6 MHz. | Ocupa una parte del canal, no todo. 4 MHz son unas 13 franjas finales. |
 | Pulso | Ancho de 51,2 µs a 204,8 µs, es decir de 1 a 4 columnas finales. Periodo de 409,6 µs. El tono del pulso se sortea entre −8 y +8 MHz. El INR se mide con la potencia mientras el pulso está encendido, como cierra la sección 6.1. | El pulso más corto cabe en una sola columna de 51,2 µs. Así se comprueba que el máximo de 4 tramas no lo borra. El INR en encendido deja al pulso y al tono, en el mismo nivel, con la misma fuerza frente al ruido mientras cada uno transmite. |
 | Señal débil | Ruido de 2 MHz, presente toda la ventana, con aspecto de fondo. Centro sorteado entre −8 y +8 MHz. | El catálogo la describe como anomalía débil de aspecto ruidoso. El informe no afirma que sea una señal LPI real. |
 
-Una ventana cuenta como ataque si el ataque cubre al menos el 50 % de la ventana. Esa regla ya está en el protocolo de Fabián. El pulso es la excepción: aunque no cubra el 50 % del tiempo, la ventana se etiqueta como ataque si el pulso cae dentro. Si no, el ataque pulsado desaparecería de la etiqueta.
+Una ventana es ataque si se le sumó un ataque. El generador etiqueta así `dev_ataques` y `test_attack`; `train`, `val` y `test_normal` quedan en `is_attack = 0`. El tono, la banda ancha, el barrido, la banda parcial y la señal débil cubren toda la ventana. El pulso no la cubre entera: su ciclo de trabajo va de 12,5 % a 50 %, y la ventana cuenta como ataque si el pulso cae dentro. La regla antigua del 50 % no la aplica el código, y con la excepción del pulso no cambiaba ninguna etiqueta. Se quita en la receta `1.2` (sección 10.8, decisión 11; `docs/contrato.md`, cláusula 1).
 
 Los archivos guardan las ventanas y estos datos de cada una: si es normal o ataque, el tipo de ventana normal, el nivel de la interferencia frente al ruido, el nivel de la interferencia frente al Wi-Fi cuando hay Wi-Fi, el tipo de ataque, la semilla y la versión del generador.
 
@@ -316,7 +320,9 @@ Por eso el nivel se mide en la banda que ocupa el ataque:
 
 En tono, banda ancha, barrido, banda parcial y señal débil, \(P_a\) es la potencia media de la ventana. En el pulso, \(P_a\) es la potencia media solo durante las muestras en que el pulso está encendido. El INR etiquetado dice entonces: mientras el pulso transmite, en su franja, la interferencia queda a esos dB del ruido. El ciclo de trabajo se guarda en `pulse_duty`. El espectrograma se armó con el máximo de 4 tiempos para no diluir el pulso. Si el INR usara la potencia media de toda la ventana, un pulso etiquetado a 0 dB quedaría, mientras dura, 3 a 9 dB más alto, porque el ciclo de trabajo va de 12,5 % a 50 %. En el banco `1.1`, en silencio y a +20 dB, el máximo del pulso quedó unos 5,5 dB por encima del tono. Con la potencia en encendido, un tono y un pulso al mismo INR tienen la misma fuerza frente al ruido mientras cada uno está presente. El detector de energía seguirá viendo menos energía media en el pulso, y eso es parte de lo que hay que medir.
 
-El barrido se queda con \(B_a = 5\) MHz. En cada instante es un tono, y a lo largo de la ventana ocupa 5 MHz, como cierra la sección 5.1.
+En el banco `1.1` el barrido se escala con \(B_a = 5\) MHz. A lo largo de la ventana recorre 5 MHz, pero en cada instante es un tono que cabe en una franja de 312,5 kHz. Con 5 MHz el generador inyecta \(5\,\text{MHz} / 312{,}5\,\text{kHz} = 16\) veces más potencia que a un tono con la misma etiqueta, unos 12 dB. En el espectrograma, que se lee celda a celda, un barrido a 0 dB queda entonces unos 12 dB más fuerte que un tono a 0 dB. La frase «−10 dB significa lo mismo» no se cumple para ese banco.
+
+En la receta `1.2` el barrido se etiqueta con \(B_a = 312{,}5\) kHz, igual que el tono y el pulso (sección 10.8, decisión 9; `docs/contrato.md`, cláusula 1). Así, mientras el barrido está en una franja, un tono y un barrido al mismo INR tienen la misma fuerza frente al ruido. El barrido sigue siendo más difícil de otra manera: se mueve, y cada franja lo ve poco tiempo. Los 5 MHz siguen describiendo el recorrido de la sección 5.1. No entran en la ganancia. La cifra de 12 dB sale de la fórmula, no de una medición.
 
 En el banco generado, el \(N_0\) de la etiqueta es el ruido verdadero del generador. Así −10 dB significa exactamente −10 dB. El piso estimado se usa después, para pasar el espectrograma a dB y para el detector de energía. En los metadatos se guardan los dos: `inr_db` nominal e `inr_db_estimado`. Si se diferencian mucho, el informe lo dice.
 
@@ -559,7 +565,7 @@ La generación de este banco queda así:
 
 El plan admite GNU Radio o Python. Aquí se usan las dos, cada una en la parte que mejor controla. GNU Radio, con el módulo `gr-ieee802-11`, entrega la trama Wi-Fi. Python, con NumPy y SciPy, arma el experimento: mezcla, ruido, INR, particiones, semilla, espectrograma y metadatos. Cada partición y cada semilla se guarda en un `.npz` con el I/Q en complejo de 64 bits, el espectrograma de 64 × 64 y los metadatos. Así se puede regenerar el banco sin guardar espectrogramas como imagen. En MARSS, ese paso llegó a costar cerca de 180 ms por muestra.
 
-La versión cerrada de esta etapa es `1.2`. El banco que está en disco sigue siendo `1.1`. Si cambia un parámetro de este documento, cambia también la versión. El paso de `1.0` a `1.1` marca que el Wi-Fi ya no se escribe a mano en Python. El paso de `1.1` a `1.2` marca las decisiones de la sección 10.8: piso en la rejilla del espectrograma, INR estimado con \(N_0\) temporal, ocupación sin pasar del 60 %, corto alcance visible, INR del pulso en encendido, ISR con Wi-Fi activo y metadatos de auditoría. El código y la configuración pasan a `1.2` cuando se regenere el banco, al final de la unificación.
+La versión cerrada de esta etapa es `1.2`. El banco que está en disco sigue siendo `1.1`. Si cambia un parámetro de este documento, cambia también la versión. El paso de `1.0` a `1.1` marca que el Wi-Fi ya no se escribe a mano en Python. El paso de `1.1` a `1.2` marca las decisiones de la sección 10.8: piso en la rejilla del espectrograma, INR estimado con \(N_0\) temporal, ocupación sin pasar del 60 %, corto alcance visible, INR del pulso en encendido, ISR con Wi-Fi activo, metadatos de auditoría, INR del barrido con una franja, y potencia del Wi-Fi por racha entre 15 y 25 dB. El código y la configuración pasan a `1.2` cuando se regenere el banco, al final de la unificación.
 
 ### 10.1 Qué encontré sobre generar datasets de espectro
 
@@ -616,7 +622,7 @@ Para cada semilla de evaluación, del 1 al 10:
 2. Python arma 6 000 ventanas normales de entrenamiento, 2 000 de validación y 3 060 de prueba. En cada ventana coloca las ráfagas hasta la ocupación sorteada del 20–60 %, sin pasar del 60 %, añade el silencio, el canal vecino, el corto alcance visible y el ruido de las secciones 4 y 7.
 3. El corte es temporal: primero el tramo de entrenamiento, después validación, después prueba. No hay solape entre ventanas.
 4. Con el entrenamiento se estima el piso de las 64 franjas en la rejilla de 51,2 µs, y la \(N_0\) temporal de los mismos huecos.
-5. Se arman 300 ventanas de `dev_ataques` copiando ventanas de entrenamiento y sumando tono o banda ancha a −10, −5 y 0 dB.
+5. Se arman 300 ventanas de `dev_ataques`. En el banco `1.1` se copian ventanas de entrenamiento y se suma tono o banda ancha a −10, −5 y 0 dB. En la receta `1.2` el fondo son 300 ventanas normales nuevas, fuera de `train`, y encima se suma el mismo ataque.
 6. Se arman 2 940 ventanas de prueba con ataque, 70 por familia y por nivel, sumando el ataque sobre tráfico normal nuevo de prueba. Python mide la potencia del ataque, con la regla del pulso de la sección 6.1, y aplica la ganancia de la sección 6.
 7. Se calcula el espectrograma de la sección 8 y se guarda todo, con los metadatos de la sección 5.1.
 
@@ -654,12 +660,12 @@ El resultado principal del informe sale del banco generado. WIRID entra después
 Estas cifras no salen de una medición cubana de 2,4 GHz. Hay que etiquetarlas así:
 
 - 20 % de silencio, 70 % de Wi-Fi solo, 10 % de tráfico autorizado y 10 % de Wi-Fi de canal vecino;
-- ocupación Wi-Fi del 20–60 %, sin pasar del 60 %, ráfagas de 100–800 µs, QPSK 1/2, y 20 dB del Wi-Fi sobre el ruido;
+- ocupación Wi-Fi del 20–60 %, sin pasar del 60 %, ráfagas de 100–800 µs, QPSK 1/2, y, en la receta `1.2`, potencia del Wi-Fi sorteada por racha entre 15 y 25 dB sobre el ruido;
 - 10 dB del tráfico autorizado y del canal vecino sobre el ruido;
 - repetir el sorteo de saltos hasta que una ventana `wifi_short` tenga al menos un salto dentro del canal 6;
 - 70 ventanas por combinación de prueba y 50 por combinación de desarrollo;
 - filtro con caída de 3 dB en los bordes, y deriva de ±1 dB y ±0,5 dB;
-- anchos y duraciones de los ataques, la excepción del 50 % para el pulso, y el INR del pulso con la potencia en encendido;
+- anchos y duraciones de los ataques, la etiqueta de ataque por inyección, con el pulso contado si cae dentro, el INR del pulso con la potencia en encendido, y el INR del barrido con \(B_a\) de una franja;
 - ISR con la potencia del Wi-Fi del canal 6 solo durante sus ráfagas;
 - piso de 64 franjas estimado después del máximo de 4 tiempos, y \(N_0\) estimada en el dominio temporal de los mismos huecos.
 
@@ -716,9 +722,9 @@ Si se regenera con el mismo código y la misma semilla, el banco tiene que salir
 
 WIRID no se reproduce con esta receta. Cuando se use, el identificador es el DOI 10.5281/zenodo.10456777, y las capturas se leen a 15 millones de muestras por segundo, sin remuestrear, como dice la sección 10.4. Ese banco todavía no está descargado.
 
-### 10.8 Decisiones del 27 de diciembre de 2026 para el generador `1.2`
+### 10.8 Decisiones para el generador `1.2`
 
-El 27 de diciembre de 2026 se revisó el banco `1.1` antes de regenerarlo. La receta que queda cerrada es la `1.2`. El banco no se regenera todavía. Se regenera al final, cuando el resto de la propuesta ya esté unificado, por si otra decisión obliga a reajustar el generador. Hasta entonces, el resto del informe se basa en esta receta, y las cifras de la sección 13 siguen describiendo el banco `1.1`.
+El 27 de diciembre de 2026 se revisó el banco `1.1` antes de regenerarlo. La receta que queda cerrada es la `1.2`. El 29 de diciembre de 2026 se añadieron las decisiones 9 a 12. El banco no se regenera todavía. Se regenera al final, cuando el resto de la propuesta ya esté unificado, por si otra decisión obliga a reajustar el generador. Hasta entonces, el resto del informe se basa en esta receta, y las cifras de la sección 13 siguen describiendo el banco `1.1`.
 
 Estas son las decisiones, y por qué se tomaron:
 
@@ -737,6 +743,14 @@ Estas son las decisiones, y por qué se tomaron:
 7. **Metadatos de auditoría.** Además de los campos del banco `1.1`, cada ventana guarda `adjacent`, `occupancy`, `n0`, `pa`, `ba_hz`, `center_hz`, `short_visible` y `pulse_duty`. Con eso se puede revisar ocupación, canal vecino e INR sin regenerar otra vez.
 
 8. **Versión y regeneración.** Cuando se regenere, la versión pasa a `1.2` en el generador, la configuración, los manifiestos, `verificar_hashes.py` y `explorar_banco.py`. Se regeneran las 11 semillas de una vez. Después se rehacen hashes, exploración, figuras y las cifras de la sección 13.
+
+9. **INR del barrido con el ancho de una franja.** Decidido el 29 de diciembre de 2026. El INR se mide en la banda que el ataque ocupa. El barrido recorre 5 MHz a lo largo de la ventana, pero en cada instante es un tono que cabe en una franja de 312,5 kHz. En el `1.1`, \(B_a = 5\) MHz inyecta 16 veces más potencia que a un tono con la misma etiqueta, unos 12 dB, y en cada celda del espectrograma el barrido queda más fuerte de lo que dice su INR. En la receta `1.2`, \(B_a = 312{,}5\) kHz, igual que el tono y el pulso. Un barrido y un tono al mismo INR tienen entonces la misma fuerza frente al ruido mientras cada uno está en su franja. El barrido sigue siendo más difícil porque se mueve. Los 5 MHz describen el recorrido, no la ganancia. Los 12 dB salen de \(10\log_{10}(16)\), no de una medición. El detalle está en la sección 6.1.
+
+10. **Potencia del Wi-Fi por racha, entre 15 y 25 dB.** Decidido el 29 de diciembre de 2026. En el `1.1` todas las ráfagas están a 20 dB exactos sobre el ruido. Lo normal casi no varía, y cualquier cambio de potencia delata al ataque. En la receta `1.2`, al empezar cada racha de Wi-Fi se sortea un valor entre 15 y 25 dB, y esa racha conserva el mismo valor, junto con el tipo y la ocupación (`docs/contrato.md`, cláusula 2). 15 dB es el \(S/N\) mínimo del informe UIT-R SM.2256 para medir ocupación de sistemas digitales: el Wi-Fi sigue usable, y queda por encima del umbral de 6 dB y del corto alcance a 10 dB. 25 dB centra el rango en 20 dB. El ancho de 10 dB modela la variación temporal de un enlace fijo. No modela un punto de acceso cercano frente a un cliente lejano, que puede diferir en decenas de dB. No hay medición cubana de 2,4 GHz que fije estos extremos. El canal vecino sigue 10 dB más débil que el Wi-Fi del canal 6 de esa racha. El detalle está en la sección 4.2.
+
+11. **Se quita la regla del 50 %.** Decidido el 29 de diciembre de 2026. Una ventana es ataque si se le sumó un ataque. El generador ya etiqueta así: no mide si el ataque cubre media ventana. Cinco familias cubren el 100 % del tiempo. El pulso cubre entre 12,5 % y 50 %, y la ventana cuenta como ataque si el pulso cae dentro. La regla del 50 %, con esa excepción, no cambiaba ninguna etiqueta, y el texto no coincidía con el código. El detalle está en la sección 5.1.
+
+12. **`dev_ataques` sobre ventanas nuevas.** Decidido el 29 de diciembre de 2026. En el `1.1` cada ventana de desarrollo copia una ventana de `train` y le suma el ataque. En la validación cruzada el modelo se ajusta con 4 de 5 bloques, así que cerca del 80 % de esos fondos ya los vio. Un autoencoder reconstruye bien lo memorizado, el ataque resalta más, y la \(P_d\) de desarrollo sale inflada, más en CAE, VAE y MARSS. `test_attack` ya usa fondos nuevos. En la receta `1.2`, `dev_ataques` se arma sobre 300 ventanas normales nuevas, fuera de `train`. El tamaño, las familias y los niveles no cambian. Filtrar copias por pliegue dejaría unas 10 ventanas por celda. Con fondos nuevos no hace falta `train_noise.npy`, unos 3 GB que solo servían para rearmar esas copias. El detalle está en la sección 5.
 
 Lo que no cambia: canal 6, 20 MHz, 20 millones de muestras por segundo, ventanas de 65 536, mezcla 20 / 70 / 10, once semillas, particiones, seis familias, barrido de −10 a +20 dB, STFT de 256 sin solape, suma de 4 franjas y máximo de 4 tiempos.
 
@@ -767,7 +781,7 @@ Sin esa captura, el informe dice que el modelo está entrenado para el canal cub
 - El piso del generador es el de un receptor declarado, estimado en los huecos del tráfico normal. No es −101 dBm y no está calibrado contra una medición cubana de 2,4 GHz.
 - Las cifras cubanas publicadas que encontré, −95 dBm y −110 dBm, pertenecen a una campaña de 170 MHz a 1 GHz. El primer número es un umbral de ocupación y el segundo es el piso de ese instrumento.
 - WIRID ve unos 15 MHz, no el canal cubano de 20 MHz, y no incluye los canales 12 y 13. El modelo entrenado con el banco generado no lee las ventanas de WIRID.
-- No encontré una medición cubana publicada de ocupación, de potencia recibida ni de mezcla de tráficos en 2,4 GHz. La ocupación del 20–60 %, el 20 % de silencio y el 10 % de tráfico autorizado son decisiones de este informe.
+- No encontré una medición cubana publicada de ocupación, de potencia recibida ni de mezcla de tráficos en 2,4 GHz. La ocupación del 20–60 %, el 20 % de silencio, el 10 % de tráfico autorizado y el rango de 15 a 25 dB del Wi-Fi son decisiones de este informe. El 15 dB sale del mínimo de ocupación de la UIT-R SM.2256; el 25 dB centra el rango en 20 dB. Ese rango no es una medición del Wi-Fi cubano.
 - La figura de ruido de 3 dB es la del chip AD9363. No es la de una antena instalada en Cuba, y una placa completa puede tener más ruido.
 - El espectrograma no promedia tramas en el tiempo. Esa elección evita diluir el pulso. Su ventaja frente al promedio todavía no está medida en este proyecto.
 - El banco que está en disco es el `1.1`. La receta cerrada es la `1.2` de la sección 10.8. Las cifras de exploración, las figuras y los ejemplos del detector de energía que salen del banco `1.1` se vuelven a medir cuando se regenere.
@@ -810,7 +824,7 @@ La prueba de cada semilla junta 3 060 ventanas normales y 2 940 con ataque. Hay 
 
 ### 13.2 Cómo se ve el espectro normal
 
-La ocupación de esta exploración no es la ocupación de muestras de la receta. Aquí una columna del espectrograma cuenta como ocupada si la mediana de las 40 franjas centrales, de la 12 a la 51, supera 6 dB sobre el piso estimado. El umbral de 6 dB queda por encima del ruido y por debajo del Wi-Fi, que la receta pone a 20 dB. Es una decisión de esta exploración. El informe UIT-R SM.1880 pide un umbral por encima del ruido para medir ocupación; no fija estos 6 dB.
+La ocupación de esta exploración no es la ocupación de muestras de la receta. Aquí una columna del espectrograma cuenta como ocupada si la mediana de las 40 franjas centrales, de la 12 a la 51, supera 6 dB sobre el piso estimado. El umbral de 6 dB queda por encima del ruido y por debajo del Wi-Fi, que en el banco `1.1` está a 20 dB. En la receta `1.2` el Wi-Fi más flojo queda a 15 dB, todavía por encima de 6 dB. Es una decisión de esta exploración. El informe UIT-R SM.1880 pide un umbral por encima del ruido para medir ocupación; no fija estos 6 dB.
 
 En el entrenamiento de la semilla 0, `train_spec.npy` y `train_meta.npz`:
 
@@ -1203,3 +1217,12 @@ A continuación se mantienen las referencias del proyecto y se agregan las que s
 71. **Lim, C. H. (2012).** *Adaptive energy detection for spectrum sensing in unknown white Gaussian noise.* IET Communications, 6(13), 1884–1889. DOI: https://doi.org/10.1049/iet-com.2010.1064
 72. **Tandra, R., & Sahai, A. (2008).** *SNR walls for signal detection.* IEEE Journal of Selected Topics in Signal Processing, 2(1), 4–17. DOI: https://doi.org/10.1109/JSTSP.2007.914879
 73. **Unión Internacional de Telecomunicaciones.** *Informe UIT-R SM.1880*: medición de la ocupación del espectro.
+
+---
+
+## Pendiente, no hecho
+
+Estas dos tareas quedan anotadas el 29 de diciembre de 2026. No están hechas.
+
+1. Revisar `docs/dudas/dudas.md` y añadir la pregunta de qué es cada uno de los seis ataques que usa el proyecto (tono, banda ancha, barrido, banda parcial, pulso y señal débil) y cómo funciona cada uno.
+2. En `docs/dudas/guía.tex`, y en el PDF compilado, añadir las visualizaciones de cada uno de esos seis ataques en los gráficos.

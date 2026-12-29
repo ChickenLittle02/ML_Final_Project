@@ -14,10 +14,10 @@ Hecho de fondo: en el repo todavía no hay código de ningún modelo ni ninguna 
 
 | # | Tema | Estado | Decide |
 | ---: | :--- | :--- | :--- |
-| 1 | Versión del banco y cambios del generador `1.2` | Propuesta | Rubén |
+| 1 | Versión del banco y cambios del generador `1.2` | Decidida el 29 dic (Rubén), salvo el sí de la memoria ya dado el 28 dic | Rubén la escribe en `ruben.md` §10.8 |
 | 2 | Estructura temporal del banco | Decidida el 28 dic (Rubén): se añade memoria | Rubén la escribe en `ruben.md` §10.8 |
 | 3 | Qué genera el banco (y WIRID fuera) | Cerrada | — |
-| 4 | De dónde salen las ventanas de `dev_ataques` | Propuesta | Rubén |
+| 4 | De dónde salen las ventanas de `dev_ataques` | Decidida el 29 dic (Rubén): ventanas nuevas | Rubén la escribe en `ruben.md` §10.8 |
 | 5 | Forma, ejes y unidades de la entrada | Cerrada | — |
 | 6 | Normalización | Propuesta | Daniela y Fabián |
 | 7 | Vector de 12 características | Propuesta | Daniela |
@@ -42,13 +42,13 @@ Hecho de fondo: en el repo todavía no hay código de ningún modelo ni ninguna 
 
 **Por qué antes de la primera corrida.** `plan.md:71` dice que el banco se regenera «al final, cuando el resto de la propuesta ya esté unificado». Eso se mantiene. Lo que se añade es el límite por el otro lado: la búsqueda de la semilla 0 elige hiperparámetros sobre el banco, y si el banco cambia después, esa búsqueda ya no vale.
 
-**Cambios que se proponen para la receta `1.2`**, además de los ocho que ya están en `docs/ruben.md`, sección 10.8:
+**Cambios de la receta `1.2`**, además de los ocho que ya están en `docs/ruben.md`, sección 10.8. El 28 de diciembre de 2026 Rubén decidió la memoria. El 29 de diciembre aceptó el 2, el 3, el 4 y el 5.
 
 1. **Memoria** entre ventanas (cláusula 2).
-2. **`dev_ataques` sobre ventanas nuevas** (cláusula 4).
-3. **INR del barrido con el ancho de una franja.** Hoy se escala con \(B_a = 5\) MHz (`ruben.md:319`), pero en cada instante el barrido es un tono que cabe en una franja de 312,5 kHz. Queda \(10\log_{10}(5\,\text{MHz} / 312{,}5\,\text{kHz}) \approx 12\) dB más fuerte por celda que un tono con la misma etiqueta, y `ruben.md:333` afirma que el nivel «significa lo mismo». Es el mismo defecto que `ruben.md:317` ya corrige para el pulso. La cifra sale de la fórmula, no de una medición.
-4. **Potencia del Wi-Fi sorteada por racha, entre 15 y 25 dB sobre el ruido.** Hoy todas las ráfagas de todas las ventanas están a 20 dB exactos (`config/generator_v1.1.json`, `wifi_snr_db`). Lo normal casi no varía en potencia, y cualquier cambio de potencia delata al ataque. 15 dB es el mínimo útil del informe UIT-R SM.2256 que ya cita `ruben.md:157`; 25 dB deja el rango centrado en el valor actual. Cambia la dificultad del problema: la decide Rubén.
-5. **Se quita la regla del 50 %** para llamar ataque a una ventana (`ruben.md:213`, `fabian.md:167`). El generador no la aplica: todos los ataques cubren la ventana entera, menos el pulso. Cada ficha se la atribuye a la otra.
+2. **`dev_ataques` sobre ventanas nuevas** (cláusula 4). Decidido el 29 dic (Rubén). En la receta `1.2`, `dev_ataques` se arma sobre 300 ventanas normales nuevas, que no están en `train`. En el `1.1` cada ventana de desarrollo es una copia de una ventana de entrenamiento elegida al azar, con el ataque sumado. En la validación cruzada el modelo se ajusta con 4 de los 5 bloques, así que cerca del 80 % de esos fondos ya los vio. Un autoencoder reconstruye bien un fondo memorizado, el ataque resalta más, y la \(P_d\) de desarrollo sale inflada, más en CAE, VAE y MARSS. `test_attack` ya usa fondos nuevos: elegir hiperparámetros sobre copias y evaluar sobre fondos nuevos no mide lo mismo. Guardar `base_idx` y filtrar por pliegue deja unas 10 ventanas por celda, poco para una \(P_d\). Con ventanas nuevas, `train_noise.npy` deja de hacer falta.
+3. **INR del barrido con el ancho de una franja.** Decidido el 29 dic (Rubén). En la receta `1.2`, \(B_a = 312{,}5\) kHz. En el `1.1` se escala con \(B_a = 5\) MHz (`ruben.md:319`), pero en cada instante el barrido es un tono que cabe en una franja. Con 5 MHz queda \(10\log_{10}(5\,\text{MHz} / 312{,}5\,\text{kHz}) \approx 12\) dB más fuerte por celda que un tono con la misma etiqueta, y `ruben.md:333` afirma que el nivel «significa lo mismo». El espectrograma se lee celda a celda: en cada instante el barrido ocupa una franja, igual que el tono. Etiquetarlo con 5 MHz le inyecta la potencia de 16 franjas y deja un barrido a 0 dB, por celda, como un tono de unos +12 dB. Con una franja, un barrido y un tono al mismo INR tienen la misma fuerza frente al ruido mientras cada uno está en su franja. El barrido sigue siendo más difícil por otra razón: se mueve, y cada franja lo ve poco tiempo. Es el mismo criterio con el que `ruben.md:317` ya mide el pulso mientras está encendido. La cifra de 12 dB sale de la fórmula, no de una medición. El banco en disco sigue siendo el `1.1`.
+4. **Potencia del Wi-Fi sorteada por racha, entre 15 y 25 dB sobre el ruido.** Decidido el 29 dic (Rubén). En el `1.1` todas las ráfagas de todas las ventanas están a 20 dB exactos (`config/generator_v1.1.json`, `wifi_snr_db`). Lo normal casi no varía en potencia, y cualquier cambio de potencia delata al ataque. En la receta `1.2`, al empezar cada racha de Wi-Fi se sortea un valor entre 15 y 25 dB, y esa racha entera usa el mismo valor. 15 dB es el \(S/N\) mínimo que el informe UIT-R SM.2256, sección 3.2, asume para medir ocupación de sistemas digitales, excepto DSSS: el Wi-Fi sigue usable y por encima del umbral de 6 dB y del corto alcance a 10 dB. 25 dB deja el rango centrado en el valor actual, \((15+25)/2 = 20\). El ancho de 10 dB se parece a la variación temporal de un enlace fijo, no a la diferencia de decenas de dB entre un punto de acceso cercano y un cliente lejano. No hay medición cubana de 2,4 GHz que fije este rango: el 15 dB sale de la UIT; el 25 dB es decisión de este informe. Dentro de la racha la potencia no salta cada 3,3 ms. El canal vecino sigue 10 dB más débil que el Wi-Fi del canal 6 de esa racha.
+5. **Se quita la regla del 50 %** para llamar ataque a una ventana. Decidido el 29 dic (Rubén). En la receta `1.2` una ventana es ataque si se le sumó un ataque. El generador nunca aplicó el corte del 50 % (`scripts/generate_dataset.py`: `dev_ataques` y `test_attack` llevan `is_attack = 1`). Tono, banda ancha, barrido, banda parcial y señal débil cubren toda la ventana. El pulso no: su ciclo de trabajo va de 12,5 % a 50 %, y la ventana cuenta como ataque si el pulso cae dentro. Con la regla y su excepción, ninguna etiqueta del banco actual cambiaría. El texto sí contradecía al código, y `ruben.md:213` y `fabian.md:167` se atribuían la regla el uno al otro. Fabián y Kendry quitan la mención de sus fichas.
 6. **Metadatos nuevos por ventana:** índice temporal, tipo y ocupación de la racha, y desplazamiento del piso. Con eso se puede comprobar la memoria sin regenerar.
 
 **Quién cambia.** Rubén añade estas seis decisiones a `docs/ruben.md`, sección 10.8, escritas como las ocho que ya tiene.
@@ -59,11 +59,12 @@ Hecho de fondo: en el repo todavía no hay código de ningún modelo ni ninguna 
 
 **Hecho que lo motivó.** En el generador `1.1` cada ventana se sortea por separado: el tipo de tráfico (`scripts/generate_dataset.py:347-353`) y el desplazamiento del piso (`:365`) no dependen de la ventana anterior. Lo único común a una semilla es `capture_db` (`:604`). `ruben.md:839` confirma que no hay deriva. Cuatro fichas suponen lo contrario: los pares (\(t\), \(t+1\)) de MARSS (`samy.md:43`), los «tramos contiguos» de `fabian.md:57` y `fabian.md:146`, el «corte temporal» de `ruben.md:183`, `fabian.md:30` y `diego.md:296`, y el piso adaptativo del detector de energía (`ruben.md:960-961`).
 
-**Regla.** Las ventanas siguen sin compartir muestras: ninguna ráfaga cruza de una ventana a la siguiente. Lo que pasa de una ventana a la otra son tres variables de estado.
+**Regla.** Las ventanas siguen sin compartir muestras: ninguna ráfaga cruza de una ventana a la siguiente. Lo que pasa de una ventana a la otra son estas variables de estado.
 
 1. **Tipo de tráfico.** Con probabilidad \(\rho\) la ventana repite el tipo de la anterior. Con probabilidad \(1-\rho\) se vuelve a sortear con la mezcla 20 / 70 / 10 (puede salir el mismo). La matriz de transición es \(P = \rho I + (1-\rho)\,\mathbf{1}\pi^{\top}\), y su distribución estacionaria es exactamente \(\pi = (0{,}20;\ 0{,}70;\ 0{,}10)\) para cualquier \(\rho\). La mezcla de `ruben.md` sección 4.1 no cambia.
 2. **Ocupación del Wi-Fi.** Mientras el tipo se repite, se repite también la ocupación objetivo. Se vuelve a sortear entre 20 % y 60 % cuando se vuelve a sortear el tipo.
-3. **Piso.** El desplazamiento dentro de la captura es un paseo aleatorio con paso gaussiano de desviación \(\sigma_p\), reflejado en \(\pm 0{,}5\) dB. Un paseo reflejado tiene distribución estacionaria uniforme, así que el piso sigue repartido igual que en el `1.1`.
+3. **Potencia del Wi-Fi.** Mientras dura la racha, se mantiene el valor sorteado entre 15 y 25 dB (cláusula 1, punto 4). Se vuelve a sortear cuando se vuelve a sortear el tipo.
+4. **Piso.** El desplazamiento dentro de la captura es un paseo aleatorio con paso gaussiano de desviación \(\sigma_p\), reflejado en \(\pm 0{,}5\) dB. Un paseo reflejado tiene distribución estacionaria uniforme, así que el piso sigue repartido igual que en el `1.1`.
 
 **Los dos números, y de dónde salen.** Son decisión de este informe. Se eligieron con una simulación de 200 semillas de la cadena y 300 000 pasos del paseo:
 
@@ -112,7 +113,7 @@ Esta cláusula es la definición completa de lo que se genera. Lo que no está a
 
 En el 10 % de las ventanas que llevan Wi-Fi hay además un **canal vecino**: otra señal Wi-Fi corrida 5 MHz hacia arriba o hacia abajo y 10 dB más débil. Es una condición dentro de los dos tipos con Wi-Fi, no un cuarto tipo. `ruben.md:656` suma 110 % por contarlo aparte.
 
-El Wi-Fi del canal 6 queda a 20 dB sobre el ruido en el `1.1`. La receta `1.2` propone sortearlo por racha entre 15 y 25 dB (cláusula 1).
+El Wi-Fi del canal 6 queda a 20 dB sobre el ruido en el `1.1`. En la receta `1.2` se sortea por racha entre 15 y 25 dB (cláusula 1, decidido el 29 dic).
 
 El tipo, la ocupación y el piso de una ventana dependen de la anterior, como fija la cláusula 2 (receta `1.2`).
 
@@ -124,7 +125,7 @@ El ataque se suma sobre una ventana normal. Dura toda la ventana, menos el pulso
 | :--- | :--- | ---: | :--- | :--- |
 | `tone` | Tono fijo | 312,5 kHz | Entre \(-8\) y \(+8\) MHz | Desarrollo |
 | `broadband` | Ruido de banda ancha | 16 MHz | Centrado | Desarrollo |
-| `sweep` | Barrido lineal de 5 MHz a lo largo de la ventana | 5 MHz en el `1.1`; 312,5 kHz en la propuesta de la cláusula 1 | Empieza entre \(-8\) y \(+3\) MHz | No visto |
+| `sweep` | Barrido lineal de 5 MHz a lo largo de la ventana | 5 MHz en el `1.1`; 312,5 kHz en la receta `1.2` (cláusula 1, 29 dic) | Empieza entre \(-8\) y \(+3\) MHz | No visto |
 | `partial` | Ruido de banda parcial | 4 MHz | Centro entre \(-6\) y \(+6\) MHz | No visto |
 | `pulse` | Tono encendido entre 51,2 y 204,8 µs cada 409,6 µs | 312,5 kHz | Entre \(-8\) y \(+8\) MHz | No visto |
 | `weak` | Ruido estrecho con aspecto de fondo | 2 MHz | Centro entre \(-8\) y \(+8\) MHz | No visto |
@@ -204,9 +205,11 @@ Dónde hay que quitarlo:
 
 ## 4. De dónde salen las ventanas de `dev_ataques`
 
-**Regla (propuesta).** En el `1.2`, `dev_ataques` se arma sobre 300 ventanas normales **nuevas**, que no están en `train`.
+**Decidido el 29 de diciembre de 2026 (Rubén).** En el `1.2`, `dev_ataques` se arma sobre 300 ventanas normales **nuevas**, que no están en `train`. El tamaño, las dos familias, los tres niveles y el papel de elegir hiperparámetros en la semilla 0 no cambian. El banco en disco sigue siendo el `1.1`.
 
-**Qué cierra.** Hoy cada ventana de desarrollo es una copia de una ventana de entrenamiento elegida al azar, con el ataque sumado (`scripts/generate_dataset.py:709-718`). En la validación cruzada de `fabian.md:65-70` el modelo se ajusta con 4 de los 5 bloques, así que cerca del 80 % de los fondos de desarrollo ya los vio en el ajuste. Un autoencoder reconstruye bien un fondo que memorizó, y entonces el ataque resalta más de lo que resaltaría sobre un fondo nuevo. La detección de desarrollo sale inflada, y más en los modelos con más capacidad. Los metadatos no guardan el índice de la ventana base (`:405-415`), así que tampoco se puede filtrar por pliegue.
+**Qué cierra.** En el `1.1` cada ventana de desarrollo es una copia de una ventana de entrenamiento elegida al azar, con el ataque sumado (`scripts/generate_dataset.py:709-718`). En la validación cruzada de `fabian.md:65-70` el modelo se ajusta con 4 de los 5 bloques, así que cerca del 80 % de los fondos de desarrollo ya los vio en el ajuste. Un autoencoder reconstruye bien un fondo que memorizó, y entonces el ataque resalta más de lo que resaltaría sobre un fondo nuevo. La detección de desarrollo sale inflada, y más en los modelos con más capacidad. Los metadatos no guardan el índice de la ventana base (`:405-415`), así que tampoco se puede filtrar por pliegue. `test_attack` ya suma el ataque sobre tráfico normal nuevo: la búsqueda y la prueba tienen que medir sobre fondos que el modelo no memorizó.
+
+**Por qué no se deja el `1.1`.** Copiar `train` abarata la generación, pero premia al modelo que memoriza. La semilla 0 elige hiperparámetros con esa \(P_d\). Si esa cifra está inflada, la configuración ganadora puede no ser la que mejor detecta sobre un fondo nuevo.
 
 **Efecto en la memoria.** `train_noise.npy` (unos 3 GB) solo se conserva para armar `dev_ataques` (`scripts/generate_dataset.py:640`). Con ventanas nuevas ese archivo deja de hacer falta: la generación mantiene abierto un mapa de 3 GB en vez de dos, que es justo lo que cortó la corrida del 24 de diciembre (`building_dataset.md`, sección 10).
 
@@ -408,10 +411,10 @@ Cada dueño pone su nombre y la fecha cuando aprueba la cláusula. Si no está d
 
 | # | Cláusula | Firma quien | Firmado |
 | ---: | :--- | :--- | :--- |
-| 1 | Versión del banco y cambios del `1.2` | Rubén | |
+| 1 | Versión del banco y cambios del `1.2` | Rubén | Rubén (29 dic) |
 | 2 | Estructura temporal | Rubén, Samy, Fabián | Rubén (28 dic, por chat) |
-| 3 | Qué genera el banco (y WIRID fuera) | Rubén, Fabián | |
-| 4 | Origen de `dev_ataques` | Rubén | |
+| 3 | Qué genera el banco (y WIRID fuera) | Rubén, Fabián | Rubén (29 dic) |
+| 4 | Origen de `dev_ataques` | Rubén | Rubén (29 dic) |
 | 5 | Forma, ejes y unidades | Daniela, Rubén | |
 | 6 | Normalización | Daniela, Fabián | |
 | 7 | Vector de 12 características | Daniela, Kendry | |
