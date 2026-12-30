@@ -418,13 +418,13 @@ Cada dueño pone su nombre y la fecha cuando aprueba la cláusula. Si no está d
 | 5 | Forma, ejes y unidades | Daniela, Rubén | |
 | 6 | Normalización | Daniela, Fabián | |
 | 7 | Vector de 12 características | Daniela, Kendry | |
-| 8 | Para qué sirve la validación | Fabián, Daniela, Diego, Samy | Samy (29 dic) |
+| 8 | Para qué sirve la validación | Fabián, Daniela, Diego, Samy | Samy (29 dic); Diego (29 dic) |
 | 9 | Presupuesto y método de búsqueda | Todos | Samy (29 dic) |
 | 10 | Criterio de selección | Fabián | |
-| 11 | Métrica principal y Friedman | Diego, Fabián, Rubén | |
-| 12 | Qué mide la latencia | Diego, Kendry | |
+| 11 | Métrica principal y Friedman | Diego, Fabián, Rubén | Diego (29 dic) |
+| 12 | Qué mide la latencia | Diego, Kendry | Diego (29 dic) |
 | 13 | Semillas | Fabián | |
-| 14 | Convenciones menores | Todos | Samy (29 dic) |
+| 14 | Convenciones menores | Todos | Samy (29 dic); Diego (29 dic) |
 | 15 | Constantes sin criterio | Cada dueño cierra las suyas en su ficha | |
-| 16 | Dónde vive cada tema | Todos | Samy (29 dic) |
-| 17 | Origen de cada valor y «Desarrollo del modelo» | Todos | Samy (29 dic) |
+| 16 | Dónde vive cada tema | Todos | Samy (29 dic); Diego (29 dic) |
+| 17 | Origen de cada valor y «Desarrollo del modelo» | Todos | Samy (29 dic); Diego (29 dic) |
