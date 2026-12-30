@@ -8,7 +8,7 @@ Lo marcado como **decisión de este informe** lo fija el equipo. Lo que sale de 
 
 ## Qué deficiencia cubre este archivo
 
-1. La propuesta dejaba este modelo como «VAE o autoencoder adversarial», sin elegir uno ni describirlo. No se puede comparar un modelo que todavía no está decidido. Este archivo cierra el **modelo 6 como VAE** y explica por qué se descarta el autoencoder adversarial (el de SAIFE), comprobado contra el artículo.
+1. La propuesta dejaba este modelo como «VAE o autoencoder adversarial», sin elegir uno ni describirlo. No se puede comparar un modelo que todavía no está decidido. Este archivo cierra el **modelo 6 como VAE** y explica por qué se descarta el autoencoder adversarial.
 2. La propuesta dice que el ganador no se elige con una sola corrida y nombra dos pruebas estadísticas, Friedman y Nemenyi. No dice cómo se usan ni cuánto pesa cada criterio. Este archivo deja escrita la regla **antes** de que exista ningún resultado, para que nadie pueda acomodarla después.
 
 ## Palabras que se repiten en este archivo
@@ -37,23 +37,9 @@ Estos otros están en `docs/contrato.md`: espectrograma (cláusula 5), qué es u
 Razones:
 
 - **Comparación limpia con el CAE.** El VAE usa la misma red que el CAE de `docs/daniela.md`: el mismo codificador, el mismo decodificador y la misma salida lineal. Solo cambia el centro. El CAE guarda un resumen de cada ventana. El VAE guarda una media y una varianza, y al entrenar suma un término, el KL, que empuja esos resúmenes a parecerse a una gaussiana estándar (Kingma y Welling, 2014, sección 2.3 y apéndice B). A eso se le llama regularizar el latente. Los dos leen la misma entrada y tienen el mismo número de intentos. Cada uno busca su propio \(C\) y su propia tasa, así que se compara el mejor VAE contra el mejor CAE.
-- **Entrenamiento más estable y barato.** El VAE entrena una sola red con una sola pérdida. El autoencoder adversarial, o AAE (Makhzani et al., 2016), entrena redes que compiten entre sí. Eso es más inestable y añade hiperparámetros, así que con el mismo número de intentos (`docs/fabian.md`) se exploraría peor. Hay que decir también lo contrario: SAIFE prefiere el AAE al VAE (Rajendran et al., 2018, sección III.B). Aquí se elige el VAE por la comparación con el CAE, no porque ese artículo lo recomiende.
+- **Entrenamiento más estable y barato.** El VAE entrena una sola red con una sola pérdida. El autoencoder adversarial, o AAE (Makhzani et al., 2016), entrena redes que compiten entre sí. Eso es más inestable y añade hiperparámetros, así que con el mismo número de intentos (`docs/fabian.md`) se exploraría peor.
 
-**Qué queda fuera de SAIFE** (Rajendran et al., 2018) por elegir el VAE. Esta parte se comprobó contra el texto de arXiv:1807.08316.
-
-**Cómo funciona SAIFE.** También resume y reconstruye, pero no lee espectrogramas: lee la PSD, la potencia en cada frecuencia (resumen y sección III.C). El codificador es una red LSTM de 512 celdas y el decodificador, una CNN. Otras dos redes pequeñas, los discriminadores, obligan al resumen a tener una forma conocida: una parte sigue una gaussiana estándar y la otra indica a qué banda pertenece la señal. Se entrena en tres fases: reconstruir, dar forma al resumen y aprender con algunas etiquetas (sección III.E). Con el 20 % de las muestras etiquetadas, esa última fase aprende la clase, la posición y el ancho de banda de la señal.
-
-**Cómo decide SAIFE.** Da la alarma si ocurre al menos una de cuatro cosas (sección IV.A, ecuación (4)): la reconstrucción falla mucho más de lo normal; uno de los dos discriminadores, el de la gaussiana, da un valor fuera de lo habitual; lo da el otro, el de la banda; o la banda predicha no es la de entrada. «Fuera de lo habitual» quiere decir a más de \(n\) desviaciones estándar de la media. El artículo ajusta \(n\) probando, y en la prueba larga de Electrosense usa \(n=3\) (sección IV.D). Además, un mapa del error \(\lvert\hat{\mathbf{x}}-\mathbf{x}\rvert\) señala dónde está la anomalía (sección IV.C). El propio artículo avisa que ese mapa puede señalar una región equivocada si la clase estimada cambia.
-
-**Qué no se toma de SAIFE:**
-
-- Los discriminadores. El KL cumple ese papel con una sola red y una sola pérdida (Kingma y Welling, 2014).
-- La fase con etiquetas, y con ella la clase, la posición y el ancho de la señal. Choca con la regla de entrenar solo con lo normal (`docs/kendry.md`, sección 2).
-- La banda predicha como parte de la decisión.
-- El umbral de \(n\) desviaciones. Se usa el umbral común, calibrado a una \(P_{fa}\) fija (`docs/fabian.md`).
-- La PSD como entrada. Se usa el mismo espectrograma \(64 \times 64\) del CAE.
-
-El mapa de error se conserva como ayuda visual, igual que en el CAE (`docs/daniela.md`, sección 4.5). La decisión es una por ventana: hay anomalía o no la hay. Este modelo no dice qué banda ni qué tipo de señal la causa, porque el tema 3 no lo pregunta.
+El mapa del error de reconstrucción, \(\lvert x-\hat x\rvert\), se usa solo como ayuda visual, igual que en el CAE (`docs/daniela.md`, sección 4.5). La decisión es una por ventana: hay anomalía o no la hay. Este modelo no dice qué banda ni qué tipo de señal la causa, porque el tema 3 no lo pregunta.
 
 ## Diferencia frente al CAE y frente a MARSS
 
@@ -216,7 +202,6 @@ El VAE se entrena sin ninguna etiqueta de ataque. Por cada ventana da una puntua
 | Cabezas \(1\times 1\) para \(\mu\) y \(\log\sigma^2\) sobre un mapa | Cisotto et al. (2024), sección 3.3 |
 | Latente espacial \(C\times 8\times 8\), misma red que el CAE, salida lineal | `docs/daniela.md`, secciones 4.3 y 4.4; **decisión de este informe** |
 | Probabilidad de reconstrucción (trabajo futuro) | An y Cho (2015) |
-| Lo que se deja fuera de SAIFE | Rajendran et al. (2018), resumen y secciones III.B, III.C, III.E, IV.A y IV.C |
 | Diferencia frente a MARSS | Garlick (2024); `docs/samy.md` |
 | Entrada y normalización | `docs/contrato.md`, cláusulas 5 y 6 |
 | Particiones e INR | `docs/contrato.md`, cláusula 3 |
@@ -338,7 +323,7 @@ Los intervalos bootstrap de cada modelo se muestran siempre, pero que dos se sol
 
 | Comprobación | Estado |
 | --- | --- |
-| El modelo 6 quedó cerrado como VAE y SAIFE quedó descartado, con el párrafo comprobado contra el artículo | Hecho (Parte I) |
+| El modelo 6 quedó cerrado como VAE y el autoencoder adversarial quedó descartado, con sus razones | Hecho (Parte I) |
 | La diferencia frente al CAE y frente a MARSS está explícita, con la misma red | Hecho (Parte I, secciones 4 y «Diferencia frente al CAE») |
 | \(\alpha=0{,}05\), pesos 50 / 20 / 20 / 10 y regla de empate fijados antes de existir resultados | Hecho (Parte II) |
 | Cada riesgo metodológico tiene una comprobación concreta | Hecho (Parte II, punto 6) |
@@ -362,7 +347,6 @@ Los intervalos bootstrap de cada modelo se muestran siempre, pero que dos se sol
 - Kingma, D. P. y Welling, M. (2014). Auto-encoding variational Bayes. *International Conference on Learning Representations (ICLR)*. https://arxiv.org/abs/1312.6114
 - Makhzani, A., Shlens, J., Jaitly, N., Goodfellow, I. y Frey, B. (2016). Adversarial autoencoders. *ICLR Workshop*. https://arxiv.org/abs/1511.05644
 - Nemenyi, P. B. (1963). *Distribution-free multiple comparisons*. Tesis doctoral, Princeton University.
-- Rajendran, S., Meert, W., Lenders, V. y Pollin, S. (2018). SAIFE: Unsupervised wireless spectrum anomaly detection with interpretable features. https://arxiv.org/abs/1807.08316
 - Takács, S. L. y Kajdy, K. (2026). Convolutional and variational autoencoders with supervised classifiers for RF spectrum anomaly detection. *Infocommunications Journal*, 18(2), 55–60. https://doi.org/10.36244/ICJ.2026.2.7
 - Tian, Y., Liao, H., Xu, J., Wang, Y., Yuan, S. y Liu, N. (2022). Unsupervised spectrum anomaly detection method for unauthorized bands. *Space: Science & Technology*, 2022, 9865016. https://doi.org/10.34133/2022/9865016
 - Wilcoxon, F. (1945). Individual comparisons by ranking methods. *Biometrics Bulletin*, 1(6), 80–83. https://doi.org/10.2307/3001968
