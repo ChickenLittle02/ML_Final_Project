@@ -14,10 +14,10 @@ Hecho de fondo: en el repo todavía no hay código de ningún modelo ni ninguna 
 
 | # | Tema | Estado | Decide |
 | ---: | :--- | :--- | :--- |
-| 1 | Versión del banco y cambios del generador `1.2` | Decidida el 29 dic (Rubén), salvo el sí de la memoria ya dado el 28 dic | Rubén la escribe en `ruben.md` §10.8 |
-| 2 | Estructura temporal del banco | Decidida el 28 dic (Rubén): se añade memoria | Rubén la escribe en `ruben.md` §10.8 |
+| 1 | Versión del banco y cambios del generador `1.2` | Decidida el 29 dic (Rubén), salvo el sí de la memoria ya dado el 28 dic | Rubén la escribe en `ruben.md` §10.7 |
+| 2 | Estructura temporal del banco | Decidida el 28 dic (Rubén): se añade memoria | Rubén la escribe en `ruben.md` §10.7 |
 | 3 | Qué genera el banco (y WIRID fuera) | Cerrada | — |
-| 4 | De dónde salen las ventanas de `dev_ataques` | Decidida el 29 dic (Rubén): ventanas nuevas | Rubén la escribe en `ruben.md` §10.8 |
+| 4 | De dónde salen las ventanas de `dev_ataques` | Decidida el 29 dic (Rubén): ventanas nuevas | Rubén la escribe en `ruben.md` §10.7 |
 | 5 | Forma, ejes y unidades de la entrada | Cerrada | — |
 | 6 | Normalización | Propuesta | Daniela y Fabián |
 | 7 | Vector de 12 características | Propuesta | Daniela |
@@ -36,13 +36,13 @@ Hecho de fondo: en el repo todavía no hay código de ningún modelo ni ninguna 
 
 ## 1. Versión del banco
 
-**Regla.** La receta de referencia es el generador `1.2` (`docs/ruben.md`, sección 10.8). En esta etapa, que es la propuesta, el `1.2` es texto: no se implementa ni se regenera ahora. Cuando llegue la experimentación, el banco se regenera **antes de la primera corrida de cualquier modelo**. Hasta entonces, una cifra medida sobre el banco `1.1` se escribe con esa etiqueta y no se usa para fijar un umbral.
+**Regla.** La receta de referencia es el generador `1.2` (`docs/ruben.md`, sección 10.7). En esta etapa, que es la propuesta, el `1.2` es texto: no se implementa ni se regenera ahora. Cuando llegue la experimentación, el banco se regenera **antes de la primera corrida de cualquier modelo**. Hasta entonces, una cifra medida sobre el banco `1.1` se escribe con esa etiqueta y no se usa para fijar un umbral.
 
 **Qué cierra.** `plan.md:71` dice que la receta es la `1.2`, pero `config/generator_v1.1.json` y `scripts/generate_dataset.py:414` siguen en `1.1` y no existe código `1.2`. Las fichas describen una entrada que nadie ha generado: en el `1.1` el silencio queda a 2,69 dB (`ruben.md:825`) y `daniela.md:70` escribe «0 dB es el piso». El umbral de 6 dB de F10 (`daniela.md:175`) y el del detector de energía (`ruben.md:1012`) salen de la exploración del `1.1`.
 
 **Por qué antes de la primera corrida.** `plan.md:71` dice que el banco se regenera «al final, cuando el resto de la propuesta ya esté unificado». Eso se mantiene. Lo que se añade es el límite por el otro lado: la búsqueda de la semilla 0 elige hiperparámetros sobre el banco, y si el banco cambia después, esa búsqueda ya no vale.
 
-**Cambios de la receta `1.2`**, además de los ocho que ya están en `docs/ruben.md`, sección 10.8. El 28 de diciembre de 2026 Rubén decidió la memoria. El 29 de diciembre aceptó el 2, el 3, el 4 y el 5.
+**Cambios de la receta `1.2`**, además de los ocho que ya están en `docs/ruben.md`, sección 10.7. El 28 de diciembre de 2026 Rubén decidió la memoria. El 29 de diciembre aceptó el 2, el 3, el 4 y el 5.
 
 1. **Memoria** entre ventanas (cláusula 2).
 2. **`dev_ataques` sobre ventanas nuevas** (cláusula 4). Decidido el 29 dic (Rubén). En la receta `1.2`, `dev_ataques` se arma sobre 300 ventanas normales nuevas, que no están en `train`. En el `1.1` cada ventana de desarrollo es una copia de una ventana de entrenamiento elegida al azar, con el ataque sumado. En la validación cruzada el modelo se ajusta con 4 de los 5 bloques, así que cerca del 80 % de esos fondos ya los vio. Un autoencoder reconstruye bien un fondo memorizado, el ataque resalta más, y la \(P_d\) de desarrollo sale inflada, más en CAE, VAE y MARSS. `test_attack` ya usa fondos nuevos: elegir hiperparámetros sobre copias y evaluar sobre fondos nuevos no mide lo mismo. Guardar `base_idx` y filtrar por pliegue deja unas 10 ventanas por celda, poco para una \(P_d\). Con ventanas nuevas, `train_noise.npy` deja de hacer falta.
@@ -51,7 +51,7 @@ Hecho de fondo: en el repo todavía no hay código de ningún modelo ni ninguna 
 5. **Se quita la regla del 50 %** para llamar ataque a una ventana. Decidido el 29 dic (Rubén). En la receta `1.2` una ventana es ataque si se le sumó un ataque. El generador nunca aplicó el corte del 50 % (`scripts/generate_dataset.py`: `dev_ataques` y `test_attack` llevan `is_attack = 1`). Tono, banda ancha, barrido, banda parcial y señal débil cubren toda la ventana. El pulso no: su ciclo de trabajo va de 12,5 % a 50 %, y la ventana cuenta como ataque si el pulso cae dentro. Con la regla y su excepción, ninguna etiqueta del banco actual cambiaría. El texto sí contradecía al código, y `ruben.md:213` y `fabian.md:167` se atribuían la regla el uno al otro. Fabián y Kendry quitan la mención de sus fichas.
 6. **Metadatos nuevos por ventana:** índice temporal, tipo y ocupación de la racha, y desplazamiento del piso. Con eso se puede comprobar la memoria sin regenerar.
 
-**Quién cambia.** Rubén añade estas seis decisiones a `docs/ruben.md`, sección 10.8, escritas como las ocho que ya tiene.
+**Quién cambia.** Rubén añade estas seis decisiones a `docs/ruben.md`, sección 10.7, escritas como las ocho que ya tiene.
 
 ## 2. Estructura temporal del banco
 
@@ -78,6 +78,12 @@ Hecho de fondo: en el repo todavía no hay código de ningún modelo ni ninguna 
 
 - **\(\rho = 0{,}9\).** Se quería que la ventana vecina se pareciera de verdad, y que cada partición siguiera teniendo la mezcla de la receta. Con 0,9 la vecina repite tipo el 95 % de las veces, y un bloque de validación cruzada queda en \(70 \pm 6\) % de Wi-Fi. Con 0,99 `val` quedaría en \(70 \pm 14\) %: el umbral al 1 % dependería de cuánto Wi-Fi le tocó a esa semilla. Con 0,8 las rachas de silencio duran 6 ventanas, poco para llamarlas tramo.
 - **\(\sigma_p = 0{,}02\) dB por ventana.** Se quería que el piso se moviera una cantidad medible dentro de la memoria del detector de energía, que es de 200 o 400 ventanas (`ruben.md` sección 15.6). Con 0,02 el piso cambia en media 0,19 dB en 200 ventanas y 0,24 dB en 400. Con 0,01 cambia 0,10 dB y el piso adaptativo casi no tendría qué seguir. Con 0,05 recorre todo el rango en 200 ventanas y deja de ser una deriva lenta.
+
+**Qué ocurre en una medición real.** En un receptor, el piso no se sortea de nuevo cada 3,3 ms. Cambia poco de un instante al siguiente: la ganancia y la temperatura del receptor mueven el nivel de ruido, y el ruido del entorno también puede cambiar durante la medición. El informe UIT-R SM.2256, sección 3.4, lo trata así: medir el ruido una sola vez y usar ese valor para toda la ocupación solo vale si el ruido no cambia de forma apreciable; si no se puede suponer constante, hay que volver a medirlo, o usar un umbral dinámico que siga el ruido actual. Tandra y Sahai (2008) muestran que, si el nivel de ruido no se conoce con exactitud, el detector de energía deja de ser fiable por debajo de cierto nivel. El banco `1.1` hace lo contrario de esa deriva lenta: en cada ventana sortea `window_db` entre \(\pm 0{,}5\) dB, sin mirar la anterior.
+
+Esa deriva lenta es el hecho real que la receta `1.2` quiere recoger. El número \(\sigma_p = 0{,}02\) dB no sale de una captura cubana de 2,4 GHz: no hay una medición que fije cuántos dB se mueve el piso en una ventana de 3,2768 ms. El rango \(\pm 0{,}5\) dB tampoco es una medición cubana; ya estaba en la receta `1.1`. Lo que sí queda declarado es la separación: la memoria del piso es realista; la velocidad concreta es decisión de este informe, elegida con la escala de tiempo del detector.
+
+**Por qué el detector reestima el piso.** Si el ruido puede cambiar, un listón de potencia fijo deja de medir lo mismo: si el piso sube, suben las falsas alarmas; si baja, baja la detección. El UIT-R SM.2256, sección 3.4.2, pide un umbral dinámico que siga el ruido actual. En `ruben.md` sección 15 el umbral \(\tau_\alpha\) se fija una vez con `val` al 1 %; lo que se mueve es el piso. La puntuación queda en dB sobre ese piso, así que el mismo \(\tau_\alpha\) equivale a un listón que sigue al ruido. Lehtomäki, Juntti y Saarnisaari (2005) tratan el umbral de un radiómetro como CFAR, con celdas de referencia. Aquí esas celdas son ventanas recientes que el detector declaró normales.
 
 **Qué particiones llevan la cadena.** `train`, `val` y `test_normal` se generan seguidas, con el estado corriendo de una a otra: son 11 060 ventanas consecutivas, unos 36 s de canal. Ahí «corte temporal» es literal. `dev_ataques` y `test_attack` van ordenadas por familia e INR, no en el tiempo: cada ventana base sortea su estado de la distribución estacionaria, sin memoria.
 
@@ -415,16 +421,16 @@ Cada dueño pone su nombre y la fecha cuando aprueba la cláusula. Si no está d
 | 2 | Estructura temporal | Rubén, Samy, Fabián | Rubén (28 dic, por chat); Samy (29 dic) |
 | 3 | Qué genera el banco (y WIRID fuera) | Rubén, Fabián | Rubén (29 dic) |
 | 4 | Origen de `dev_ataques` | Rubén | Rubén (29 dic) |
-| 5 | Forma, ejes y unidades | Daniela, Rubén | |
+| 5 | Forma, ejes y unidades | Daniela, Rubén | Rubén (29 dic) |
 | 6 | Normalización | Daniela, Fabián | |
 | 7 | Vector de 12 características | Daniela, Kendry | |
 | 8 | Para qué sirve la validación | Fabián, Daniela, Diego, Samy | Samy (29 dic); Diego (29 dic) |
-| 9 | Presupuesto y método de búsqueda | Todos | Samy (29 dic) |
+| 9 | Presupuesto y método de búsqueda | Todos | Samy (29 dic); Rubén (29 dic) |
 | 10 | Criterio de selección | Fabián | |
-| 11 | Métrica principal y Friedman | Diego, Fabián, Rubén | Diego (29 dic) |
+| 11 | Métrica principal y Friedman | Diego, Fabián, Rubén | Diego (29 dic); Rubén (30 dic) |
 | 12 | Qué mide la latencia | Diego, Kendry | Diego (29 dic) |
 | 13 | Semillas | Fabián | |
-| 14 | Convenciones menores | Todos | Samy (29 dic); Diego (29 dic) |
+| 14 | Convenciones menores | Todos | Samy (29 dic); Diego (29 dic); Rubén (30 dic) |
 | 15 | Constantes sin criterio | Cada dueño cierra las suyas en su ficha | |
-| 16 | Dónde vive cada tema | Todos | Samy (29 dic); Diego (29 dic) |
-| 17 | Origen de cada valor y «Desarrollo del modelo» | Todos | Samy (29 dic); Diego (29 dic) |
+| 16 | Dónde vive cada tema | Todos | Samy (29 dic); Diego (29 dic); Rubén (30 dic) |
+| 17 | Origen de cada valor y «Desarrollo del modelo» | Todos | Samy (29 dic); Diego (29 dic); Rubén (30 dic) |

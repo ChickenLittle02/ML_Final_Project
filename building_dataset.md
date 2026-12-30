@@ -22,7 +22,7 @@ La generación es híbrida, como cierra la sección 10 de `docs/ruben.md`:
 
 GNU Radio entra solo como fuente de la forma de onda Wi-Fi. El resto del experimento queda en Python, para poder repetir la semilla, el INR, las particiones y los metadatos.
 
-El banco que está en disco se generó con la versión `1.1`. La receta cerrada el 27 de diciembre de 2026 es la `1.2` de `docs/ruben.md`, sección 10.8. El banco no se regenera todavía. Se regenera al final, cuando el resto de la propuesta ya esté unificado. Hasta entonces, los comandos, hashes y manifiestos de este documento describen el banco `1.1`.
+El banco que está en disco se generó con la versión `1.1`. La receta cerrada el 27 de diciembre de 2026 es la `1.2` de `docs/ruben.md`, sección 10.7. El banco no se regenera todavía. Se regenera al final, cuando el resto de la propuesta ya esté unificado. Hasta entonces, los comandos, hashes y manifiestos de este documento describen el banco `1.1`.
 
 ## 2. Máquina donde se instaló
 
@@ -596,7 +596,7 @@ El mismo patrón sigue hasta `generar_semilla_10.sh`. Cada lanzador genera solo 
 
 ## 24. Qué hay que dejar en el repositorio para replicar el banco
 
-Después de generar los datasets, el repositorio tiene que dejar todas las instrucciones para volver a generarlos. No hace falta subir el banco completo. La receta científica de reproducción está en la sección 10.7 de `docs/ruben.md`.
+Después de generar los datasets, el repositorio tiene que dejar todas las instrucciones para volver a generarlos. No hace falta subir el banco completo. La receta científica de reproducción está en la sección 10.6 de `docs/ruben.md`.
 
 Tiene que quedar:
 
@@ -648,7 +648,7 @@ WIRID, si se usa después, se vuelve a descargar desde Zenodo. DOI: https://doi.
 
 ## 25. Qué queda pendiente
 
-Las 11 semillas, de la 0 a la 10, ya quedaron generadas y revisadas. Las semillas 0, 1 y 2 ya se volvieron a generar con el código actual. El 26 de diciembre de 2026 se exploró el banco ya generado, sin regenerar ninguna semilla. La exploración está en la sección 13 de `docs/ruben.md`. Ese mismo día se comprobó la reproducción del banco ya escrito: semilla, ventana de 65 536, solape nulo, generador `1.1` y hashes. El procedimiento está en la sección 10.7 de `docs/ruben.md` y en la sección 24 de este documento. `scripts/verificar_hashes.py` encontró coincidencia en las 11 semillas. Las tres figuras del informe quedaron en `docs/figuras/`:
+Las 11 semillas, de la 0 a la 10, ya quedaron generadas y revisadas. Las semillas 0, 1 y 2 ya se volvieron a generar con el código actual. El 26 de diciembre de 2026 se exploró el banco ya generado, sin regenerar ninguna semilla. La exploración está en la sección 13 de `docs/ruben.md`. Ese mismo día se comprobó la reproducción del banco ya escrito: semilla, ventana de 65 536, solape nulo, generador `1.1` y hashes. El procedimiento está en la sección 10.6 de `docs/ruben.md` y en la sección 24 de este documento. `scripts/verificar_hashes.py` encontró coincidencia en las 11 semillas. Las tres figuras del informe quedaron en `docs/figuras/`:
 
 - `psd_normal_seed00.png`: PSD de silencio y de Wi-Fi, semilla 0, `train_iq.npy`, ventanas 7 y 0.
 - `espectrograma_normal_seed00.png`: espectrograma de Wi-Fi, semilla 0, `train_spec.npy`, ventana 0.
@@ -666,7 +666,7 @@ Esa orden lee el banco. No lo regenera.
 
 Todavía falta:
 
-1. Regenerar las 11 semillas con el generador `1.2`, cuando el resto de la propuesta ya esté unificado. Las decisiones y el porqué están en `docs/ruben.md`, sección 10.8. Esa corrida cambia el código, `config/generator_v1.2.json`, los manifiestos, los hashes, la exploración y las figuras.
+1. Regenerar las 11 semillas con el generador `1.2`, cuando el resto de la propuesta ya esté unificado. Las decisiones y el porqué están en `docs/ruben.md`, sección 10.7. Esa corrida cambia el código, `config/generator_v1.2.json`, los manifiestos, los hashes, la exploración y las figuras.
 2. Dejar WIRID para el final, si hay tiempo.
 
 Esos pasos se añadirán a este documento cuando se hagan.

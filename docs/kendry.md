@@ -4,7 +4,7 @@
 
 Este archivo cierra cuatro cosas: cómo la propuesta responde al tema 3, por qué hace falta aprendizaje no supervisado, el catálogo de ataques y la ficha del modelo 3, Isolation Forest. El dataset lo cierra `docs/ruben.md`. El vector de 12 características lo cierra `docs/daniela.md`. El protocolo lo cierra `docs/fabian.md`. El intervalo y la regla para declarar un ganador los cierra `docs/diego.md`.
 
-La receta cerrada del banco es el generador `1.2` (`docs/ruben.md`, sección 10.8). El banco que está en disco sigue siendo el `1.1`. Isolation Forest lee los vectores calculados sobre el espectrograma ya guardado. Cuando se regenere el banco `1.2`, se leen los archivos nuevos, con la misma receta.
+La receta cerrada del banco es el generador `1.2` (`docs/ruben.md`, sección 10.7). El banco que está en disco sigue siendo el `1.1`. Isolation Forest lee los vectores calculados sobre el espectrograma ya guardado. Cuando se regenere el banco `1.2`, se leen los archivos nuevos, con la misma receta.
 
 Lo marcado como **decisión de este informe** lo fija el equipo. Cada una de esas decisiones lleva paper o criterio escrito.
 
@@ -276,7 +276,7 @@ La latencia por ventana todavía no está medida. Se medirá en la corrida, con 
 | Decisión | Origen |
 | --- | --- |
 | \(H_0\), particiones, INR, anchos de los ataques | `docs/ruben.md`, secciones 4, 5 y 6 |
-| Receta `1.2`, disco `1.1` | `docs/ruben.md`, sección 10.8 |
+| Receta `1.2`, disco `1.1` | `docs/ruben.md`, sección 10.7 |
 | Vector de 12 y z-score de Train \(H_0\) | `docs/daniela.md`, secciones 2.3, 2.4 y 3 |
 | Catálogo, papeles de desarrollo y no visto, LPI, anomalías que no son jammer | Sección 3 de este archivo |
 | Umbral, semillas, cribado, 90 %, registro | `docs/fabian.md` |
@@ -304,7 +304,7 @@ La latencia por ventana todavía no está medida. Se medirá en la corrida, con 
 3. Garlick, E. (2024). *An Unsupervised Machine Learning Approach to Real-Time Spectrum Sensing*. Tesis de maestría, University of British Columbia. https://open.library.ubc.ca/cIRcle/collections/24/items/1.0447512
 4. Garlick, E. et al. (2025). Machine Learning Aided Resilient Spectrum Surveillance for Cognitive Tactical Wireless Networks: Design and Proof-of-Concept. IEEE. https://ieeexplore.ieee.org/document/11068948/
 5. Rajendran, S., Meert, W., Lenders, V. y Pollin, S. (2018). SAIFE: Unsupervised wireless spectrum anomaly detection with interpretable features. https://arxiv.org/abs/1807.08316
-6. Gusain, A. et al. (2024). Automated and blind detection of low probability of intercept RF anomaly signals. MIT DSpace. https://dspace.mit.edu/handle/1721.1/158078
+6. Gusain, K. et al. (2024). Automated and blind detection of low probability of intercept RF anomaly signals. MIT DSpace. https://dspace.mit.edu/handle/1721.1/158078
 7. Pedregosa, F. et al. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research*, 12, 2825–2830. https://jmlr.org/papers/v12/pedregosa11a.html
 8. Scikit-learn developers. IsolationForest. https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html
 9. Rugeles, J., Guillén, E. y Sampaio Cardoso, L. (2024). WiFi 2.4 GHz jamming attack scenario P2 measurements using ADALM Pluto and Maia SDR. Zenodo. https://doi.org/10.5281/zenodo.10456777

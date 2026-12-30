@@ -4,7 +4,7 @@
 
 Este archivo cierra el protocolo que miden los seis modelos y la ficha del modelo 4, PCA. El dataset lo cierra `docs/ruben.md`. La representación la cierra `docs/daniela.md`. El intervalo, Friedman, Nemenyi y la regla para declarar un ganador los cierra `docs/diego.md`.
 
-La receta cerrada del banco es el generador `1.2` (`docs/ruben.md`, sección 10.8). El banco que está en disco sigue siendo el `1.1`. Este protocolo lee los archivos ya guardados. Cuando se regenere el banco `1.2`, se leen los archivos nuevos, con la misma receta.
+La receta cerrada del banco es el generador `1.2` (`docs/ruben.md`, sección 10.7). El banco que está en disco sigue siendo el `1.1`. Este protocolo lee los archivos ya guardados. Cuando se regenere el banco `1.2`, se leen los archivos nuevos, con la misma receta.
 
 Lo marcado como **decisión de este informe** lo fija el equipo. Cada una de esas decisiones lleva el criterio: qué se quería proteger o medir, qué opciones había, y por qué se eligió esa.
 

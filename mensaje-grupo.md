@@ -76,7 +76,7 @@ El detalle con número de línea está en tu hoja. Aquí va lo principal.
 ### Rubén — dataset y detector de energía
 
 - Responder los puntos del dataset que te mandé (barrido, potencia del Wi-Fi, `dev_ataques`).
-- Escribir en tu sección 10.8 las decisiones nuevas del generador.
+- Escribir en tu sección 10.7 las decisiones nuevas del generador.
 - Quitar WIRID: secciones 9.1 a 9.5 y 10.4, y declarar en la sección 12 que no hay prueba con señal real.
 - Decir cómo recorre tu detector los dos archivos de prueba.
 - Ampliar la búsqueda de tu detector: ahora que el piso se mueve, tiene qué seguir.

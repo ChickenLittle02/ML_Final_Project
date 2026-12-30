@@ -85,6 +85,10 @@ El camino, en una frase por paso:
         Cada tipo deja una forma reconocible.
   \item Algunas señales se construyen para quedar casi a la altura del
         ruido. Un vigilante tiene que poder notarlas igual.
+  \item El experimento se repite con varias semillas. De esas corridas
+        salen la media, la desviación y el intervalo de cada modelo.
+  \item El banco del proyecto suma seis ataques sobre el tráfico normal.
+        Cada uno deja una forma distinta en el espectrograma.
 \end{enumerate}
 
 Cuando una cuenta use un número, al lado está la cita o el supuesto. Si
@@ -1583,6 +1587,244 @@ por software. Las tasas de detección están en las tablas de esos
 documentos. No se copian aquí: una tasa, sin el montaje exacto del
 experimento, se lee mal con facilidad.
 
+\section{Semillas, media, desviación e intervalo}
+\label{sec:semillas}
+
+El experimento no se corre una sola vez. Cada \textbf{semilla} es una
+corrida completa del mismo canal: otro ruido, otras ráfagas y otros
+ataques. Las semillas de evaluación van de la 1 a la 10. La semilla 0
+elige hiperparámetros y no entra a estas cuentas.
+
+Para un modelo, en una condición concreta, por ejemplo un tono a
+\(-10\,\mathrm{dB}\) de INR, cada semilla produce un solo número: la
+probabilidad de detección, \(P_d\). Esa \(P_d\) es, de las ventanas de
+prueba que sí llevan ese ataque, la fracción que el modelo marcó. Si en
+la semilla 1 el modelo marcó 28 de 70 ventanas, la \(P_d\) de esa
+semilla es \(28/70 = 0{,}40\). Se repite la misma corrida con las
+semillas 2 a 10. Quedan diez números, uno por semilla. Esos diez
+números son la muestra. La media, la desviación y el intervalo se
+calculan a partir de ellos. Todavía no hay corridas del proyecto: la
+tabla de abajo es un ejemplo inventado, solo para ver la cuenta.
+
+\begin{center}
+\begin{tabular}{l*{10}{c}}
+\toprule
+Semilla & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\midrule
+\(P_d\) & 0,40 & 0,46 & 0,38 & 0,51 & 0,43 & 0,41 & 0,49 & 0,37 & 0,44 & 0,45 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{La media}
+
+La media es el promedio de los diez valores:
+\[
+\bar x = \frac{0{,}40 + 0{,}46 + \cdots + 0{,}45}{10} = 0{,}434.
+\]
+Se lee así: en esa condición, el modelo detectó en promedio el
+43,4\,\% de las ventanas con ataque. No se publica la semilla que
+salió mejor. El resultado es la media de las diez.
+
+\subsection{La desviación}
+
+La desviación mide cuánto se apartan las semillas de esa media. A cada
+\(P_d\) se le resta \(0{,}434\), esa diferencia se eleva al cuadrado, se
+promedian esos cuadrados y se toma la raíz. Si las diez semillas salen
+parecidas, la desviación es pequeña. Si una da \(0{,}80\) y otra
+\(0{,}20\), la desviación sube: el resultado es inestable. En el informe
+se escriben las dos cifras. La media sola esconde si las semillas
+discrepan.
+
+\subsection{El intervalo bootstrap}
+
+El intervalo de confianza al 95\,\% no sale de una fórmula que
+suponga una campana de Gauss. Con diez semillas esa forma no se puede
+dar por hecha. El proyecto usa el bootstrap percentil, con
+\(10\,000\) remuestreos \cite{efron1993}.
+
+Un remuestreo toma las mismas diez \(P_d\) y sortea diez de ellas
+\textbf{con reemplazo}: puede salir dos veces la semilla 2 y ninguna
+vez la 4. De ese sorteo se calcula otra media, distinta de
+\(0{,}434\). Eso se repite \(10\,000\) veces. Quedan \(10\,000\)
+medias. Se ordenan de menor a mayor. El intervalo va del valor que
+deja el 2,5\,\% abajo al que deja el 2,5\,\% arriba.
+
+Si ese intervalo sale, por ejemplo, de \(0{,}40\) a \(0{,}47\), se lee
+así: con estas diez semillas, la \(P_d\) media de este modelo, en esa
+condición, cae por ahí. El intervalo describe la incertidumbre de
+\textbf{un} modelo. No declara el ganador entre modelos.
+
+La misma cuenta se hace para cada modelo, cada familia de ataque y
+cada nivel de INR. La comparación entre modelos usa después la media
+de esas diez semillas en cada condición. Esa prueba es otra cuenta, y
+no se hace con el intervalo de un solo modelo.
+
+\section{Los seis ataques del banco}
+\label{sec:ataques}
+
+El banco del proyecto no deja el ataque suelto. Primero arma una
+ventana normal: silencio, Wi-Fi, o Wi-Fi con un salto de corto
+alcance. Encima suma uno de seis ataques. El nivel se mide en la
+banda que el ataque ocupa, frente al ruido de esa banda. En las
+figuras de esta sección ese nivel es \(+10\,\mathrm{dB}\): el ataque
+tiene diez veces la potencia del ruido de su banda. El fondo es
+silencio, para que la forma se lea. En una ventana con Wi-Fi la
+misma forma queda encima de las ráfagas.
+
+Las seis familias son el tono continuo, el ruido de banda ancha, el
+barrido, el ruido de banda parcial, el pulso y la señal débil. El
+tono y la banda ancha son los dos extremos: una raya estrecha y un
+ruido casi de todo el canal. El barrido se mueve. La banda parcial
+ocupa un recorte. El pulso dura poco. La señal débil se parece al
+fondo. Lo que sigue es qué es cada uno, cómo ocupa la ventana y
+cómo queda en el espectrograma. Las figuras salen de
+\texttt{test\_attack} de la semilla~0.
+
+\subsection{Tono continuo}
+
+Es una senoide de frecuencia fija. En el banco esa frecuencia se
+sortea entre \(-8\) y \(+8\,\mathrm{MHz}\) respecto de
+\(2437\,\mathrm{MHz}\). Dura toda la ventana, \(3{,}2768\,\mathrm{ms}\).
+En cada instante ocupa una franja de \(312{,}5\,\mathrm{kHz}\).
+
+En el espectrograma es una línea horizontal. La
+figura~\ref{fig:ataque-tono} es la ventana~287: el tono está cerca
+de \(-3{,}7\,\mathrm{MHz}\) y no se mueve. El resto del canal sigue
+en el piso del silencio. Un detector que mira solo esa fila ve un
+pico. Uno que mira la potencia de todo el canal ve menos, porque
+la energía está junta en una franja.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{ataque_tone_seed00.png}
+\caption{Tono continuo sobre silencio. Semilla~0, \texttt{test\_attack},
+ventana~287, INR \(+10\,\mathrm{dB}\). La línea horizontal es el tono.}
+\label{fig:ataque-tono}
+\end{figure}
+
+\subsection{Ruido de banda ancha}
+
+Es ruido filtrado que cubre \(16\,\mathrm{MHz}\), centrado en el
+canal. Dura toda la ventana. Reparte la potencia en casi todo el
+ancho útil, de unos \(-8\) a \(+8\,\mathrm{MHz}\).
+
+En el espectrograma el piso de esas franjas sube a la vez. La
+figura~\ref{fig:ataque-ancha} es la ventana~771: el bloque central
+queda más claro, y los bordes del canal siguen más bajos. No hay
+una raya. Un umbral de potencia total puede ver la subida. Un
+umbral que busca un pico estrecho no encuentra esa raya. La forma
+se parece a una subida del propio ruido.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{ataque_broadband_seed00.png}
+\caption{Ruido de banda ancha sobre silencio. Semilla~0,
+\texttt{test\_attack}, ventana~771, INR \(+10\,\mathrm{dB}\). Sube
+el bloque central de unos \(16\,\mathrm{MHz}\).}
+\label{fig:ataque-ancha}
+\end{figure}
+
+\subsection{Barrido}
+
+Es un tono cuya frecuencia se desplaza en línea recta. Recorre
+\(5\,\mathrm{MHz}\) de un extremo a otro de la ventana. El inicio
+se sortea entre \(-8\) y \(+3\,\mathrm{MHz}\). En cada instante
+sigue siendo un tono: ocupa poco ancho, y cambia de franja con el
+tiempo.
+
+En el espectrograma es una diagonal. La
+figura~\ref{fig:ataque-barrido} es la ventana~1270: la raya sube
+desde cerca de \(-2{,}8\,\mathrm{MHz}\) hasta cerca de
+\(+2{,}2\,\mathrm{MHz}\). Cada franja lo ve poco tiempo. Un
+promedio de toda la ventana diluye esa raya. Por eso el barrido
+puede ser más difícil que un tono del mismo nivel, aunque en cada
+instante se parezca a un tono.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{ataque_sweep_seed00.png}
+\caption{Barrido sobre silencio. Semilla~0, \texttt{test\_attack},
+ventana~1270, INR \(+10\,\mathrm{dB}\). La diagonal es el tono que
+recorre \(5\,\mathrm{MHz}\).}
+\label{fig:ataque-barrido}
+\end{figure}
+
+\subsection{Ruido de banda parcial}
+
+Es ruido filtrado de \(4\,\mathrm{MHz}\). El centro se sortea entre
+\(-6\) y \(+6\,\mathrm{MHz}\). Dura toda la ventana. Ocupa un
+recorte del canal, no los \(20\,\mathrm{MHz}\).
+
+En el espectrograma es una franja horizontal ancha, más estrecha
+que la banda ancha. La figura~\ref{fig:ataque-parcial} es la
+ventana~1768: el bloque queda alrededor de \(0\,\mathrm{MHz}\),
+entre unos \(-1{,}5\) y \(+2{,}5\,\mathrm{MHz}\). Fuera de ese
+recorte el silencio sigue igual. Un umbral de potencia total puede
+no verlo, porque el resto del canal no sube.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{ataque_partial_seed00.png}
+\caption{Ruido de banda parcial sobre silencio. Semilla~0,
+\texttt{test\_attack}, ventana~1768, INR \(+10\,\mathrm{dB}\). El
+bloque ocupa unos \(4\,\mathrm{MHz}\).}
+\label{fig:ataque-parcial}
+\end{figure}
+
+\subsection{Pulso}
+
+Es un tono que se enciende a ratos. La frecuencia se sortea entre
+\(-8\) y \(+8\,\mathrm{MHz}\). Cada encendido dura entre
+\(51{,}2\) y \(204{,}8\,\mu\mathrm{s}\), es decir entre una y
+cuatro columnas del espectrograma. El periodo es
+\(409{,}6\,\mu\mathrm{s}\). El ciclo de trabajo queda entre el
+12,5\,\% y el 50\,\%. La ventana cuenta como ataque si el pulso
+cae dentro, aunque no cubra toda la ventana.
+
+En el espectrograma la línea horizontal queda a trazos. La
+figura~\ref{fig:ataque-pulso} es la ventana~2261: los trazos están
+cerca de \(+5{,}6\,\mathrm{MHz}\). Entre trazo y trazo vuelve el
+piso. Un promedio largo baja la potencia, porque los huecos
+diluyen el encendido. El espectrograma de este banco se queda con
+el máximo de cuatro tramas cortas, para no borrar un pulso de una
+sola columna.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{ataque_pulse_seed00.png}
+\caption{Pulso sobre silencio. Semilla~0, \texttt{test\_attack},
+ventana~2261, INR \(+10\,\mathrm{dB}\). La línea a trazos es el
+tono encendido a ratos.}
+\label{fig:ataque-pulso}
+\end{figure}
+
+\subsection{Señal débil}
+
+Es ruido filtrado de \(2\,\mathrm{MHz}\), presente toda la
+ventana, con aspecto de fondo. El centro se sortea entre \(-8\) y
+\(+8\,\mathrm{MHz}\). No es un tono: no deja una raya de una sola
+franja. Tampoco cubre el canal: ocupa un recorte más estrecho que
+la banda parcial.
+
+En el espectrograma es un bulto suave, parecido a un piso un poco
+más alto en esas franjas. La figura~\ref{fig:ataque-debil} es la
+ventana~2743: el bulto está cerca de \(-5{,}5\,\mathrm{MHz}\). A
+INR bajo ese bulto se acerca al moteado del silencio. El
+generador no fabrica una señal LPI con código: pone ruido de
+\(2\,\mathrm{MHz}\). Eso sirve para el caso difícil, interferencia
+parecida al fondo. No sirve para afirmar que se detectó una LPI
+de la sección~\ref{sec:lpi}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{ataque_weak_seed00.png}
+\caption{Señal débil sobre silencio. Semilla~0, \texttt{test\_attack},
+ventana~2743, INR \(+10\,\mathrm{dB}\). El bulto de unos
+\(2\,\mathrm{MHz}\) se parece a un fondo un poco más alto.}
+\label{fig:ataque-debil}
+\end{figure}
+
 \begin{thebibliography}{99}
 
 \bibitem{itur2024}
@@ -1695,6 +1937,12 @@ Tesis de M.A.Sc., University of British Columbia, diciembre de 2024.
 Define MARSS, la pérdida Soft-HGR y el contexto de las redes tácticas
 cognitivas.
 \url{https://doi.org/10.14288/1.0447994}
+
+\bibitem{efron1993}
+B.~Efron and R.~J. Tibshirani.
+\textit{An Introduction to the Bootstrap}.
+Chapman and Hall, 1993.
+Intervalo percentil por remuestreo con reemplazo.
 
 \bibitem{garlick2025}
 E.~Garlick, N.~Hesham, Md.~Z. Hassan, I.~Ahmed, A.~Chaaban, and

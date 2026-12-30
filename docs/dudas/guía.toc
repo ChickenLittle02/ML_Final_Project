@@ -15,8 +15,8 @@
 \contentsline {subsection}{\numberline {5.1}Por qué unos ejes dicen dBm y otros dicen dB}{9}{subsection.5.1}%
 \contentsline {subsection}{\numberline {5.2}De los valores del instrumento a la imagen}{10}{subsection.5.2}%
 \contentsline {subsection}{\numberline {5.3}Qué significa ``100~kHz a \(-\)40~dB''}{10}{subsection.5.3}%
-\contentsline {section}{\numberline {6}Densidad espectral de potencia}{10}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Qué es, y en qué se diferencia de la potencia total}{10}{subsection.6.1}%
+\contentsline {section}{\numberline {6}Densidad espectral de potencia}{11}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Qué es, y en qué se diferencia de la potencia total}{11}{subsection.6.1}%
 \contentsline {subsection}{\numberline {6.2}De qué datos sale, cómo se calcula y qué valores toma}{11}{subsection.6.2}%
 \contentsline {subsection}{\numberline {6.3}Pasos desde la captura de un SDR hasta la gráfica}{12}{subsection.6.3}%
 \contentsline {subsection}{\numberline {6.4}Dos muestras de cómo se ve}{12}{subsection.6.4}%
@@ -61,3 +61,14 @@
 \contentsline {section}{\numberline {10}Señales de baja probabilidad de interceptación}{23}{section.10}%
 \contentsline {section}{\numberline {11}Redes tácticas cognitivas}{23}{section.11}%
 \contentsline {section}{\numberline {12}Por qué existe MARSS}{24}{section.12}%
+\contentsline {section}{\numberline {13}Semillas, media, desviación e intervalo}{24}{section.13}%
+\contentsline {subsection}{\numberline {13.1}La media}{25}{subsection.13.1}%
+\contentsline {subsection}{\numberline {13.2}La desviación}{25}{subsection.13.2}%
+\contentsline {subsection}{\numberline {13.3}El intervalo bootstrap}{25}{subsection.13.3}%
+\contentsline {section}{\numberline {14}Los seis ataques del banco}{25}{section.14}%
+\contentsline {subsection}{\numberline {14.1}Tono continuo}{25}{subsection.14.1}%
+\contentsline {subsection}{\numberline {14.2}Ruido de banda ancha}{26}{subsection.14.2}%
+\contentsline {subsection}{\numberline {14.3}Barrido}{27}{subsection.14.3}%
+\contentsline {subsection}{\numberline {14.4}Ruido de banda parcial}{28}{subsection.14.4}%
+\contentsline {subsection}{\numberline {14.5}Pulso}{29}{subsection.14.5}%
+\contentsline {subsection}{\numberline {14.6}Señal débil}{30}{subsection.14.6}%

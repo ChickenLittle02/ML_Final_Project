@@ -83,7 +83,7 @@ Los números de línea son los del commit `d3cdf11`.
 
 **Cambia en su ficha:**
 
-- Sección 10.8: añadir las decisiones nuevas del generador `1.2` (cláusula 1).
+- Sección 10.7: añadir las decisiones nuevas del generador `1.2` (cláusula 1).
 - **WIRID sale de la propuesta** (cláusula 3.7): se quitan las secciones 9.1 a 9.5 y 10.4 y las menciones sueltas que lista esa cláusula, y la sección 12 declara que no hay prueba con captura real.
 - `:183`: «el corte es temporal» pasa a citar la cláusula 2. Vale para `train`, `val` y `test_normal`.
 - `:656`: la mezcla suma 110 %. El canal vecino es condicional, no un cuarto tipo (cláusula 3).

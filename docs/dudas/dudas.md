@@ -1,6 +1,8 @@
 # Dudas, en orden de lectura
 
-Esta lista es el camino de lectura. Las respuestas están en [`guía.tex`](guía.tex); el PDF compilado es [`guía.pdf`](guía.pdf). Van en el mismo orden que las secciones. Cada sección usa solo palabras que las secciones anteriores ya definieron. Si una pregunta se resiste, la causa casi siempre está más arriba.
+En este archivo solo hay dudas. Cada pregunta espera su respuesta en la guía. [`guía.tex`](guía.tex) y el PDF compilado [`guía.pdf`](guía.pdf) responden esas preguntas, en el mismo orden. Aquí no se escriben las respuestas.
+
+Esta lista es el camino de lectura. Cada sección usa solo palabras que las secciones anteriores ya definieron. Si una pregunta se resiste, la causa casi siempre está más arriba.
 
 La guía está escrita para un estudiante que tiene que trabajar con estas mediciones y no viene de telecomunicaciones. El vocabulario es el del tema, y cada término se explica cuando aparece.
 
@@ -108,3 +110,21 @@ Secciones 11 y 12 de la guía.
 46. ¿Qué es una red inalámbrica táctica cognitiva, cómo evita una interferencia cambiando de frecuencia con la medida más reciente, y en qué casos se usa?
 47. ¿Por qué MARSS se diseñó en ese contexto?
 48. ¿Por qué ese diseño da resiliencia cuando la interferencia es débil o desconocida, y conciencia del espectro mientras la radio está trabajando?
+
+## 13. Semillas, media, desviación e intervalo
+
+Sección 13 de la guía.
+
+49. Si cada semilla es una corrida del mismo experimento, ¿cómo salen de esas corridas la media, la desviación y el intervalo bootstrap de un modelo?
+
+## 14. Los seis ataques del banco
+
+Sección 14 de la guía.
+
+50. ¿Cuáles son los seis ataques que usa el banco del proyecto, y en qué se distinguen el tono, la banda ancha, el barrido, la banda parcial, el pulso y la señal débil?
+51. ¿Qué es el tono continuo de ese banco, cómo funciona dentro de la ventana y cómo se ve en el espectrograma?
+52. ¿Qué es el ruido de banda ancha de ese banco, cómo funciona dentro de la ventana y cómo se ve en el espectrograma?
+53. ¿Qué es el barrido de ese banco, cómo funciona dentro de la ventana y cómo se ve en el espectrograma?
+54. ¿Qué es el ruido de banda parcial de ese banco, cómo funciona dentro de la ventana y cómo se ve en el espectrograma?
+55. ¿Qué es el pulso de ese banco, cómo funciona dentro de la ventana y cómo se ve en el espectrograma?
+56. ¿Qué es la señal débil de ese banco, cómo funciona dentro de la ventana y cómo se ve en el espectrograma? ¿Es una señal LPI?
