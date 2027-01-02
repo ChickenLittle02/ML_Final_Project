@@ -425,7 +425,7 @@ Cada dueño pone su nombre y la fecha cuando aprueba la cláusula. Si no está d
 | 6 | Normalización | Daniela, Fabián | Daniela (30 dic) |
 | 7 | Vector de 12 características | Daniela, Kendry | Kendry (30 dic); Daniela (30 dic) |
 | 8 | Para qué sirve la validación | Fabián, Daniela, Diego, Samy | Samy (29 dic); Diego (29 dic); Daniela (30 dic) |
-| 9 | Presupuesto y método de búsqueda | Todos | Samy (29 dic); Rubén (29 dic); Kendry (30 dic); Daniela (30 dic) |
+| 9 | Presupuesto y método de búsqueda | Todos | Samy (29 dic); Rubén (29 dic); Diego (29 dic); Kendry (30 dic); Daniela (30 dic) |
 | 10 | Criterio de selección | Fabián | |
 | 11 | Métrica principal y Friedman | Diego, Fabián, Rubén | Diego (29 dic); Rubén (30 dic) |
 | 12 | Qué mide la latencia | Diego, Kendry | Diego (29 dic); Kendry (30 dic) |
